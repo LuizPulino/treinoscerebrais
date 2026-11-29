@@ -1,0 +1,45 @@
+/*
+  Tokens de design (D03).
+  PROVISÓRIO: os valores serão substituídos pelos do manual da marca.
+*/
+:root {
+  /* Cores */
+  --cor-primaria: #1d4f91;
+  --cor-primaria-texto: #ffffff;
+  --cor-fundo: #f7f7f5;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1a1a1a;
+  --cor-texto-suave: #4a4a4a;
+  --cor-borda: #d0d0cc;
+  --cor-destaque: #fff4d6;
+
+  /* Tipografia */
+  --fonte-base: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --tamanho-base: 1.125rem; /* 18px: leitura confortável (D04) */
+  --altura-linha: 1.6;
+
+  /* Espaçamentos */
+  --esp-1: 0.5rem;
+  --esp-2: 1rem;
+  --esp-3: 1.5rem;
+  --esp-4: 2rem;
+  --esp-6: 3rem;
+
+  /* Formas */
+  --raio: 12px;
+  --largura-max: 40rem;
+}
+
+/* Modo escuro automático, conforme o aparelho */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-primaria: #8fb4e8;
+    --cor-primaria-texto: #0d1b2e;
+    --cor-fundo: #121314;
+    --cor-superficie: #1c1d1f;
+    --cor-texto: #f0f0ee;
+    --cor-texto-suave: #c4c4c0;
+    --cor-borda: #3a3b3d;
+    --cor-destaque: #2e2a1c;
+  }
+}
