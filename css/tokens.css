@@ -1,20 +1,52 @@
 /*
-  Tokens de design (D03).
-  PROVISÓRIO: os valores serão substituídos pelos do manual da marca.
+  Tokens de design (D03 e D09).
+  Cores e fontes baseadas no manual da marca da SSVP Brasil (versão 01.06.2024),
+  com ajustes de contraste para acessibilidade (WCAG AA).
 */
+
+/* Fontes guardadas no próprio app, para funcionar offline (licença SIL OFL) */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Cores */
-  --cor-primaria: #1d4f91;
+  /* Cores do manual (valores originais, para referência) */
+  --manual-azul: #0064b6;
+  --manual-vermelho: #ff0000;
+  --manual-amarelo: #f2b90c;   /* paleta comemorativa 150 anos */
+  --manual-verde: #118c5f;     /* paleta comemorativa 150 anos */
+
+  /* Cores de uso na interface */
+  --cor-primaria: var(--manual-azul);          /* contraste 6:1 sobre branco */
+  --cor-primaria-forte: #004a87;               /* botão pressionado */
   --cor-primaria-texto: #ffffff;
+  --cor-acento: var(--manual-vermelho);        /* só em elementos grandes e detalhes */
+  --cor-erro: #c80000;                         /* vermelho escurecido para texto (6:1) */
+  --cor-acerto: #0d7a52;                       /* verde escurecido para texto (5,4:1) */
+  --cor-atencao: var(--manual-amarelo);        /* sempre com texto escuro por cima */
+
   --cor-fundo: #f7f7f5;
   --cor-superficie: #ffffff;
   --cor-texto: #1a1a1a;
   --cor-texto-suave: #4a4a4a;
   --cor-borda: #d0d0cc;
-  --cor-destaque: #fff4d6;
+  --cor-destaque: #fdf3d0;                     /* amarelo bem claro, para avisos */
 
   /* Tipografia */
-  --fonte-base: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-texto: "Montserrat", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-titulo: "EB Garamond", Garamond, Georgia, serif;
   --tamanho-base: 1.125rem; /* 18px: leitura confortável (D04) */
   --altura-linha: 1.6;
 
@@ -33,8 +65,13 @@
 /* Modo escuro automático, conforme o aparelho */
 @media (prefers-color-scheme: dark) {
   :root {
-    --cor-primaria: #8fb4e8;
+    --cor-primaria: #6cb0f0;     /* azul clareado para fundo escuro (8:1) */
+    --cor-primaria-forte: #9ccaf5;
     --cor-primaria-texto: #0d1b2e;
+    --cor-acento: #ff5a5a;
+    --cor-erro: #ff7070;
+    --cor-acerto: #3cc48e;
+
     --cor-fundo: #121314;
     --cor-superficie: #1c1d1f;
     --cor-texto: #f0f0ee;

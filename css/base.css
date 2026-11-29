@@ -14,7 +14,7 @@ body {
   margin: 0;
   background: var(--cor-fundo);
   color: var(--cor-texto);
-  font-family: var(--fonte-base);
+  font-family: var(--fonte-texto);
   font-size: var(--tamanho-base);
   line-height: var(--altura-linha);
 }
@@ -32,8 +32,21 @@ h2 {
 }
 
 h1 {
-  font-size: 2rem;
+  font-family: var(--fonte-titulo);
+  font-size: 2.5rem;
+  font-weight: 600;
   color: var(--cor-primaria);
+}
+
+/* Fio vermelho sob o título: o vermelho do manual como detalhe */
+h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: var(--esp-1);
+  border-radius: 2px;
+  background: var(--cor-acento);
 }
 
 h2 {

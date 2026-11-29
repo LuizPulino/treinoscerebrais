@@ -64,7 +64,7 @@ Cada decisão tem data, contexto e motivo. Para mudar uma decisão, não apague 
 
 O conteúdo fica em `games/<jogo>/info.js`, separado da lógica.
 
-O app terá um aviso geral de que **complementa a reabilitação e não substitui** acompanhamento médico, fonoaudiológico ou de terapia ocupacional.
+O app terá um aviso geral: *"Estes jogos são um exercício para a mente e não substituem o acompanhamento de profissionais de saúde."* (texto ajustado com a D10).
 
 **Motivo:** A evidência sobre treino cerebral é mista (ver Simons et al., 2016, *Psychological Science in the Public Interest*). Os jogos melhoram a habilidade treinada, mas a transferência para a vida diária é discutida.
 
@@ -111,12 +111,49 @@ treinoscerebrais/
     <jogo>/
       <jogo>.js     → lógica do jogo
       info.js       → nome, importância, referência
+  fonts/            → Montserrat e EB Garamond (woff2 + licenças)
   icons/            → ícones 192px e 512px
   dev/
     decisoes.md     → este arquivo
 ```
 
 **Motivo:** Cada jogo é independente, então adicionar um jogo novo não afeta os outros.
+
+---
+
+## D09 — Cores e fontes extraídas do manual
+**Data:** 2026-11-29 · **Status:** Aceita
+
+**Fonte:** Manual da Marca SSVP Brasil, versão 01.06.2024 (fica só local em `dev/` e não vai para o repositório).
+
+**Cores do manual:**
+| Cor | HEX | Uso no app |
+|---|---|---|
+| Azul | `#0064b6` | Cor principal: títulos, botões, links (contraste 6:1 sobre branco) |
+| Vermelho | `#FF0000` | Só detalhes e elementos grandes (contraste 4:1, insuficiente para texto pequeno) |
+| Amarelo | `#F2B90C` | Paleta comemorativa dos 150 anos; usada como apoio, sempre com texto escuro |
+| Verde | `#118C5F` | Paleta comemorativa dos 150 anos; usada como apoio |
+
+**Ajustes de acessibilidade:**
+- Texto de erro usa vermelho escurecido (`#c80000`, 6:1) e texto de acerto usa verde escurecido (`#0d7a52`, 5,4:1).
+- No modo escuro, as cores ficam clareadas para manter o contraste.
+- Acerto e erro nunca são indicados **só pela cor**: sempre há também ícone ou texto (por causa do daltonismo).
+
+**Fontes:**
+- **Montserrat** (secundária no manual): todo o texto da interface. Tem boa legibilidade em tela.
+- **Garamond** (oficial no manual): só nos títulos grandes. Usamos a **EB Garamond**, versão livre. A Garamond é uma fonte serifada e fica pouco legível em tamanhos pequenos de tela.
+- As duas ficam guardadas em `fonts/` (licença SIL OFL), para funcionar offline e sem depender do Google Fonts.
+
+**O que não usamos:** logotipo, símbolo do peixe, laço, nome "Sociedade de São Vicente de Paulo", "SSVP" ou o lema, em respeito às proibições da página 58 do manual.
+
+---
+
+## D10 — Público: todos que quiserem treinar
+**Data:** 2026-11-29 · **Status:** Aceita
+
+**Decisão:** O app é apresentado como sendo **para todos que quiserem treinar**, sem citar públicos específicos (reabilitação, idosos, vicentinos) nos textos.
+
+As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem tem limitações é fácil para todos.
 
 ---
 
@@ -133,6 +170,6 @@ treinoscerebrais/
 ## Pendências
 
 - [ ] Definir o nome do app.
-- [ ] Extrair cores e fontes do manual da marca.
+- [x] Extrair cores e fontes do manual da marca (ver D09).
 - [x] Iniciar o repositório Git (`git init`), com branch `main`.
 - [ ] Conectar ao repositório no GitHub e fazer o primeiro push.
