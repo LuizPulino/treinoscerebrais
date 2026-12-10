@@ -3,12 +3,13 @@
 
   1. Apresentação: nome, frase, "Como jogar?" e "Por que treinar isso?".
   2. Partida: chama iniciar() do jogo, com botão de pausa e de sair.
-  3. Fim: salva o resultado, celebra (D11) e oferece "Mais um?".
+  3. Fim: salva o resultado, celebra (D11) e oferece "Mais um?" (outro
+     jogo) ou "Jogar de novo" (o mesmo).
 
   O jogo em si (games/<id>/<id>.js) não sabe nada disso.
 */
 
-import { carregarJogo } from '../core/jogos.js';
+import { carregarJogo, proximoJogo } from '../core/jogos.js';
 import { criarRelogio } from '../core/relogio.js';
 import { nivelInicial } from '../core/difficulty.js';
 import { lerConfig } from '../core/settings.js';
@@ -38,6 +39,8 @@ const el = {
   fimDias: $('fim-dias'),
   fimDescanso: $('fim-descanso'),
   fimMais: $('fim-mais'),
+  fimMaisNome: $('fim-mais-nome'),
+  fimRepetir: $('fim-repetir'),
   fimInicio: $('fim-inicio'),
   pausa: $('jogo-pausa'),
   continuar: $('pausa-continuar'),
@@ -153,13 +156,17 @@ function mostrarFim(info, resultado, config) {
   const { anterior } = registrarPartida(info.id, resultado);
   const total = resultado.acertos + resultado.erros;
 
-  el.fimResultado.textContent = `Você acertou ${resultado.acertos} de ${total} sequências.`;
+  el.fimResultado.textContent = info.resumo
+    ? info.resumo(resultado)
+    : `Você acertou ${resultado.acertos} de ${total} ${info.unidade || 'rodadas'}.`;
 
-  // Compara só com a própria pessoa, e sempre com gentileza
+  // Compara só com a própria pessoa, e sempre com gentileza.
+  // Usa a proporção de acertos (o tamanho da partida pode mudar com o nível).
+  const proporcao = (r) => r.acertos / Math.max(1, r.acertos + r.erros);
   let comparacao;
   if (!anterior) comparacao = 'Primeira partida! Agora você já sabe como é.';
-  else if (resultado.acertos > anterior.acertos) comparacao = 'Melhor que na última vez!';
-  else if (resultado.acertos === anterior.acertos) comparacao = 'Igual à última vez. Constância é o que conta!';
+  else if (proporcao(resultado) > proporcao(anterior) + 0.01) comparacao = 'Melhor que na última vez!';
+  else if (Math.abs(proporcao(resultado) - proporcao(anterior)) <= 0.01) comparacao = 'Igual à última vez. Constância é o que conta!';
   else comparacao = 'Cada dia é diferente. O importante é ter treinado.';
   el.fimComparacao.textContent = comparacao;
 
@@ -169,6 +176,11 @@ function mostrarFim(info, resultado, config) {
   // Depois do treino completo (3 partidas), sugere descansar (ética, D11)
   el.fimDescanso.hidden = partidasHoje() < 3;
 
+  // "Mais um?" leva a outro jogo (variar a habilidade treinada)
+  const proximo = proximoJogo(info);
+  el.fimMais.hidden = proximo === info;
+  el.fimMaisNome.textContent = proximo.nome;
+
   if (config.som) tocarFim();
   mostrarParte('fim');
   el.fimTitulo.focus();
@@ -176,7 +188,11 @@ function mostrarFim(info, resultado, config) {
 
 // ---------- Eventos ----------
 el.comecar.addEventListener('click', comecar);
-el.fimMais.addEventListener('click', comecar);
+el.fimRepetir.addEventListener('click', comecar);
+el.fimMais.addEventListener('click', () => {
+  abrirJogo(proximoJogo(jogoAtual));
+  el.titulo.focus();
+});
 el.pausar.addEventListener('click', pausar);
 el.continuar.addEventListener('click', continuar);
 

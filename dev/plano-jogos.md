@@ -22,7 +22,7 @@ Base usada:
 | Princípio | Regra no app |
 |---|---|
 | **Comportamento minúsculo** | O **treino mínimo do dia é 1 jogo, de cerca de 1 minuto**. Fazer só isso já conta como "treinei hoje". |
-| **Fácil** | Ao abrir o app, o botão principal é **"Treinar agora"**: um toque e o jogo do dia começa, sem menus nem escolhas. |
+| **Fácil** | Ao abrir o app, o botão principal é **"Treinar agora"**. Ele leva à lista de jogos, com a **sugestão de hoje** em primeiro lugar: um toque nela e o jogo começa, mas a pessoa pode escolher outro (D22). |
 | **Âncora (lembrete)** | Na primeira vez, o app ajuda a pessoa a montar sua frase: *"Depois que eu ___, vou fazer um treino"*. Sugestões: tomar o café da manhã, tomar o remédio, voltar da missa, almoçar. A frase aparece na tela inicial. |
 | **Celebração** | Ao terminar, aparece uma mensagem calorosa e curta ("Treino feito!"), com um ícone de celebração (ex.: `celebration` ou `eco`). Nunca uma nota ou crítica. |
 | **Crescer naturalmente** | Depois do treino mínimo, o app oferece **"Mais um?"**, que é opcional. Quem quiser faz o treino completo (3 jogos, de 5 a 10 minutos). |
@@ -118,7 +118,9 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas }) 
 ```
 
 - `nivel`: nível inicial (1 a 10, com meios passos), já com o aquecimento aplicado.
-- `relogio` (`js/core/relogio.js`): **toda espera do jogo passa por `relogio.esperar(ms)`**, para a pausa e o cancelamento funcionarem. `relogio.agora()` mede o tempo sem contar pausas.
+- `relogio` (`js/core/relogio.js`): **toda espera do jogo passa por `relogio.esperar(ms)`**, para a pausa e o cancelamento funcionarem. `relogio.agora()` mede o tempo sem contar pausas. Para exibições curtas (60 a 500 ms), use `relogio.mostrarPor(ms)`, que conta quadros da tela (D21).
+- Toque: `aguardarEscolha(container, relogio)` de `js/core/toque.js` espera o toque num botão `[data-valor]` já com as regras de D20 (encostar conta, teclado funciona, toques em pausa são ignorados) e devolve o `data-valor`.
+- `info.js` também tem `rodadas`, `comoJogar` (lista de passos) e `unidade` (como contar o resultado: "Você acertou 8 de 10 **rodadas**").
 - `som`: se `true`, o jogo pode usar `js/core/som.js`.
 - Ajuste de nível durante a partida: `criarAjuste(nivel)` de `js/core/difficulty.js`.
 
@@ -157,14 +159,15 @@ Um jogo só é publicado quando:
 
 ### Rotação do jogo do dia
 
-O "Treinar agora" alterna as **habilidades** ao longo da semana, para não treinar sempre a mesma coisa. O treino completo (3 jogos) sempre combina **3 habilidades diferentes**.
+A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habilidades** ao longo da semana, para não treinar sempre a mesma coisa. O treino completo (3 jogos) sempre combina **3 habilidades diferentes**.
 
 ### Fase 2 — MVP (os 3 primeiros)
 
 #### 1. Olhar Rápido
+- **Status:** feito e **retirado** antes de publicar (D23): a imagem rápida frustrava. Código em `dev/arquivo/olhar/`.
 - **Habilidade:** velocidade de processamento e atenção visual.
 - **Como funciona:** uma figura aparece rapidamente no centro e outra na borda da tela. Depois, a pessoa responde qual era a figura do centro e onde estava a da borda.
-- **Dificuldade:** tempo de exibição (de 500ms até 50ms), número de figuras distratoras.
+- **Dificuldade:** tempo de exibição (de 1,5 s até 80 ms), número de figuras distratoras.
 - **Modo sem tempo:** não há limite para responder. A exibição rápida faz parte do treino, então diminui mais devagar.
 - **Por que:** é o tipo de treino com uma das melhores evidências (estudo ACTIVE), associado a menor risco de demência após 10 anos.
 - **Referências candidatas:** Ball et al. 2002; Edwards et al. 2017.
@@ -193,6 +196,7 @@ O "Treinar agora" alterna as **habilidades** ao longo da semana, para não trein
 - **Referências candidatas:** Reitan 1958; Bowie & Harvey 2006.
 
 #### 5. Pares
+- **Status:** feito na v3.1.3 (D23), no lugar do Olhar Rápido.
 - **Habilidade:** memória visual.
 - **Como funciona:** é o jogo da memória clássico. Começa com poucas cartas grandes.
 - **Referências candidatas:** das Nair et al. 2016 (Cochrane).

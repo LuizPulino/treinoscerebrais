@@ -8,7 +8,9 @@ export default {
   nome: 'Sequência de Luzes',
   habilidade: 'Memória de trabalho',
   frase: 'Observe os quadrados que acendem e toque neles na mesma ordem.',
+  icone: 'grid_view', // ícone na lista de jogos (img/simbolos.svg)
   rodadas: 8,
+  unidade: 'sequências', // "Você acertou X de Y sequências."
   comoJogar: [
     'Alguns quadrados acendem, um de cada vez.',
     'Quando aparecer “Sua vez!”, toque nos mesmos quadrados, na mesma ordem.',

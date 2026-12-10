@@ -8,8 +8,9 @@
 */
 
 import sequencia from '../../games/sequencia/info.js';
+import pares from '../../games/pares/info.js';
 
-export const JOGOS = [sequencia];
+export const JOGOS = [sequencia, pares];
 
 export function buscarJogo(id) {
   return JOGOS.find((jogo) => jogo.id === id) || null;
@@ -20,6 +21,16 @@ export function jogoDoDia(data = new Date()) {
   const inicioDoAno = new Date(data.getFullYear(), 0, 0);
   const diaDoAno = Math.floor((data - inicioDoAno) / 86400000);
   return JOGOS[diaDoAno % JOGOS.length];
+}
+
+// "Mais um?": o jogo seguinte da lista, de preferência de outra habilidade
+export function proximoJogo(atual) {
+  const indice = JOGOS.indexOf(atual);
+  for (let passo = 1; passo < JOGOS.length; passo++) {
+    const candidato = JOGOS[(indice + passo) % JOGOS.length];
+    if (candidato.habilidade !== atual.habilidade) return candidato;
+  }
+  return JOGOS[(indice + 1) % JOGOS.length];
 }
 
 // Carrega o código do jogo só quando ele vai ser jogado

@@ -46,10 +46,39 @@ export function criarRelogio(sinal) {
     });
   }
 
+  /*
+    mostrarPor(ms): espera com precisão de quadro da tela, para exibições
+    curtas (60 a 500 ms). O esperar() comum confere o tempo a cada 25 ms,
+    o que é impreciso demais para isso. A contagem começa no primeiro quadro
+    desenhado depois da chamada. Use logo depois de mudar o que está na tela.
+  */
+  function mostrarPor(ms) {
+    return new Promise((resolver, rejeitar) => {
+      if (sinal.aborted) {
+        rejeitar(erroCancelado());
+        return;
+      }
+      requestAnimationFrame(() => {
+        const inicioExibicao = performance.now();
+        const passo = () => {
+          if (sinal.aborted) {
+            rejeitar(erroCancelado());
+          } else if (performance.now() - inicioExibicao >= ms - 8) {
+            resolver(); // 8 ms = meio quadro de tolerância (tela de 60 Hz)
+          } else {
+            requestAnimationFrame(passo);
+          }
+        };
+        requestAnimationFrame(passo);
+      });
+    });
+  }
+
   return {
     sinal,
     agora,
     esperar,
+    mostrarPor,
     get pausado() {
       return pausado;
     },

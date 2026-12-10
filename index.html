@@ -34,12 +34,12 @@
   <div data-tela="inicio">
     <header class="barra">
       <span class="barra-marca">
-        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#psychology-fill"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="#psychology-fill"/></svg>
         Treinos Cerebrais
         <span class="versao" id="versao"></span>
       </span>
       <a class="botao-icone" href="#config" aria-label="Configurações">
-        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#settings"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="#settings"/></svg>
       </a>
     </header>
 
@@ -53,12 +53,12 @@
       <p class="convite" id="convite">Que tal um treino de 1 minuto?</p>
 
       <p class="hoje" id="hoje" hidden>
-        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#check_circle-fill"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="#check_circle-fill"/></svg>
         <span id="hoje-texto">Você já treinou hoje.</span>
       </p>
 
       <button class="botao" type="button" id="treinar">
-        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#play_arrow-fill"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="#play_arrow-fill"/></svg>
         Treinar agora
       </button>
 
@@ -90,7 +90,7 @@
   <div data-tela="config" hidden>
     <header class="barra">
       <button class="botao-icone" type="button" id="voltar" aria-label="Voltar">
-        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#arrow_back"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="#arrow_back"/></svg>
       </button>
       <h1 class="barra-titulo" tabindex="-1">Configurações</h1>
     </header>
@@ -103,7 +103,7 @@
 
           <fieldset class="item-bloco">
             <legend class="item-cabeca">
-              <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#format_size"/></svg>
+              <svg class="ic" aria-hidden="true"><use href="#format_size"/></svg>
               <span class="item-titulo">Tamanho da letra</span>
             </legend>
             <div class="opcoes">
@@ -118,7 +118,7 @@
 
           <fieldset class="item-bloco">
             <legend class="item-cabeca">
-              <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#brightness_6"/></svg>
+              <svg class="ic" aria-hidden="true"><use href="#brightness_6"/></svg>
               <span class="item-titulo">Tema</span>
             </legend>
             <div class="opcoes">
@@ -132,7 +132,7 @@
           </fieldset>
 
           <label class="item">
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#contrast"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#contrast"/></svg>
             <span class="item-texto">
               <span class="item-titulo">Alto contraste</span>
               <span class="item-sub">Cores mais fortes e contornos marcados.</span>
@@ -144,7 +144,7 @@
         <h2 class="grupo-titulo" id="titulo-jogos">Jogos</h2>
         <div class="grupo" role="group" aria-labelledby="titulo-jogos">
           <label class="item">
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#timer_off"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#timer_off"/></svg>
             <span class="item-texto">
               <span class="item-titulo">Modo sem cronômetro</span>
               <span class="item-sub">Sem contagem regressiva e sem tempo limite para responder.</span>
@@ -153,7 +153,7 @@
           </label>
 
           <label class="item">
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#volume_up"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#volume_up"/></svg>
             <span class="item-texto">
               <span class="item-titulo">Som</span>
               <span class="item-sub">Sons suaves de acerto e de fim de partida.</span>
@@ -163,10 +163,24 @@
         </div>
 
         <p class="nota">
-          <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#info"/></svg>
+          <svg class="ic" aria-hidden="true"><use href="#info"/></svg>
           As configurações ficam salvas só neste aparelho.
         </p>
       </form>
+    </main>
+  </div>
+
+  <!-- ==================== Escolha do jogo ==================== -->
+  <div data-tela="jogos" hidden>
+    <header class="barra">
+      <button class="botao-icone" type="button" id="jogos-voltar" aria-label="Voltar">
+        <svg class="ic" aria-hidden="true"><use href="#arrow_back"/></svg>
+      </button>
+      <h1 class="barra-titulo" tabindex="-1">Escolha o jogo</h1>
+    </header>
+
+    <main>
+      <ul class="lista-jogos" id="lista-jogos"></ul>
     </main>
   </div>
 
@@ -174,11 +188,11 @@
   <div data-tela="jogo" hidden>
     <header class="barra">
       <button class="botao-icone" type="button" id="jogo-sair" aria-label="Sair do jogo">
-        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#close"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="#close"/></svg>
       </button>
       <h1 class="barra-titulo" id="jogo-titulo" tabindex="-1">Jogo</h1>
       <button class="botao-icone" type="button" id="jogo-pausar" aria-label="Pausar" hidden>
-        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#pause"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="#pause"/></svg>
       </button>
     </header>
 
@@ -189,13 +203,13 @@
         <p class="jogo-frase" id="jogo-frase"></p>
 
         <button class="botao" type="button" id="jogo-comecar">
-          <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#play_arrow-fill"/></svg>
+          <svg class="ic" aria-hidden="true"><use href="#play_arrow-fill"/></svg>
           Começar
         </button>
 
         <details class="dobra">
           <summary>
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#help"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#help"/></svg>
             Como jogar?
           </summary>
           <div class="dobra-corpo">
@@ -205,7 +219,7 @@
 
         <details class="dobra">
           <summary>
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#science"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#science"/></svg>
             Por que treinar isso?
           </summary>
           <div class="dobra-corpo">
@@ -221,13 +235,13 @@
 
       <!-- 3. Fim e celebração -->
       <section class="fim" id="jogo-fim" hidden>
-        <svg class="fim-icone" aria-hidden="true"><use href="img/simbolos.svg#celebration"/></svg>
+        <svg class="fim-icone" aria-hidden="true"><use href="#celebration"/></svg>
         <h2 id="fim-titulo" tabindex="-1">Treino feito!</h2>
         <p class="fim-resultado" id="fim-resultado"></p>
         <p id="fim-comparacao"></p>
         <p>
           <span class="fim-dias">
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#calendar_month"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#calendar_month"/></svg>
             <span id="fim-dias"></span>
           </span>
         </p>
@@ -235,11 +249,15 @@
 
         <div class="fim-acoes">
           <button class="botao" type="button" id="fim-mais">
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#replay"/></svg>
-            Mais um?
+            <svg class="ic" aria-hidden="true"><use href="#arrow_forward"/></svg>
+            <span>Mais um? <span id="fim-mais-nome"></span></span>
+          </button>
+          <button class="botao botao-tonal" type="button" id="fim-repetir">
+            <svg class="ic" aria-hidden="true"><use href="#replay"/></svg>
+            Jogar de novo
           </button>
           <button class="botao botao-tonal" type="button" id="fim-inicio">
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#home"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#home"/></svg>
             Voltar ao início
           </button>
         </div>
@@ -252,11 +270,11 @@
         <h2 id="pausa-titulo">Jogo pausado</h2>
         <div class="fim-acoes">
           <button class="botao" type="button" id="pausa-continuar">
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#play_arrow-fill"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#play_arrow-fill"/></svg>
             Continuar
           </button>
           <button class="botao botao-tonal" type="button" id="pausa-sair">
-            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#close"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#close"/></svg>
             Sair do jogo
           </button>
         </div>
@@ -266,7 +284,7 @@
 
   <!-- Card de nova versão (js/core/atualizacao.js) -->
   <div class="card-atualizacao" id="atualizacao" role="status" hidden>
-    <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#browser_updated"/></svg>
+    <svg class="ic" aria-hidden="true"><use href="#browser_updated"/></svg>
     <span class="card-atualizacao-texto">Nova versão <strong id="atualizacao-versao"></strong></span>
     <button class="botao botao-compacto" type="button" id="atualizar">Atualizar</button>
   </div>

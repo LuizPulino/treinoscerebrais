@@ -20,7 +20,7 @@
   - MAIOR    (3.1.0 → 4.0.0): mudança grande, como trocar o formato dos dados salvos.
 */
 
-const VERSAO = '3.0.1';
+const VERSAO = '3.1.5';
 const CACHE = `treinos-v${VERSAO}`;
 
 const ARQUIVOS = [
@@ -40,12 +40,24 @@ const ARQUIVOS = [
   './js/core/progresso.js',
   './js/core/jogos.js',
   './js/core/atualizacao.js',
+  './js/core/toque.js',
   './js/telas/jogo.js',
   './img/simbolos.svg',
   // Jogos
   './games/sequencia/info.js',
   './games/sequencia/sequencia.js',
   './games/sequencia/sequencia.css',
+  './games/pares/info.js',
+  './games/pares/pares.js',
+  './games/pares/pares.css',
+  './games/pares/figuras/carro.svg',
+  './games/pares/figuras/casa.svg',
+  './games/pares/figuras/coracao.svg',
+  './games/pares/figuras/estrela.svg',
+  './games/pares/figuras/flor.svg',
+  './games/pares/figuras/lua.svg',
+  './games/pares/figuras/nota.svg',
+  './games/pares/figuras/sol.svg',
   // Fonte e ícones
   './fonts/montserrat.woff2',
   './icons/icon.svg',
@@ -99,9 +111,27 @@ self.addEventListener('fetch', (evento) => {
   evento.respondWith(responder(pedido));
 });
 
+/*
+  Desenvolvimento (Live Server no computador ou no Wi-Fi de casa): sempre
+  busca o arquivo novo na rede e só usa a caixa se estiver sem conexão.
+  Motivo: o Live Server recarrega a página a cada arquivo salvo, e a versão
+  podia ser instalada "pela metade", no meio de uma alteração (D23).
+  No site publicado, vale a regra normal: primeiro a caixa.
+*/
+const DESENVOLVIMENTO = /^(localhost$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/
+  .test(self.location.hostname);
+
 async function responder(pedido) {
   const cache = await caches.open(CACHE);
   const ehPagina = pedido.mode === 'navigate';
+
+  if (DESENVOLVIMENTO) {
+    try {
+      return await fetch(new Request(pedido.url, { cache: 'no-store', credentials: 'same-origin' }));
+    } catch {
+      // sem conexão: segue para a caixa, abaixo
+    }
+  }
 
   // Páginas ignoram o "?..." do endereço (as telas mudam pelo #, que nem chega aqui)
   const guardado = await cache.match(pedido, { ignoreSearch: ehPagina });

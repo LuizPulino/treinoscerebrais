@@ -1,0 +1,132 @@
+/* Pares — estilos do jogo (só tokens de css/tokens.css) */
+
+.par {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.par-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.par-status {
+  min-height: 2.6em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+/*
+  Grade de cartas (regras de toque de D20):
+  - sem vão entre os botões: cada botão ocupa a célula inteira e a carta
+    visível é desenhada por dentro (::before);
+  - touch-action: none impede que um toque com tremor vire rolagem ou zoom.
+*/
+.par-grade {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--linhas, 2), minmax(0, 1fr));
+  width: min(100%, 30rem);
+  aspect-ratio: var(--colunas, 3) / var(--linhas, 2);
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.par-carta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: var(--app-alvo-toque-min);
+  min-height: var(--app-alvo-toque-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-primary);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* A carta visível, com um respiro em volta */
+.par-carta::before {
+  content: "";
+  position: absolute;
+  inset: clamp(4px, 1.2vw, 7px);
+  border: 2px solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-large);
+  /* Verso da carta: azul com uma moldura clara por dentro, como um baralho */
+  background: var(--md-sys-color-primary);
+  box-shadow:
+    inset 0 0 0 6px var(--md-sys-color-primary),
+    inset 0 0 0 8px var(--md-sys-color-on-primary);
+}
+
+.par-carta.virada::before,
+.par-carta.achada::before {
+  box-shadow: none;
+}
+
+.par-figura {
+  position: relative; /* fica por cima do ::before */
+  width: 55%;
+  height: 55%;
+  object-fit: contain;
+  visibility: hidden;
+  pointer-events: none; /* o toque vai para o botão */
+  -webkit-user-drag: none;
+}
+
+/*
+  Carta aberta: frente BRANCA em todos os temas (como um baralho), porque
+  as figuras têm cores fixas pensadas para fundo claro.
+*/
+.par-carta.virada::before,
+.par-carta.achada::before {
+  background: #ffffff;
+  border-color: var(--md-sys-color-outline);
+  animation: par-virar var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.par-carta.virada .par-figura,
+.par-carta.achada .par-figura {
+  visibility: visible;
+}
+
+/* Par encontrado: verde-claro fixo (também no tema escuro) e contorno verde grosso */
+.par-carta.achada {
+  cursor: default;
+}
+
+.par-carta.achada::before {
+  background: #dcf5e6;
+  border: 4px solid #0d7a52;
+}
+
+.par-carta:focus-visible {
+  outline: none;
+}
+
+.par-carta:focus-visible::before {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+@keyframes par-virar {
+  from { transform: scaleX(0.2); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .par-carta.virada::before,
+  .par-carta.achada::before {
+    animation: none;
+  }
+}

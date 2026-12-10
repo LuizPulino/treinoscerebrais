@@ -28,7 +28,7 @@ const NIVEIS = {
 };
 
 const ICONE = (nome) =>
-  `<svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#${nome}"/></svg>`;
+  `<svg class="ic" aria-hidden="true"><use href="#${nome}"/></svg>`;
 
 export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8 }) {
   area.innerHTML = `

@@ -5,10 +5,26 @@
 */
 
 import { lerConfig, salvarConfig, aplicarConfig } from './core/settings.js';
-import { jogoDoDia } from './core/jogos.js';
+import { JOGOS, jogoDoDia, buscarJogo } from './core/jogos.js';
 import { treinouHoje, diasTreinadosNoMes, nomeDoMes } from './core/progresso.js';
 import { abrirJogo, encerrarJogo } from './telas/jogo.js';
 import { iniciarAtualizacao } from './core/atualizacao.js';
+
+// ---------- Ícones (D23) ----------
+// O arquivo de ícones é colocado DENTRO da página, e os ícones usam só
+// <use href="#nome"/>. Antes eles apontavam para "img/simbolos.svg#nome",
+// e o navegador podia reaproveitar uma cópia velha desse arquivo depois de
+// uma atualização (ícones novos apareciam vazios).
+fetch('img/simbolos.svg')
+  .then((resposta) => resposta.text())
+  .then((svg) => {
+    const caixa = document.createElement('div');
+    caixa.hidden = true;
+    caixa.setAttribute('aria-hidden', 'true');
+    caixa.innerHTML = svg;
+    document.body.prepend(caixa);
+  })
+  .catch(() => {}); // sem ícones, o app continua funcionando (os botões têm texto ou aria-label)
 
 // ---------- Service Worker: offline, versão e atualização (D19) ----------
 // Faz um elemento pulsar (reinicia a animação se ela já tiver acontecido)
@@ -89,7 +105,9 @@ function mostrarTela({ focar }) {
 function aoTrocarTela(anterior, nova) {
   document.body.dataset.tela = nova; // o CSS esconde o card de atualização durante o jogo
   if (anterior === 'jogo' && nova !== 'jogo') encerrarJogo();
-  if (nova === 'jogo' && anterior !== 'jogo') abrirJogo(jogoDoDia(), { avisarErro: avisar });
+  // Abre o jogo escolhido na lista (ou o do dia, se o app abriu direto em #jogo)
+  if (nova === 'jogo' && anterior !== 'jogo') abrirJogo(jogoEscolhido || jogoDoDia(), { avisarErro: avisar });
+  if (nova === 'jogos') montarListaJogos();
   if (nova === 'inicio') atualizarInicio();
   // Saindo do jogo com uma versão nova esperando: o card reaparece pulsando
   if (anterior === 'jogo' && nova !== 'jogo' && !document.getElementById('atualizacao').hidden) {
@@ -108,14 +126,16 @@ window.addEventListener('hashchange', () => {
 });
 
 // Voltar: se viemos da tela inicial, usa o histórico (como o botão do celular);
-// se a pessoa abriu direto em #config, vai para a inicial.
-document.getElementById('voltar').addEventListener('click', () => {
+// se a pessoa abriu direto em #config ou #jogos, vai para a inicial.
+function voltar() {
   if (veioDoInicio && history.length > 1) {
     history.back();
   } else {
     location.hash = '';
   }
-});
+}
+document.getElementById('voltar').addEventListener('click', voltar);
+document.getElementById('jogos-voltar').addEventListener('click', voltar);
 
 // ---------- Saudação ----------
 const hora = new Date().getHours();
@@ -151,8 +171,62 @@ function atualizarInicio() {
   }
 }
 
-// ---------- Treinar agora: abre o jogo do dia ----------
+// ---------- Treinar agora: lista de jogos para escolher ----------
 document.getElementById('treinar').addEventListener('click', () => {
+  location.hash = 'jogos';
+});
+
+let jogoEscolhido = null;
+const listaJogos = document.getElementById('lista-jogos');
+
+const icone = (nome, classe = 'ic') => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', classe);
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', `#${nome}`);
+  svg.append(use);
+  return svg;
+};
+
+// A sugestão do dia vem primeiro, com um selo; os outros seguem a ordem da lista
+function montarListaJogos() {
+  const sugestao = jogoDoDia();
+  const ordem = [sugestao, ...JOGOS.filter((jogo) => jogo !== sugestao)];
+
+  listaJogos.replaceChildren(...ordem.map((jogo) => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'cartao-jogo';
+    botao.dataset.id = jogo.id;
+
+    const texto = document.createElement('span');
+    texto.className = 'cartao-jogo-texto';
+    if (jogo === sugestao) {
+      const selo = document.createElement('span');
+      selo.className = 'selo';
+      selo.textContent = 'Sugestão de hoje';
+      texto.append(selo);
+    }
+    const nome = document.createElement('span');
+    nome.className = 'cartao-jogo-nome';
+    nome.textContent = jogo.nome;
+    const habilidade = document.createElement('span');
+    habilidade.className = 'cartao-jogo-habilidade';
+    habilidade.textContent = jogo.habilidade;
+    texto.append(nome, habilidade);
+
+    botao.append(icone(jogo.icone, 'ic cartao-jogo-icone'), texto, icone('chevron_right', 'ic cartao-jogo-seta'));
+    const item = document.createElement('li');
+    item.append(botao);
+    return item;
+  }));
+}
+
+listaJogos.addEventListener('click', (evento) => {
+  const botao = evento.target.closest('.cartao-jogo');
+  if (!botao) return;
+  jogoEscolhido = buscarJogo(botao.dataset.id);
   location.hash = 'jogo';
 });
 

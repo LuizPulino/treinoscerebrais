@@ -1,0 +1,214 @@
+/* Olhar Rápido — estilos do jogo (só tokens de css/tokens.css) */
+
+.olh {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.olh-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.olh-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Palco: onde a imagem aparece (grade 3x3) ---------- */
+.olh-palco,
+.olh-posicoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  width: min(100%, 30rem);
+  aspect-ratio: 1;
+  min-height: 0; /* sem isso, o tamanho natural dos ícones estica a grade */
+}
+
+.olh-casa,
+.olh-centro-vazio {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Alto contraste: o fundo do palco some, então ganha uma borda */
+:root[data-contraste="alto"] .olh-palco {
+  border: 2px solid var(--md-sys-color-outline);
+}
+
+.olh-palco {
+  gap: clamp(4px, 1.5vw, 10px);
+  padding: clamp(4px, 1.5vw, 10px);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.olh-casa {
+  display: grid;
+  place-items: center;
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.olh-figura {
+  width: 72%;
+  height: 72%;
+  color: var(--md-sys-color-on-surface);
+}
+
+.olh-fixacao {
+  width: 45%;
+  height: 45%;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Máscara: quadriculado que apaga a imagem */
+.olh-casa.mascara {
+  background:
+    repeating-conic-gradient(
+      var(--md-sys-color-on-surface) 0 25%,
+      var(--md-sys-color-surface) 0 50%
+    ) 0 0 / 22% 22%;
+}
+
+/* Retorno: resposta certa (verde) ou o que a pessoa errou (contorno vermelho) */
+.olh-casa.certa {
+  background: var(--app-color-acerto-container);
+  box-shadow: inset 0 0 0 3px var(--app-color-acerto);
+}
+
+.olh-casa.errada {
+  background: var(--md-sys-color-error-container);
+  box-shadow: inset 0 0 0 3px var(--md-sys-color-error);
+}
+
+.olh-casa.certa .olh-figura {
+  color: var(--app-color-on-acerto-container);
+}
+
+.olh-casa.errada .olh-figura {
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* ---------- Pergunta 1: qual veículo? ---------- */
+.olh-veiculos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+  touch-action: none;
+}
+
+.olh-opcao {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 10rem;
+  padding: var(--esp-2);
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.olh-opcao-ic {
+  width: 5rem;
+  height: 5rem;
+}
+
+.olh-opcao:active {
+  background: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+/* ---------- Pergunta 2: onde estava a estrela? ---------- */
+/* Botões sem vão: a área de toque cobre a célula inteira (D20) */
+.olh-posicoes {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.olh-posicao {
+  position: relative;
+  min-width: var(--app-alvo-toque-min);
+  min-height: var(--app-alvo-toque-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.olh-posicao::before {
+  content: "";
+  position: absolute;
+  inset: clamp(4px, 1.2vw, 7px);
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.olh-posicao:active::before {
+  background: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+.olh-posicao:focus-visible {
+  outline: none;
+}
+
+.olh-posicao:focus-visible::before {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* O centro mostra a cruz, lembrando que ali era o veículo */
+.olh-centro-vazio {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Retorno ---------- */
+.olh-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 2.5em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.olh-retorno .ic {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.olh-retorno.acerto {
+  color: var(--app-color-acerto);
+}
+
+.olh-retorno.erro {
+  color: var(--md-sys-color-error);
+}

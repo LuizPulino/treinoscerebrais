@@ -44,17 +44,23 @@ export function iniciarAtualizacao({ aoVersao, aoNovaVersao }) {
     const versao = await pedirVersao(navigator.serviceWorker.controller || pronto.active);
     if (versao) aoVersao(versao);
 
-    // Já existe uma versão nova esperando?
-    avisarSeEsperando(registro);
-
-    // Uma versão nova pode ser encontrada enquanto o app está aberto
-    registro.addEventListener('updatefound', () => {
-      const instalando = registro.installing;
+    // Acompanha uma versão nova até terminar de baixar, e então avisa
+    function acompanhar(instalando) {
       if (!instalando) return;
       instalando.addEventListener('statechange', () => {
         if (instalando.state === 'installed') avisarSeEsperando(registro);
       });
-    });
+    }
+
+    // Já existe uma versão nova esperando?
+    avisarSeEsperando(registro);
+
+    // Ao recarregar a página, o navegador procura a versão nova ANTES de o
+    // app terminar de carregar: ela pode já estar sendo baixada agora
+    acompanhar(registro.installing);
+
+    // Uma versão nova pode ser encontrada enquanto o app está aberto
+    registro.addEventListener('updatefound', () => acompanhar(registro.installing));
 
     // Ao voltar para o app (ex.: estava em segundo plano), procura atualização
     document.addEventListener('visibilitychange', () => {

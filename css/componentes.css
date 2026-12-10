@@ -15,6 +15,7 @@
 .botao,
 .botao-icone,
 .item,
+.cartao-jogo,
 .opcoes label {
   position: relative;
   overflow: hidden;
@@ -24,6 +25,7 @@
 .botao::after,
 .botao-icone::after,
 .item::after,
+.cartao-jogo::after,
 .opcoes label::after {
   content: "";
   position: absolute;
@@ -38,6 +40,7 @@
   .botao:hover::after,
   .botao-icone:hover::after,
   .item:hover::after,
+  .cartao-jogo:hover::after,
   .opcoes label:hover::after {
     opacity: var(--md-sys-state-hover);
   }
@@ -46,6 +49,7 @@
 .botao:active::after,
 .botao-icone:active::after,
 .item:active::after,
+.cartao-jogo:active::after,
 .opcoes label:active::after {
   opacity: var(--md-sys-state-pressed);
 }
@@ -191,6 +195,83 @@ h1.barra-titulo::after {
 :root[data-contraste="alto"] .grupo {
   box-shadow: none;
   border: 2px solid var(--md-sys-color-outline);
+}
+
+/* ---------- Lista de jogos (tela "Escolha o jogo") ---------- */
+.lista-jogos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada jogo é um cartão inteiro tocável: ícone, nome, habilidade e seta */
+.cartao-jogo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  width: 100%;
+  min-height: 6rem;
+  padding: var(--esp-3) var(--esp-2) var(--esp-3) var(--esp-3);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-sys-elevation-1);
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+:root[data-contraste="alto"] .cartao-jogo {
+  box-shadow: none;
+  border: 2px solid var(--md-sys-color-outline);
+}
+
+.cartao-jogo-icone {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.75rem;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-sizing: border-box;
+}
+
+.cartao-jogo-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+
+.cartao-jogo-texto .selo {
+  margin-bottom: var(--esp-1);
+  padding: 0.25rem var(--esp-1);
+}
+
+.cartao-jogo-nome {
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+}
+
+.cartao-jogo-habilidade {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 1rem;
+}
+
+.cartao-jogo-seta {
+  flex: none;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Letra "Maior": o ícone do jogo sai para sobrar espaço ao texto */
+html[data-fonte="maior"] .cartao-jogo-icone {
+  display: none;
 }
 
 /* ---------- Grupo de configurações (lista) ---------- */

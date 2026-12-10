@@ -378,6 +378,89 @@ As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem 
 
 ---
 
+## D21 — Segundo jogo: Olhar Rápido (v3.1.0)
+**Data:** 2026-12-10 · **Status:** Substituída por D23 (nunca publicada; código guardado em `dev/arquivo/olhar/`)
+
+**O jogo** (inspirado no treino de "campo de visão útil" do estudo ACTIVE):
+1. uma cruz no centro, para fixar o olhar;
+2. por um instante, um veículo no centro (carro ou caminhão) e uma estrela numa das 8 casas em volta;
+3. um quadriculado ("máscara") apaga a imagem da memória visual;
+4. duas perguntas, **sem limite de tempo**: qual veículo? onde estava a estrela?
+
+**Dificuldade:** o tempo da imagem cai de 1,5 s (nível 1) até 80 ms (nível 10), cada nível cerca de 28% mais rápido. A partir do nível 5 aparecem triângulos para confundir (de 2 a 7). *(v3.1.2: o início era 500 ms e, no teste, foi rápido demais para ver.)* No modo sem cronômetro, a imagem fica 50% mais tempo.
+
+**Técnica:**
+- `relogio.mostrarPor(ms)` conta o tempo em **quadros da tela**: o `esperar()` comum confere a cada 25 ms, o que é impreciso demais para 70 ms;
+- se houver pausa durante a imagem (inclusive a pausa automática ao bloquear o celular), a rodada é repetida com outra imagem, porque a pessoa não a viu;
+- `js/core/toque.js` reúne as regras de toque de D20 para os próximos jogos.
+
+**Moldura:**
+- o resultado usa a `unidade` de cada jogo ("8 de 10 rodadas", "6 de 8 sequências");
+- "Mais um?" agora leva a **outro jogo**, de outra habilidade (mostra o nome dele);
+- novo botão "Jogar de novo" repete o mesmo jogo.
+
+**Texto honesto:** o "Por que treinar isso?" diz que o menor risco de demência veio de **um único estudo** e precisa de confirmação.
+
+**Testado:**
+- partida completa em tempo real: erros de propósito reconhecidos, toque duplo ignorado, toque e teclado funcionando, resultado salvo;
+- pausa durante a imagem: a rodada foi repetida;
+- telas conferidas nos modos claro, escuro e alto contraste.
+
+---
+
+## D22 — "Treinar agora" abre a lista de jogos (v3.1.1)
+**Data:** 2026-12-10 · **Status:** Aceita (aguardando teste no celular)
+
+**Pedido:** ao tocar em "Treinar agora", poder escolher qual jogo jogar.
+
+**Decisão:**
+- "Treinar agora" abre a nova tela **"Escolha o jogo"** (`#jogos`);
+- o jogo do dia aparece **em primeiro**, com o selo "Sugestão de hoje": continua sendo um toque a mais só, e a variação de habilidades segue sugerida (micro-hábitos: fácil);
+- cada jogo é um cartão inteiro tocável, com ícone, nome, habilidade e seta. O ícone fica em `info.js` (`icone`);
+- com a letra "Maior", o ícone do jogo some para sobrar espaço ao texto;
+- os botões "Voltar" (da tela e do celular) fazem o caminho de volta: jogo → lista → início;
+- se o app abrir direto em `#jogo`, vale o jogo do dia.
+
+**Testado:** fluxo completo (lista → jogo → voltar → lista → voltar → início) e telas nos modos claro, escuro, alto contraste e letra "Maior".
+
+**Card de atualização no Live Server:** o card só aparece quando o `sw.js` muda. Mudar outros arquivos sem subir a `VERSAO` não gera versão nova, e o app continua abrindo os arquivos antigos guardados no cache. Por isso a lista de jogos virou a v3.1.1. Também passei a acompanhar uma versão nova que já esteja sendo baixada quando a página termina de carregar (`atualizacao.js`).
+
+---
+
+## D23 — Olhar Rápido sai, entra Pares (v3.1.3)
+**Data:** 2026-12-10 · **Status:** Aceita (aguardando teste no celular)
+
+**Por que o Olhar Rápido saiu:** no teste, a imagem rápida passou sem dar para ver. Mesmo mais lento, o jogo depende de "ver a tempo", e quem não consegue sente que falhou. **Regra para os próximos jogos:** evitar mecânicas em que o erro venha de algo que a pessoa não teve chance de perceber.
+
+O código foi guardado em `dev/arquivo/olhar/` (fora do site), para uma possível versão mais gentil no futuro. `relogio.mostrarPor()` e `js/core/toque.js` continuam no app.
+
+**Pares (o jogo da memória):**
+- 3 tabuleiros por partida; cada um termina quando todos os pares forem encontrados (não há "perder");
+- sem tempo para responder; duas cartas diferentes ficam abertas 1,5 s (2,5 s no modo sem cronômetro) antes de virar;
+- 8 figuras com **formas** bem diferentes (coração, estrela, sol, lua, flor, carro, nota musical, casa), sem depender de cor;
+- dificuldade = número de pares: 3 (níveis 1–2), 4 (3–4), 6 (5–7) e 8 (8–10). Um tabuleiro com no máximo tantas jogadas erradas quanto pares sobe um nível; um com mais de 2,5 vezes isso desce um nível;
+- par diferente tem som neutro (não o som de erro) e texto descritivo ("Lua e carro: não são iguais.");
+- verso da carta liso, com moldura clara (um "X" no verso lembrava erro);
+- toque tolerante a tremor (D20), e um toque repetido numa carta já aberta é ignorado.
+
+**Moldura:**
+- o jogo pode ter um `resumo(resultado)` próprio ("Você encontrou 10 pares em 12 jogadas.");
+- a comparação com a partida anterior passou a usar a **proporção** de acertos, porque o tamanho da partida muda com o nível.
+
+**Referência:** das Nair et al. 2016 (revisão Cochrane, memória após AVC); metadados conferidos no Crossref. O texto diz que a evidência ainda é fraca.
+
+**Testado:** partida completa automática (erros de propósito, toque duplo ignorado, nível subindo, resultado salvo) e telas nos modos claro, escuro, alto contraste e tabuleiro 4×4.
+
+**Cartas sem figura no Live Server (v3.1.4):** a versão 3.1.3 foi instalada no meio da alteração, antes de as figuras novas entrarem no sprite, porque o Live Server recarrega a cada arquivo salvo. Correções:
+- em endereços locais (localhost, 127.x, 192.168.x, 10.x, 172.16–31.x), o Service Worker busca sempre na rede e só usa o cache sem conexão. No site publicado, nada muda;
+- a `VERSAO` passa a ser **a última** alteração de cada rodada.
+
+**Ainda sem figura na v3.1.4 (Chrome no computador) → v3.1.5:** a causa real era o Chrome reaproveitar uma cópia velha de `img/simbolos.svg` que guarda na memória para os `<use href="img/simbolos.svg#…">`, sem passar pelo Service Worker. Os ícones antigos existiam nessa cópia; as figuras novas, não. Isso poderia acontecer também no site publicado, logo depois de uma atualização. Solução: `js/app.js` baixa o sprite e o coloca **dentro da página**, e todos os ícones usam só `<use href="#nome"/>`. Isso altera D12: o sprite continua num arquivo só, mas é inserido na página.
+
+**Figuras das cartas como imagens coloridas (sugestão do usuário):** cada figura é um arquivo SVG próprio em `games/pares/figuras/`, gerado a partir dos Material Symbols, com cor fixa: coração vermelho, estrela dourada, sol laranja, lua azul-índigo, flor rosa, carro azul, nota musical roxa e casa verde. Cor e forma juntas ajudam a memorizar, e quem não distingue cores reconhece pela forma. A frente da carta aberta é branca em todos os temas, como num baralho, e o par encontrado fica verde-claro com contorno verde grosso. As figuras saíram do sprite da interface.
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.
