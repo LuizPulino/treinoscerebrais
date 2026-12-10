@@ -5,16 +5,38 @@
 */
 
 import { lerConfig, salvarConfig, aplicarConfig } from './core/settings.js';
+import { jogoDoDia } from './core/jogos.js';
+import { treinouHoje, diasTreinadosNoMes, nomeDoMes } from './core/progresso.js';
+import { abrirJogo, encerrarJogo } from './telas/jogo.js';
+import { iniciarAtualizacao } from './core/atualizacao.js';
 
-// ---------- Service Worker (funcionar offline) ----------
-// Navegadores antigos não têm 'serviceWorker': o app funciona normalmente, só sem offline.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker
-      .register('./sw.js')
-      .catch((erro) => console.warn('Service Worker não registrado:', erro));
-  });
+// ---------- Service Worker: offline, versão e atualização (D19) ----------
+// Faz um elemento pulsar (reinicia a animação se ela já tiver acontecido)
+function pulsar(elemento) {
+  elemento.classList.remove('pulsar');
+  void elemento.offsetWidth; // força o navegador a "esquecer" a animação anterior
+  elemento.classList.add('pulsar');
 }
+
+iniciarAtualizacao({
+  aoVersao(versao) {
+    const elemento = document.getElementById('versao');
+    elemento.textContent = `v${versao}`;
+    pulsar(elemento);
+  },
+  aoNovaVersao(versao, atualizar) {
+    const elemento = document.getElementById('atualizacao-versao');
+    elemento.textContent = versao ? `v${versao}` : '';
+    pulsar(elemento);
+    document.getElementById('atualizacao').hidden = false;
+    document.body.dataset.atualizacao = 'sim';
+    document.getElementById('atualizar').onclick = (evento) => {
+      evento.currentTarget.disabled = true;
+      evento.currentTarget.textContent = 'Atualizando…';
+      atualizar();
+    };
+  },
+});
 
 // ---------- Configurações ----------
 const config = lerConfig();
@@ -63,11 +85,24 @@ function mostrarTela({ focar }) {
   return nome;
 }
 
+// O que fazer ao entrar ou sair de cada tela
+function aoTrocarTela(anterior, nova) {
+  document.body.dataset.tela = nova; // o CSS esconde o card de atualização durante o jogo
+  if (anterior === 'jogo' && nova !== 'jogo') encerrarJogo();
+  if (nova === 'jogo' && anterior !== 'jogo') abrirJogo(jogoDoDia(), { avisarErro: avisar });
+  if (nova === 'inicio') atualizarInicio();
+  // Saindo do jogo com uma versão nova esperando: o card reaparece pulsando
+  if (anterior === 'jogo' && nova !== 'jogo' && !document.getElementById('atualizacao').hidden) {
+    pulsar(document.getElementById('atualizacao-versao'));
+  }
+}
+
 let telaAtual = mostrarTela({ focar: false });
 let veioDoInicio = false;
 
 window.addEventListener('hashchange', () => {
   const nova = mostrarTela({ focar: true });
+  aoTrocarTela(telaAtual, nova);
   veioDoInicio = telaAtual === 'inicio' && nova !== 'inicio';
   telaAtual = nova;
 });
@@ -91,6 +126,7 @@ const saudacao =
 document.getElementById('saudacao').textContent = saudacao;
 
 // ---------- Aviso rápido (snackbar) ----------
+// (function: pode ser usada antes desta linha, pois o JavaScript "eleva" funções)
 const avisoRapido = document.getElementById('aviso-rapido');
 let temporizador;
 
@@ -101,8 +137,24 @@ function avisar(texto) {
   temporizador = setTimeout(() => avisoRapido.classList.remove('visivel'), 4000);
 }
 
-// ---------- Treinar agora ----------
-// Ainda não há jogos: por enquanto, só avisa.
+// ---------- Tela inicial: já treinou hoje? ----------
+function atualizarInicio() {
+  const jaTreinou = treinouHoje();
+  document.getElementById('hoje').hidden = !jaTreinou;
+  document.getElementById('convite').textContent = jaTreinou
+    ? 'Quer treinar mais um pouco?'
+    : 'Que tal um treino de 1 minuto?';
+  if (jaTreinou) {
+    const dias = diasTreinadosNoMes();
+    document.getElementById('hoje-texto').textContent =
+      `Você já treinou hoje. ${dias} ${dias === 1 ? 'dia treinado' : 'dias treinados'} em ${nomeDoMes()}.`;
+  }
+}
+
+// ---------- Treinar agora: abre o jogo do dia ----------
 document.getElementById('treinar').addEventListener('click', () => {
-  avisar('O primeiro jogo está chegando. Volte em breve!');
+  location.hash = 'jogo';
 });
+
+// Primeira abertura: prepara a tela em que o app abriu
+aoTrocarTela(null, telaAtual);

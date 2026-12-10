@@ -136,6 +136,17 @@ h1.barra-titulo::after {
   height: 2rem;
 }
 
+/* Botão tonal (ação secundária) */
+.botao-tonal {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  box-shadow: none;
+}
+
+:root[data-contraste="alto"] .botao-tonal {
+  border: 2px solid var(--md-sys-color-outline);
+}
+
 /* ---------- Chip ---------- */
 .selo {
   display: inline-block;
@@ -370,6 +381,102 @@ html[data-fonte="maior"] .item-cabeca .ic {
   display: none;
 }
 
+/* Versão ao lado do nome, na barra superior */
+.versao {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/*
+  Pulso nos números de versão (barra e card de atualização).
+  Pulsa 3 vezes e para: movimento automático por mais de 5 segundos
+  distrai e cansa (WCAG 2.2.2). Quem pediu "reduzir movimento" no
+  aparelho não vê a animação (regra em base.css).
+  O JavaScript adiciona a classe .pulsar quando o número aparece.
+*/
+@keyframes pulsar {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+    color: var(--md-sys-color-primary);
+  }
+}
+
+.pulsar {
+  display: inline-block;
+  animation: pulsar 1.5s var(--md-sys-motion-easing-standard) 3;
+}
+
+/* ---------- Card de nova versão (D19) ---------- */
+.card-atualizacao {
+  position: fixed;
+  left: 50%;
+  bottom: var(--esp-2);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  width: min(calc(100% - 2 * var(--esp-2)), var(--app-largura-max));
+  padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-3);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-sys-elevation-3);
+  transform: translateX(-50%);
+}
+
+.card-atualizacao > .ic {
+  width: 2rem;
+  height: 2rem;
+  color: var(--md-sys-color-primary);
+}
+
+.card-atualizacao-texto {
+  flex: 1;
+  min-width: 8em;
+  font-weight: 600;
+}
+
+/* Botão menor, que não ocupa a largura toda (continua com 64px de altura) */
+.botao-compacto {
+  width: auto;
+  min-height: var(--app-alvo-toque-min);
+  padding: var(--esp-1) var(--esp-3);
+  font-size: var(--md-sys-typescale-label-large-size);
+}
+
+.botao-compacto .ic {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.botao:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+:root[data-contraste="alto"] .card-atualizacao {
+  border: 2px solid var(--md-sys-color-outline);
+}
+
+/* Durante o jogo o card some, para não atrapalhar (volta ao sair do jogo) */
+body[data-tela="jogo"] .card-atualizacao {
+  display: none;
+}
+
+/* Com o card visível, sobra espaço no fim da página e o aviso rápido sobe */
+body[data-atualizacao] main {
+  padding-bottom: 10rem;
+}
+
+body[data-atualizacao]:not([data-tela="jogo"]) .aviso-rapido {
+  bottom: 9rem;
+}
+
 /* ---------- Aviso rápido (snackbar) ---------- */
 .aviso-rapido {
   position: fixed;
@@ -413,4 +520,25 @@ html[data-fonte="maior"] .item-cabeca .ic {
 
 .nota .ic {
   vertical-align: -0.3em;
+}
+
+/* "Você já treinou hoje" */
+.hoje {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-2);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--app-color-acerto-container);
+  color: var(--app-color-on-acerto-container);
+  font-weight: 600;
+}
+
+.hoje .ic {
+  width: 2rem;
+  height: 2rem;
+}
+
+:root[data-contraste="alto"] .hoje {
+  border: 2px solid var(--md-sys-color-outline);
 }

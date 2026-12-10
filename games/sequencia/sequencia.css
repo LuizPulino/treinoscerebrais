@@ -1,0 +1,121 @@
+/* Sequência de Luzes — estilos do jogo (só tokens de css/tokens.css) */
+
+.seq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.seq-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.seq-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Barra do tempo restante (some no modo sem cronômetro) */
+.seq-tempo {
+  width: min(100%, 26rem);
+  height: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.seq-tempo.ativo {
+  visibility: visible;
+}
+
+.seq-tempo span {
+  display: block;
+  height: 100%;
+  background: var(--md-sys-color-primary);
+  transform-origin: left;
+}
+
+/* Grade de quadrados */
+.seq-grade {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
+  gap: clamp(8px, 2.5vw, 14px);
+  width: min(100%, 26rem);
+  aspect-ratio: 1;
+}
+
+.seq-celula {
+  min-width: var(--app-alvo-toque-min);
+  min-height: var(--app-alvo-toque-min);
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-highest);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.seq-grade.bloqueada .seq-celula {
+  cursor: default;
+}
+
+/* Quadrado acendendo na sequência */
+.seq-celula.acesa {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  transform: scale(1.05);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+/* Quadrado tocado pela pessoa */
+.seq-celula.tocada {
+  background: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+/* Sequência certa, mostrada depois de um erro */
+.seq-celula.certa {
+  background: var(--app-color-acerto);
+  border-color: var(--app-color-acerto);
+}
+
+/* Retorno de acerto/erro: ícone + texto + cor */
+.seq-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 2.5em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.seq-retorno .ic {
+  width: 2rem;
+  height: 2rem;
+}
+
+.seq-retorno.acerto {
+  color: var(--app-color-acerto);
+}
+
+.seq-retorno.erro {
+  color: var(--md-sys-color-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seq-celula.acesa {
+    transform: none;
+  }
+}

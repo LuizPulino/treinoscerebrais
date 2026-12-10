@@ -113,12 +113,20 @@ treinoscerebrais/
   js/
     app.js          → navegação entre telas
     core/
-      storage.js    → salvar e ler o progresso
-      settings.js   → fonte, contraste, modo sem tempo
+      storage.js    → salvar e ler os dados no aparelho
+      settings.js   → fonte, tema, contraste, modo sem tempo, som
       difficulty.js → dificuldade adaptativa
+      relogio.js    → esperas com pausa e cancelamento
+      som.js        → sons suaves
+      progresso.js  → dias treinados e histórico
+      jogos.js      → lista de jogos e jogo do dia
+      atualizacao.js → Service Worker, versão e aviso de nova versão
+    telas/
+      jogo.js       → moldura comum dos jogos
   games/
     <jogo>/
       <jogo>.js     → lógica do jogo
+      <jogo>.css    → estilos do jogo (opcional)
       info.js       → nome, importância, referência
   fonts/            → Montserrat (woff2 + licença)
   img/
@@ -253,7 +261,7 @@ As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem 
 ---
 
 ## D16 — Manifest e estratégia offline do Service Worker
-**Data:** 2026-12-10 · **Status:** Aceita
+**Data:** 2026-12-10 · **Status:** Manifest aceito; a estratégia do Service Worker foi **substituída pela D19**
 
 **Manifest (`manifest.json`):**
 - Nome "Treinos Cerebrais", nome curto "Treinos" (aparece embaixo do ícone), modo `standalone` (abre como app, sem barra do navegador).
@@ -289,6 +297,58 @@ As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem 
 - Um pequeno script no `<head>` aplica tema, contraste e letra **antes** de a página aparecer, para não "piscar".
 
 **Arquivos:** `css/componentes.css` (componentes Material), `js/core/storage.js` (salvar e ler), `js/core/settings.js` (configurações), `img/simbolos.svg` (ícones).
+
+---
+
+## D18 — Primeiro jogo (Sequência de Luzes) e moldura comum
+**Data:** 2026-12-10 · **Status:** Aceita
+
+**Por que começar por ele:** regras simples e sem depender de tempo de reação, o melhor para construir e testar a moldura comum a todos os jogos.
+
+**Moldura (`js/telas/jogo.js`):** apresentação, "Como jogar?", "Por que treinar isso?" com as pesquisas, partida com **Pausar** e **Sair**, celebração ("Treino feito!", comparação gentil só com a própria pessoa, dias treinados no mês), **"Mais um?"** e, depois de 3 partidas no dia, a sugestão de descansar. A partida **pausa sozinha** se a pessoa trocar de app ou bloquear a tela.
+
+**Núcleo novo (`js/core/`):** `difficulty.js` (níveis e ajuste), `relogio.js` (esperas com pausa e cancelamento), `som.js` (sons suaves gerados na hora, sem arquivos), `progresso.js` (dias treinados e histórico), `jogos.js` (lista de jogos e jogo do dia).
+
+**Sequência de Luzes:**
+- 8 sequências por partida. Níveis de 1 a 10 mudam o tamanho da sequência (2 a 9), a grade (3×3 ou 4×4) e o ritmo.
+- Modo normal: barra de tempo para responder. **Modo sem cronômetro:** sem barra, sem limite, e luzes 30% mais lentas.
+- Depois de um erro, a sequência certa é mostrada de novo, devagar.
+
+**Referências:** os dados (autores, ano, título, revista) das 4 referências foram conferidos no Crossref em 2026-12-10. **Falta conferir a conclusão** de cada uma (D05). Até lá, elas aparecem como "(em verificação)".
+
+**Testado** com uma partida automática no navegador: 8 rodadas, acerto e erro, dificuldade subindo, resultado salvo e celebração, sem erros.
+
+**Pendente:**
+- a demonstração animada antes da primeira partida (plano, 2.1);
+- avaliar o ritmo da dificuldade jogando de verdade: com meio passo a cada 2 acertos, são 4 acertos seguidos para subir um nível.
+
+---
+
+## D19 — Versão visível e atualização com o toque da pessoa
+**Data:** 2026-12-10 · **Status:** Aceita · **Substitui:** a estratégia de cache da D16
+
+**Decisão:**
+- A versão do app aparece na barra superior, ao lado do nome (ex.: **v3.0.0**).
+- Quando há uma versão nova, ela é baixada em segundo plano e fica **esperando**. Um card na parte de baixo da tela mostra **"Nova versão vX.Y.Z"** e o botão **Atualizar**. Só ao tocar nele a versão troca e a página recarrega.
+- O card **some durante o jogo**, para não atrapalhar, e volta ao sair.
+- Os números de versão (barra e card) **pulsam 3 vezes** quando aparecem (cerca de 4,5 s) e param. Animação sem fim distrai e cansa (WCAG 2.2.2), e quem pediu "reduzir movimento" no aparelho não vê o pulso. Ao sair do jogo com uma versão nova esperando, o número do card pulsa de novo.
+- O app procura atualizações ao abrir e sempre que volta do segundo plano.
+
+**Estratégia de cache (nova):**
+- Cada versão tem sua própria "caixa" no cache (`treinos-v3.0.0`), baixada inteira do servidor na instalação, ignorando cópias antigas do navegador.
+- O app abre **sempre da caixa da versão ativa**: rápido, offline e **sem misturar arquivos** de versões diferentes. A estratégia anterior (D16) podia juntar um HTML novo com um JavaScript antigo.
+- Páginas que não estão no cache vêm da internet. Sem internet, abre o app.
+
+**Versão (`VERSAO` no `sw.js`), no formato MAIOR.MENOR.CORREÇÃO:**
+- CORREÇÃO (3.0.0 → 3.0.1): consertos e ajustes pequenos;
+- MENOR (3.0.1 → 3.1.0): novidade, como um jogo novo;
+- MAIOR (3.1.0 → 4.0.0): mudança grande, como trocar o formato dos dados salvos.
+
+**Regra de ouro:** **qualquer** mudança publicada exige aumentar a `VERSAO`. Sem isso, quem já tem o app continua na versão antiga. Arquivo novo também entra na lista `ARQUIVOS`.
+
+**No desenvolvimento (Live Server):** o app passa a abrir da caixa guardada, então mudanças nos arquivos **não aparecem** só recarregando. Deixe marcado **F12 → Application → Service workers → Update on reload**, ou use **Bypass for network**.
+
+**Testado** no navegador: primeira visita sem card; versão nova detectada com o card visível; card escondido no jogo; "Atualizar" troca a versão, recarrega e apaga a caixa antiga.
 
 ---
 

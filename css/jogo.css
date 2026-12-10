@@ -1,0 +1,159 @@
+/* Moldura dos jogos: apresentação, pausa e fim (js/telas/jogo.js) */
+
+/* ---------- Apresentação ---------- */
+.jogo-habilidade {
+  margin-top: var(--esp-2);
+}
+
+.jogo-frase {
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 600;
+  margin-bottom: var(--esp-3);
+}
+
+/* Blocos que abrem e fecham (Como jogar? / Por que treinar isso?) */
+.dobra {
+  margin-top: var(--esp-2);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.dobra summary {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--app-alvo-toque-min);
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--md-sys-shape-corner-medium);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dobra summary::-webkit-details-marker {
+  display: none;
+}
+
+.dobra summary .ic {
+  color: var(--md-sys-color-primary);
+}
+
+/* Seta que gira ao abrir */
+.dobra summary::after {
+  content: "";
+  margin-left: auto;
+  width: 0.7em;
+  height: 0.7em;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.dobra[open] summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+.dobra-corpo {
+  padding: 0 var(--esp-2) var(--esp-2);
+}
+
+.dobra-corpo h3 {
+  margin: var(--esp-3) 0 var(--esp-1);
+  font-size: var(--md-sys-typescale-title-medium-size);
+}
+
+.dobra-corpo ol,
+.dobra-corpo ul {
+  padding-left: 1.4em;
+  margin: 0;
+}
+
+.referencias li {
+  margin-bottom: var(--esp-2);
+  overflow-wrap: anywhere;
+}
+
+:root[data-contraste="alto"] .dobra {
+  border: 2px solid var(--md-sys-color-outline);
+}
+
+/* ---------- Partida ---------- */
+#jogo-area {
+  padding-top: var(--esp-1);
+}
+
+/* ---------- Pausa ---------- */
+.pausa {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-2);
+  background: rgb(0 0 0 / 0.6);
+}
+
+.pausa-caixa {
+  width: min(100%, 26rem);
+  padding: var(--esp-4) var(--esp-3);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-sys-elevation-3);
+  text-align: center;
+}
+
+.pausa-caixa h2 {
+  margin-top: 0;
+}
+
+:root[data-contraste="alto"] .pausa-caixa {
+  border: 2px solid var(--md-sys-color-outline);
+}
+
+/* ---------- Fim ---------- */
+.fim {
+  text-align: center;
+  padding-top: var(--esp-3);
+}
+
+.fim-icone {
+  width: 5rem;
+  height: 5rem;
+  fill: var(--md-sys-color-primary);
+}
+
+.fim h2 {
+  margin: var(--esp-2) 0;
+  font-size: var(--md-sys-typescale-headline-medium-size);
+  color: var(--md-sys-color-primary);
+}
+
+.fim h2:focus {
+  outline: none;
+}
+
+.fim-resultado {
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+}
+
+.fim-dias {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--app-color-acerto-container);
+  color: var(--app-color-on-acerto-container);
+  font-weight: 600;
+}
+
+.fim-acoes {
+  display: grid;
+  gap: var(--esp-2);
+  margin-top: var(--esp-4);
+}

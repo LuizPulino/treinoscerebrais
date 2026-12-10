@@ -1,0 +1,52 @@
+/*
+  Sequência de Luzes — informações do jogo (sem lógica).
+  Contrato em dev/plano-jogos.md, seção 2.5.
+*/
+
+export default {
+  id: 'sequencia',
+  nome: 'Sequência de Luzes',
+  habilidade: 'Memória de trabalho',
+  frase: 'Observe os quadrados que acendem e toque neles na mesma ordem.',
+  rodadas: 8,
+  comoJogar: [
+    'Alguns quadrados acendem, um de cada vez.',
+    'Quando aparecer “Sua vez!”, toque nos mesmos quadrados, na mesma ordem.',
+    'Acertou? A próxima sequência pode ficar um pouco maior. Errou? Ela fica mais curta.',
+    'São 8 sequências. Você pode pausar a qualquer momento.',
+  ],
+  porQue: [
+    'A memória de trabalho é como uma mesa de trabalho da mente: guarda, por alguns segundos, o que você precisa usar agora. Por exemplo, um número de telefone, os passos de uma receita ou o caminho até um lugar.',
+    'Este jogo exercita a memória de trabalho visual e espacial: lembrar onde e em que ordem as coisas aconteceram. Ele é inspirado no teste dos Blocos de Corsi, usado há décadas por neuropsicólogos.',
+    'As pesquisas mostram que treinar melhora o desempenho neste tipo de tarefa. Se essa melhora passa para outras atividades do dia a dia, os cientistas ainda discutem. Por isso, pense no jogo como um exercício para a mente, e não como um remédio.',
+  ],
+  referencias: [
+    {
+      autores: 'Kessels, R. P. C.; van Zandvoort, M. J. E.; Postma, A.; Kappelle, L. J.; de Haan, E. H. F.',
+      ano: 2000,
+      titulo: 'The Corsi Block-Tapping Task: standardization and normative data',
+      revista: 'Applied Neuropsychology, 7(4), 252–258',
+      doi: '10.1207/S15324826AN0704_8',
+      idioma: 'en',
+      conferida: false, // metadados conferidos no Crossref em 2026-12-10; falta conferir a conclusão (D05)
+    },
+    {
+      autores: 'Klingberg, T.',
+      ano: 2010,
+      titulo: 'Training and plasticity of working memory',
+      revista: 'Trends in Cognitive Sciences, 14(7), 317–324',
+      doi: '10.1016/j.tics.2010.05.002',
+      idioma: 'en',
+      conferida: false,
+    },
+    {
+      autores: 'Melby-Lervåg, M.; Hulme, C.',
+      ano: 2013,
+      titulo: 'Is working memory training effective? A meta-analytic review',
+      revista: 'Developmental Psychology, 49(2), 270–291',
+      doi: '10.1037/a0028228',
+      idioma: 'en',
+      conferida: false,
+    },
+  ],
+};

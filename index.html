@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/jogo.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -35,6 +36,7 @@
       <span class="barra-marca">
         <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#psychology-fill"/></svg>
         Treinos Cerebrais
+        <span class="versao" id="versao"></span>
       </span>
       <a class="botao-icone" href="#config" aria-label="Configurações">
         <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#settings"/></svg>
@@ -43,7 +45,12 @@
 
     <main>
       <h1 class="saudacao" id="saudacao" tabindex="-1">Olá!</h1>
-      <p class="convite">Que tal um treino de 1 minuto?</p>
+      <p class="convite" id="convite">Que tal um treino de 1 minuto?</p>
+
+      <p class="hoje" id="hoje" hidden>
+        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#check_circle-fill"/></svg>
+        <span id="hoje-texto">Você já treinou hoje.</span>
+      </p>
 
       <button class="botao" type="button" id="treinar">
         <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#play_arrow-fill"/></svg>
@@ -156,6 +163,107 @@
         </p>
       </form>
     </main>
+  </div>
+
+  <!-- ==================== Jogo (moldura comum: js/telas/jogo.js) ==================== -->
+  <div data-tela="jogo" hidden>
+    <header class="barra">
+      <button class="botao-icone" type="button" id="jogo-sair" aria-label="Sair do jogo">
+        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#close"/></svg>
+      </button>
+      <h1 class="barra-titulo" id="jogo-titulo" tabindex="-1">Jogo</h1>
+      <button class="botao-icone" type="button" id="jogo-pausar" aria-label="Pausar" hidden>
+        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#pause"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <!-- 1. Apresentação -->
+      <section id="jogo-apresentacao">
+        <span class="selo jogo-habilidade" id="jogo-habilidade"></span>
+        <p class="jogo-frase" id="jogo-frase"></p>
+
+        <button class="botao" type="button" id="jogo-comecar">
+          <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#play_arrow-fill"/></svg>
+          Começar
+        </button>
+
+        <details class="dobra">
+          <summary>
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#help"/></svg>
+            Como jogar?
+          </summary>
+          <div class="dobra-corpo">
+            <ol id="jogo-passos"></ol>
+          </div>
+        </details>
+
+        <details class="dobra">
+          <summary>
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#science"/></svg>
+            Por que treinar isso?
+          </summary>
+          <div class="dobra-corpo">
+            <div id="jogo-porque"></div>
+            <h3>Pesquisas</h3>
+            <ul class="referencias" id="jogo-refs"></ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. Partida: o jogo desenha aqui -->
+      <section id="jogo-area" hidden></section>
+
+      <!-- 3. Fim e celebração -->
+      <section class="fim" id="jogo-fim" hidden>
+        <svg class="fim-icone" aria-hidden="true"><use href="img/simbolos.svg#celebration"/></svg>
+        <h2 id="fim-titulo" tabindex="-1">Treino feito!</h2>
+        <p class="fim-resultado" id="fim-resultado"></p>
+        <p id="fim-comparacao"></p>
+        <p>
+          <span class="fim-dias">
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#calendar_month"/></svg>
+            <span id="fim-dias"></span>
+          </span>
+        </p>
+        <p class="nota" id="fim-descanso" hidden>Bom trabalho por hoje! Descansar também faz parte. Até amanhã!</p>
+
+        <div class="fim-acoes">
+          <button class="botao" type="button" id="fim-mais">
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#replay"/></svg>
+            Mais um?
+          </button>
+          <button class="botao botao-tonal" type="button" id="fim-inicio">
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#home"/></svg>
+            Voltar ao início
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pausa -->
+    <div class="pausa" id="jogo-pausa" role="dialog" aria-modal="true" aria-labelledby="pausa-titulo" hidden>
+      <div class="pausa-caixa">
+        <h2 id="pausa-titulo">Jogo pausado</h2>
+        <div class="fim-acoes">
+          <button class="botao" type="button" id="pausa-continuar">
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#play_arrow-fill"/></svg>
+            Continuar
+          </button>
+          <button class="botao botao-tonal" type="button" id="pausa-sair">
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#close"/></svg>
+            Sair do jogo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card de nova versão (js/core/atualizacao.js) -->
+  <div class="card-atualizacao" id="atualizacao" role="status" hidden>
+    <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#browser_updated"/></svg>
+    <span class="card-atualizacao-texto">Nova versão <strong id="atualizacao-versao"></strong></span>
+    <button class="botao botao-compacto" type="button" id="atualizar">Atualizar</button>
   </div>
 
   <!-- Aviso rápido (snackbar), anunciado por leitores de tela -->

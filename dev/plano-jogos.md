@@ -104,16 +104,21 @@ export default {
 
 **`<id>.js`**: a lógica do jogo.
 ```js
-// Monta o jogo dentro de `area` e resolve a Promise quando a partida termina.
-export function iniciar(area, { nivel, semTempo }) {
-  return new Promise((resolver) => {
-    // ... jogo acontece ...
-    resolver({ acertos, erros, tempoMedioMs, nivelFinal });
-  });
+// Monta o jogo dentro de `area` e devolve o resultado quando a partida termina.
+export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas }) {
+  // ... jogo acontece, usando relogio.esperar(ms) em vez de setTimeout ...
+  return { acertos, erros, tempoMedioMs, nivelFinal };
 }
 ```
 
-O núcleo do app (`js/core/`) cuida do que é comum: escolher o jogo do dia, salvar resultados, celebração e calendário. O jogo só cuida de si mesmo.
+- `nivel`: nível inicial (1 a 10, com meios passos), já com o aquecimento aplicado.
+- `relogio` (`js/core/relogio.js`): **toda espera do jogo passa por `relogio.esperar(ms)`**, para a pausa e o cancelamento funcionarem. `relogio.agora()` mede o tempo sem contar pausas.
+- `som`: se `true`, o jogo pode usar `js/core/som.js`.
+- Ajuste de nível durante a partida: `criarAjuste(nivel)` de `js/core/difficulty.js`.
+
+**`<id>.css`** (opcional): estilos do jogo, usando só os tokens. A moldura carrega este arquivo sozinha.
+
+A **moldura** (`js/telas/jogo.js`) cuida do que é comum: apresentação, "Como jogar?", "Por que treinar isso?", pausa, sair, salvar resultado, celebração e dias treinados. O jogo só cuida de si mesmo.
 
 ### 2.6 Dados salvos no aparelho (D01)
 
