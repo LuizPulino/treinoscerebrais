@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-fonte="normal" data-tema="auto" data-contraste="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,48 +10,156 @@
   <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
+
+  <!-- Aplica as configurações salvas antes de a página aparecer (ver js/core/settings.js) -->
+  <script>
+    try {
+      var c = (JSON.parse(localStorage.getItem('treinos')) || {}).config || {};
+      var r = document.documentElement;
+      r.dataset.fonte = c.tamanhoFonte || 'normal';
+      r.dataset.tema = c.tema || 'auto';
+      r.dataset.contraste = c.altoContraste ? 'alto' : 'normal';
+    } catch (e) {}
+  </script>
+
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <main>
-    <span class="selo">Em desenvolvimento</span>
 
-    <h1>Treinos Cerebrais</h1>
+  <!-- ==================== Tela inicial ==================== -->
+  <div data-tela="inicio">
+    <header class="barra">
+      <span class="barra-marca">
+        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#psychology-fill"/></svg>
+        Treinos Cerebrais
+      </span>
+      <a class="botao-icone" href="#config" aria-label="Configurações">
+        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#settings"/></svg>
+      </a>
+    </header>
 
-    <p>
-      Jogos gratuitos para treinar atenção, memória e raciocínio todos os dias,
-      sem limite de partidas, sem cadastro e sem propaganda.
-    </p>
+    <main>
+      <h1 class="saudacao" id="saudacao" tabindex="-1">Olá!</h1>
+      <p class="convite">Que tal um treino de 1 minuto?</p>
 
-    <p>
-      O app está sendo feito para todos que quiserem treinar, de qualquer
-      idade e em qualquer momento da vida, com jogos fáceis de usar e que
-      se adaptam ao ritmo de cada pessoa.
-    </p>
+      <button class="botao" type="button" id="treinar">
+        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#play_arrow-fill"/></svg>
+        Treinar agora
+      </button>
 
-    <section class="cartao" aria-labelledby="titulo-vem-ai">
-      <h2 id="titulo-vem-ai">O que vem por aí</h2>
-      <ul>
-        <li>Jogos de atenção, memória, velocidade e palavras.</li>
-        <li>Botões grandes, letras ajustáveis e modo sem cronômetro.</li>
-        <li>Funciona sem internet e pode ser instalado no celular.</li>
-        <li>Cada jogo explica por que é importante e mostra a pesquisa científica que o fundamenta.</li>
-        <li>Seu progresso fica guardado só no seu aparelho.</li>
-      </ul>
-    </section>
+      <section class="cartao" aria-labelledby="titulo-vem-ai">
+        <span class="selo">Em desenvolvimento</span>
+        <h2 id="titulo-vem-ai">O que vem por aí</h2>
+        <ul>
+          <li>Jogos de atenção, memória, velocidade e palavras.</li>
+          <li>Treinos curtos, de 1 minuto, para fazer todo dia.</li>
+          <li>Cada jogo explica por que é importante e mostra a pesquisa científica que o fundamenta.</li>
+          <li>Seu progresso fica guardado só no seu aparelho.</li>
+        </ul>
+      </section>
 
-    <aside class="aviso">
-      <p>
-        <strong>Importante:</strong> estes jogos são um exercício para a mente
-        e não substituem o acompanhamento de profissionais de saúde.
-      </p>
-    </aside>
+      <aside class="aviso">
+        <p>
+          <strong>Importante:</strong> estes jogos são um exercício para a mente
+          e não substituem o acompanhamento de profissionais de saúde.
+        </p>
+      </aside>
 
-    <footer>
-      <p>Projeto voluntário e gratuito.</p>
-    </footer>
-  </main>
+      <footer>
+        <p>Projeto voluntário e gratuito.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== Configurações ==================== -->
+  <div data-tela="config" hidden>
+    <header class="barra">
+      <button class="botao-icone" type="button" id="voltar" aria-label="Voltar">
+        <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#arrow_back"/></svg>
+      </button>
+      <h1 class="barra-titulo" tabindex="-1">Configurações</h1>
+    </header>
+
+    <main>
+      <form id="form-config">
+
+        <h2 class="grupo-titulo" id="titulo-leitura">Leitura</h2>
+        <div class="grupo" role="group" aria-labelledby="titulo-leitura">
+
+          <fieldset class="item-bloco">
+            <legend class="item-cabeca">
+              <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#format_size"/></svg>
+              <span class="item-titulo">Tamanho da letra</span>
+            </legend>
+            <div class="opcoes">
+              <input type="radio" name="tamanhoFonte" value="normal" id="fonte-normal">
+              <label for="fonte-normal"><span class="radio" aria-hidden="true"></span>Normal</label>
+              <input type="radio" name="tamanhoFonte" value="grande" id="fonte-grande">
+              <label for="fonte-grande"><span class="radio" aria-hidden="true"></span>Grande</label>
+              <input type="radio" name="tamanhoFonte" value="maior" id="fonte-maior">
+              <label for="fonte-maior"><span class="radio" aria-hidden="true"></span>Maior</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="item-bloco">
+            <legend class="item-cabeca">
+              <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#brightness_6"/></svg>
+              <span class="item-titulo">Tema</span>
+            </legend>
+            <div class="opcoes">
+              <input type="radio" name="tema" value="auto" id="tema-auto">
+              <label for="tema-auto"><span class="radio" aria-hidden="true"></span>Automático</label>
+              <input type="radio" name="tema" value="claro" id="tema-claro">
+              <label for="tema-claro"><span class="radio" aria-hidden="true"></span>Claro</label>
+              <input type="radio" name="tema" value="escuro" id="tema-escuro">
+              <label for="tema-escuro"><span class="radio" aria-hidden="true"></span>Escuro</label>
+            </div>
+          </fieldset>
+
+          <label class="item">
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#contrast"/></svg>
+            <span class="item-texto">
+              <span class="item-titulo">Alto contraste</span>
+              <span class="item-sub">Cores mais fortes e contornos marcados.</span>
+            </span>
+            <input class="interruptor" type="checkbox" role="switch" name="altoContraste">
+          </label>
+        </div>
+
+        <h2 class="grupo-titulo" id="titulo-jogos">Jogos</h2>
+        <div class="grupo" role="group" aria-labelledby="titulo-jogos">
+          <label class="item">
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#timer_off"/></svg>
+            <span class="item-texto">
+              <span class="item-titulo">Modo sem cronômetro</span>
+              <span class="item-sub">Sem contagem regressiva e sem tempo limite para responder.</span>
+            </span>
+            <input class="interruptor" type="checkbox" role="switch" name="semTempo">
+          </label>
+
+          <label class="item">
+            <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#volume_up"/></svg>
+            <span class="item-texto">
+              <span class="item-titulo">Som</span>
+              <span class="item-sub">Sons suaves de acerto e de fim de partida.</span>
+            </span>
+            <input class="interruptor" type="checkbox" role="switch" name="som">
+          </label>
+        </div>
+
+        <p class="nota">
+          <svg class="ic" aria-hidden="true"><use href="img/simbolos.svg#info"/></svg>
+          As configurações ficam salvas só neste aparelho.
+        </p>
+      </form>
+    </main>
+  </div>
+
+  <!-- Aviso rápido (snackbar), anunciado por leitores de tela -->
+  <div class="aviso-rapido" id="aviso-rapido" role="status" aria-live="polite"></div>
+
 </body>
 </html>

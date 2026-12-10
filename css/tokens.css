@@ -1,5 +1,5 @@
 /*
-  Tokens de design (D03, D09 e D12).
+  Tokens de design (D03, D09, D12, D13).
 
   Segue os PRINCÍPIOS do Material Design 3 (papéis de cor, escala tipográfica,
   formas, elevação, camadas de estado e movimento), sem usar o framework.
@@ -7,9 +7,14 @@
   a consulta à documentação oficial: https://m3.material.io
 
   Cor-semente: azul do manual da marca SSVP (#0064b6).
+
+  Tema e contraste são escolhidos nas Configurações e gravados como atributos
+  no <html> (js/core/settings.js):
+    data-tema="auto" | "claro" | "escuro"
+    data-contraste="normal" | "alto"
 */
 
-/* ---------- Fontes locais (offline, licença SIL OFL) ---------- */
+/* ---------- Fonte local (offline, licença SIL OFL) ---------- */
 @font-face {
   font-family: "Montserrat";
   src: url("../fonts/montserrat.woff2") format("woff2");
@@ -30,6 +35,8 @@
   --md-sys-color-on-primary: #ffffff;
   --md-sys-color-primary-container: #d5e3ff;
   --md-sys-color-on-primary-container: #001c3b;
+  --md-sys-color-secondary-container: #d7e3f7;
+  --md-sys-color-on-secondary-container: #101c2b;
 
   --md-sys-color-error: #ba1a1a;
   --md-sys-color-on-error: #ffffff;
@@ -46,6 +53,8 @@
   --md-sys-color-surface-container-highest: #e1e2e8;
   --md-sys-color-outline: #73777f;
   --md-sys-color-outline-variant: #c3c6cf;
+  --md-sys-color-inverse-surface: #2e3036;
+  --md-sys-color-inverse-on-surface: #eff0f7;
 
   /* Cores personalizadas (o Material permite "custom colors") */
   --app-color-acento: var(--manual-vermelho);  /* só detalhes e elementos grandes */
@@ -64,8 +73,9 @@
   /*
     Escala tipográfica do Material ampliada (cerca de 1,125x)
     para manter o mínimo de 18px no texto (D04).
+    Tudo em rem: o tamanho de letra escolhido nas Configurações amplia tudo junto.
   */
-  --md-sys-typescale-display-size: 3rem;          /* 48px */
+  --md-sys-typescale-display-size: 3rem;           /* 48px */
   --md-sys-typescale-headline-large-size: 2.25rem; /* 36px */
   --md-sys-typescale-headline-medium-size: 2rem;   /* 32px */
   --md-sys-typescale-headline-small-size: 1.75rem; /* 28px */
@@ -108,15 +118,25 @@
   /* ---------- Acessibilidade (D04) ---------- */
   --app-alvo-toque-min: 64px; /* o Material pede 48px; usamos mais */
   --app-largura-max: 40rem;
+
+  color-scheme: light;
 }
 
-/* ---------- Papéis de cor (tema escuro automático) ---------- */
+/*
+  ---------- Tema escuro ----------
+  O mesmo bloco vale em dois casos: tema "automático" com o aparelho no
+  modo escuro, ou tema "escuro" escolhido nas Configurações.
+  (O CSS não permite juntar uma media query e um seletor numa regra só,
+  por isso o bloco aparece duas vezes. Mantenha os dois iguais.)
+*/
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
     --md-sys-color-primary: #a7c8ff;
     --md-sys-color-on-primary: #003060;
     --md-sys-color-primary-container: #004787;
     --md-sys-color-on-primary-container: #d5e3ff;
+    --md-sys-color-secondary-container: #3c4858;
+    --md-sys-color-on-secondary-container: #d7e3f7;
 
     --md-sys-color-error: #ffb4ab;
     --md-sys-color-on-error: #690005;
@@ -133,6 +153,8 @@
     --md-sys-color-surface-container-highest: #33353a;
     --md-sys-color-outline: #8d9199;
     --md-sys-color-outline-variant: #43474e;
+    --md-sys-color-inverse-surface: #e1e2e8;
+    --md-sys-color-inverse-on-surface: #2e3036;
 
     --app-color-acento: #ff5a5a;
     --app-color-acerto: #7fd9a8;
@@ -141,5 +163,123 @@
     --app-color-on-acerto-container: #c6efd8;
     --app-color-atencao-container: #3d2f00;
     --app-color-on-atencao-container: #ffdf96;
+
+    color-scheme: dark;
   }
+}
+
+:root[data-tema="escuro"] {
+  --md-sys-color-primary: #a7c8ff;
+  --md-sys-color-on-primary: #003060;
+  --md-sys-color-primary-container: #004787;
+  --md-sys-color-on-primary-container: #d5e3ff;
+  --md-sys-color-secondary-container: #3c4858;
+  --md-sys-color-on-secondary-container: #d7e3f7;
+
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+
+  --md-sys-color-surface: #111318;
+  --md-sys-color-on-surface: #e1e2e8;
+  --md-sys-color-on-surface-variant: #c3c6cf;
+  --md-sys-color-surface-container-lowest: #0c0e13;
+  --md-sys-color-surface-container-low: #191c20;
+  --md-sys-color-surface-container: #1d2024;
+  --md-sys-color-surface-container-high: #282a2f;
+  --md-sys-color-surface-container-highest: #33353a;
+  --md-sys-color-outline: #8d9199;
+  --md-sys-color-outline-variant: #43474e;
+  --md-sys-color-inverse-surface: #e1e2e8;
+  --md-sys-color-inverse-on-surface: #2e3036;
+
+  --app-color-acento: #ff5a5a;
+  --app-color-acerto: #7fd9a8;
+  --app-color-on-acerto: #00391e;
+  --app-color-acerto-container: #00522e;
+  --app-color-on-acerto-container: #c6efd8;
+  --app-color-atencao-container: #3d2f00;
+  --app-color-on-atencao-container: #ffdf96;
+
+  color-scheme: dark;
+}
+
+/*
+  ---------- Alto contraste ----------
+  Texto preto puro sobre branco (ou o inverso no escuro), contornos fortes
+  e azul mais escuro. Mais específico que os blocos de tema, então vence.
+*/
+:root[data-contraste="alto"] {
+  --md-sys-color-primary: #003f80;              /* 10:1 sobre branco */
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #003f80;
+  --md-sys-color-on-primary-container: #ffffff;
+  --md-sys-color-secondary-container: #003f80;
+  --md-sys-color-on-secondary-container: #ffffff;
+  --md-sys-color-error: #8c0009;
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-on-surface: #000000;
+  --md-sys-color-on-surface-variant: #000000;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #ffffff;
+  --md-sys-color-surface-container: #ffffff;
+  --md-sys-color-surface-container-high: #ffffff;
+  --md-sys-color-surface-container-highest: #ffffff;
+  --md-sys-color-outline: #000000;
+  --md-sys-color-outline-variant: #000000;
+  --app-color-acento: #c80000;
+  --app-color-acerto: #005232;
+  --app-color-atencao-container: #ffffff;
+  --app-color-on-atencao-container: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-contraste="alto"]:not([data-tema="claro"]) {
+    --md-sys-color-primary: #d5e3ff;
+    --md-sys-color-on-primary: #000000;
+    --md-sys-color-primary-container: #d5e3ff;
+    --md-sys-color-on-primary-container: #000000;
+    --md-sys-color-secondary-container: #d5e3ff;
+    --md-sys-color-on-secondary-container: #000000;
+    --md-sys-color-error: #ffd0cb;
+    --md-sys-color-surface: #000000;
+    --md-sys-color-on-surface: #ffffff;
+    --md-sys-color-on-surface-variant: #ffffff;
+    --md-sys-color-surface-container-lowest: #000000;
+    --md-sys-color-surface-container-low: #000000;
+    --md-sys-color-surface-container: #000000;
+    --md-sys-color-surface-container-high: #000000;
+    --md-sys-color-surface-container-highest: #000000;
+    --md-sys-color-outline: #ffffff;
+    --md-sys-color-outline-variant: #ffffff;
+    --app-color-acento: #ff8a8a;
+    --app-color-acerto: #a6f0c8;
+    --app-color-atencao-container: #000000;
+    --app-color-on-atencao-container: #ffffff;
+  }
+}
+
+:root[data-tema="escuro"][data-contraste="alto"] {
+  --md-sys-color-primary: #d5e3ff;
+  --md-sys-color-on-primary: #000000;
+  --md-sys-color-primary-container: #d5e3ff;
+  --md-sys-color-on-primary-container: #000000;
+  --md-sys-color-secondary-container: #d5e3ff;
+  --md-sys-color-on-secondary-container: #000000;
+  --md-sys-color-error: #ffd0cb;
+  --md-sys-color-surface: #000000;
+  --md-sys-color-on-surface: #ffffff;
+  --md-sys-color-on-surface-variant: #ffffff;
+  --md-sys-color-surface-container-lowest: #000000;
+  --md-sys-color-surface-container-low: #000000;
+  --md-sys-color-surface-container: #000000;
+  --md-sys-color-surface-container-high: #000000;
+  --md-sys-color-surface-container-highest: #000000;
+  --md-sys-color-outline: #ffffff;
+  --md-sys-color-outline-variant: #ffffff;
+  --app-color-acento: #ff8a8a;
+  --app-color-acerto: #a6f0c8;
+  --app-color-atencao-container: #000000;
+  --app-color-on-atencao-container: #ffffff;
 }

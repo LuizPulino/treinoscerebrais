@@ -12,7 +12,7 @@
   em ARQUIVOS e aumente a VERSAO. Assim o aparelho baixa a lista nova.
 */
 
-const VERSAO = 'v1';
+const VERSAO = 'v2';
 const CACHE = `treinos-${VERSAO}`;
 
 const ARQUIVOS = [
@@ -21,7 +21,11 @@ const ARQUIVOS = [
   './manifest.json',
   './css/tokens.css',
   './css/base.css',
+  './css/componentes.css',
   './js/app.js',
+  './js/core/storage.js',
+  './js/core/settings.js',
+  './img/simbolos.svg',
   './fonts/montserrat.woff2',
   './icons/icon.svg',
   './icons/icon-192.png',

@@ -109,6 +109,7 @@ treinoscerebrais/
   css/
     tokens.css      → cores, fontes e espaçamentos do manual
     base.css        → estilos gerais e acessibilidade
+    componentes.css → botões, barra, cartões, interruptores, opções (Material)
   js/
     app.js          → navegação entre telas
     core/
@@ -263,6 +264,31 @@ As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem 
 - **Páginas:** internet primeiro (pega a versão nova); sem internet, usa a cópia guardada.
 - **Demais arquivos:** cópia guardada primeiro (rápido), atualizando em segundo plano para a próxima abertura.
 - **Regra de manutenção:** ao criar um arquivo essencial (ex.: um jogo novo), incluí-lo em `ARQUIVOS` e **aumentar a `VERSAO`**.
+
+---
+
+## D17 — Tela inicial, navegação e configurações de acessibilidade
+**Data:** 2026-12-10 · **Status:** Aceita
+
+**Navegação:** um único `index.html` com várias telas (`data-tela="..."`). O endereço `#config` mostra as configurações, e sem `#` aparece a tela inicial. Assim o **botão voltar do celular** funciona naturalmente. Ao trocar de tela, o foco vai para o título (para leitores de tela).
+
+**Tela inicial:** saudação conforme a hora, convite "Que tal um treino de 1 minuto?" e o botão grande **"Treinar agora"** (D11). Enquanto não houver jogos, o botão mostra um aviso rápido (snackbar).
+
+**Configurações** (salvas só no aparelho, `localStorage`):
+| Opção | Valores | Efeito |
+|---|---|---|
+| Tamanho da letra | Normal / Grande / Maior | amplia tudo (100% / 119% / 138%) |
+| Tema | Automático / Claro / Escuro | automático segue o aparelho |
+| Alto contraste | liga/desliga | preto e branco puros, contornos fortes |
+| Modo sem cronômetro | liga/desliga | lido pelos jogos |
+| Som | liga/desliga (padrão: desligado) | lido pelos jogos |
+
+**Escolhas de desenho (testadas em tela de 360px):**
+- As opções de múltipla escolha são uma **lista vertical de rádios**, e não botões segmentados lado a lado, que não cabiam com letra "Maior".
+- Com letra "Maior", os ícones decorativos das linhas somem, para sobrar espaço ao texto.
+- Um pequeno script no `<head>` aplica tema, contraste e letra **antes** de a página aparecer, para não "piscar".
+
+**Arquivos:** `css/componentes.css` (componentes Material), `js/core/storage.js` (salvar e ler), `js/core/settings.js` (configurações), `img/simbolos.svg` (ícones).
 
 ---
 
