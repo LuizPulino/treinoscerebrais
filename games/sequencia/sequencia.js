@@ -89,7 +89,7 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
     el.status.textContent = 'Sua vez! Toque na mesma ordem.';
     bloquear(el.grade, false);
     const limiteMs = semTempo ? null : 3000 + params.tamanho * 1500;
-    const resposta = await aguardarResposta({ el, celulas, sequencia, relogio, som, limiteMs });
+    const resposta = await aguardarResposta({ el, sequencia, relogio, som, limiteMs });
     bloquear(el.grade, true);
 
     // Retorno: sempre ícone + texto + cor (nunca só cor)
@@ -148,26 +148,53 @@ function sortear(total, quantos) {
   return indices.slice(0, quantos);
 }
 
-// Espera a pessoa repetir a sequência. Termina no primeiro erro, ao completar ou quando o tempo acaba.
-function aguardarResposta({ el, celulas, sequencia, relogio, som, limiteMs }) {
+/*
+  Espera a pessoa repetir a sequência. Termina no primeiro erro, ao completar
+  ou quando o tempo acaba.
+
+  Toque pensado para quem tem tremor ou pouca coordenação:
+  - conta no instante em que o dedo ENCOSTA (pointerdown), sem exigir
+    que ele solte parado no mesmo lugar (o 'click' exige);
+  - um segundo toque no MESMO quadrado logo em seguida é ignorado:
+    a sequência nunca repete o mesmo quadrado duas vezes seguidas,
+    então isso só pode ser um toque duplo sem querer.
+  - teclado (Tab + Enter/Espaço) continua funcionando pelo 'click'.
+*/
+function aguardarResposta({ el, sequencia, relogio, som, limiteMs }) {
   return new Promise((resolver, rejeitar) => {
     const inicio = relogio.agora();
     let posicao = 0;
+    let ultimoTocado = null;
     let terminou = false;
 
     function terminar(resultado) {
       if (terminou) return;
       terminou = true;
-      el.grade.removeEventListener('click', aoTocar);
+      el.grade.removeEventListener('pointerdown', aoEncostar);
+      el.grade.removeEventListener('click', aoClicarTeclado);
       relogio.sinal.removeEventListener('abort', aoCancelar);
       el.tempo.classList.remove('ativo');
       resolver({ ...resultado, tempoMs: Math.round(relogio.agora() - inicio) });
     }
 
-    function aoTocar(evento) {
-      const botao = evento.target.closest('.seq-celula');
-      if (!botao || relogio.pausado) return;
+    function aoEncostar(evento) {
+      // Só o dedo principal (ignora um segundo dedo encostando junto)
+      if (!evento.isPrimary) return;
+      evento.preventDefault();
+      aoTocar(evento.target.closest('.seq-celula'));
+    }
+
+    function aoClicarTeclado(evento) {
+      // evento.detail === 0: clique gerado pelo teclado (os do dedo já contaram no pointerdown)
+      if (evento.detail !== 0) return;
+      aoTocar(evento.target.closest('.seq-celula'));
+    }
+
+    function aoTocar(botao) {
+      if (!botao || relogio.pausado || terminou) return;
       const i = Number(botao.dataset.i);
+      if (i === ultimoTocado) return; // toque repetido sem querer
+      ultimoTocado = i;
 
       botao.classList.add('tocada');
       setTimeout(() => botao.classList.remove('tocada'), 220);
@@ -184,11 +211,13 @@ function aguardarResposta({ el, celulas, sequencia, relogio, som, limiteMs }) {
     function aoCancelar() {
       if (terminou) return;
       terminou = true;
-      el.grade.removeEventListener('click', aoTocar);
+      el.grade.removeEventListener('pointerdown', aoEncostar);
+      el.grade.removeEventListener('click', aoClicarTeclado);
       rejeitar(erroCancelado());
     }
 
-    el.grade.addEventListener('click', aoTocar);
+    el.grade.addEventListener('pointerdown', aoEncostar);
+    el.grade.addEventListener('click', aoClicarTeclado);
     relogio.sinal.addEventListener('abort', aoCancelar);
 
     // Tempo limite (não existe no modo sem cronômetro)

@@ -352,6 +352,32 @@ As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem 
 
 ---
 
+## D20 — Toque tolerante a tremor e ajustes da tela inicial (v3.0.1)
+**Data:** 2026-12-10 · **Status:** Aceita
+
+**Problema relatado:** dificuldade para tocar nos quadrados da Sequência de Luzes.
+
+**Causas encontradas:**
+1. O `click` só conta se o dedo encosta e solta **sem se mexer**. Com tremor, o celular entende como rolagem e descarta o toque.
+2. Os vãos entre os quadrados não respondiam.
+3. Um toque duplo sem querer no mesmo quadrado contava como erro.
+
+**Solução** (regra para todos os jogos, em `plano-jogos.md` 2.3):
+- o toque conta ao **encostar** (`pointerdown`);
+- rolagem e zoom ficam travados na grade (`touch-action: none`);
+- os botões ocupam a célula inteira, inclusive o vão, e o quadrado visível é desenhado por dentro;
+- um toque repetido no mesmo quadrado é ignorado (a sequência nunca repete o mesmo quadrado seguido);
+- a grade cresceu de 26rem para 30rem no máximo (em celulares estreitos, ocupa a largura toda);
+- o teclado continua funcionando.
+
+**Testado** com toques simulados na borda dos quadrados e toques duplos: todos registrados corretamente.
+
+**Tela inicial:**
+- espaço acima da saudação reduzido à metade (de 40px para 20px);
+- novo texto curto sobre os benefícios de treinar todo dia, logo abaixo da saudação.
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.

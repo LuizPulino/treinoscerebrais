@@ -503,8 +503,17 @@ body[data-atualizacao]:not([data-tela="jogo"]) .aviso-rapido {
 }
 
 /* ---------- Tela inicial ---------- */
+/* Espaço acima de "Bom dia!": 20px (era 40px = 24px do main + 16px do título) */
+[data-tela="inicio"] main {
+  padding-top: 1.25rem;
+}
+
 .saudacao {
-  margin-top: var(--esp-2);
+  margin-top: 0;
+}
+
+.beneficio {
+  margin-bottom: var(--esp-2);
 }
 
 .convite {

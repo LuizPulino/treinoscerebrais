@@ -64,6 +64,12 @@ Um PWA **sem servidor** não consegue enviar notificações em horários program
 
 - Áreas de toque de **no mínimo 64px**, com espaço entre elas para evitar toques errados (tremor, falta de coordenação).
 - Nada depende de toque duplo, arrastar ou gestos precisos: **só toque simples**.
+- **Toque tolerante a tremor** (D20), obrigatório nos jogos:
+  - registrar no instante em que o dedo **encosta** (`pointerdown`), sem exigir que ele solte parado (o `click` exige);
+  - `touch-action: none` na área do jogo, para o toque não virar rolagem nem zoom;
+  - a área de toque cobre também os **vãos** entre os alvos (o desenho visível fica por dentro);
+  - ignorar toques repetidos no mesmo alvo quando a regra do jogo permitir;
+  - manter o teclado funcionando (`click` com `detail === 0`).
 - **Modo sem cronômetro** em todos os jogos: some a contagem regressiva e não há tempo limite para responder.
 - Textos com no mínimo 18px. Elementos do jogo grandes e com contraste.
 - Respeita "reduzir movimento" do aparelho.

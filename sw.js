@@ -20,7 +20,7 @@
   - MAIOR    (3.1.0 → 4.0.0): mudança grande, como trocar o formato dos dados salvos.
 */
 
-const VERSAO = '3.0.0';
+const VERSAO = '3.0.1';
 const CACHE = `treinos-v${VERSAO}`;
 
 const ARQUIVOS = [

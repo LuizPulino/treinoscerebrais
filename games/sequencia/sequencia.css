@@ -42,26 +42,57 @@
   transform-origin: left;
 }
 
-/* Grade de quadrados */
+/*
+  Grade de quadrados.
+  - Sem vão entre os botões: cada botão ocupa a célula inteira da grade,
+    e o quadrado visível é desenhado por dentro (::before). Assim, tocar
+    no "espaço" entre dois quadrados conta para o mais próximo.
+  - touch-action: none impede que um toque com tremor vire rolagem ou zoom.
+*/
 .seq-grade {
   display: grid;
   grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
-  gap: clamp(8px, 2.5vw, 14px);
-  width: min(100%, 26rem);
+  gap: 0;
+  width: min(100%, 30rem);
   aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .seq-celula {
+  position: relative;
   min-width: var(--app-alvo-toque-min);
   min-height: var(--app-alvo-toque-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* O quadrado visível, com um respiro em volta */
+.seq-celula::before {
+  content: "";
+  position: absolute;
+  inset: clamp(4px, 1.2vw, 7px);
   border: 2px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-surface-container-highest);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
   transition:
     background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
     transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.seq-celula:focus-visible {
+  outline: none;
+}
+
+.seq-celula:focus-visible::before {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .seq-grade.bloqueada .seq-celula {
@@ -69,7 +100,7 @@
 }
 
 /* Quadrado acendendo na sequência */
-.seq-celula.acesa {
+.seq-celula.acesa::before {
   background: var(--md-sys-color-primary);
   border-color: var(--md-sys-color-primary);
   transform: scale(1.05);
@@ -77,13 +108,13 @@
 }
 
 /* Quadrado tocado pela pessoa */
-.seq-celula.tocada {
+.seq-celula.tocada::before {
   background: var(--md-sys-color-primary-container);
   border-color: var(--md-sys-color-primary);
 }
 
 /* Sequência certa, mostrada depois de um erro */
-.seq-celula.certa {
+.seq-celula.certa::before {
   background: var(--app-color-acerto);
   border-color: var(--app-color-acerto);
 }
@@ -115,7 +146,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .seq-celula.acesa {
+  .seq-celula.acesa::before {
     transform: none;
   }
 }
