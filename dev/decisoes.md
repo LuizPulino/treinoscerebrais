@@ -251,6 +251,21 @@ As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem 
 
 ---
 
+## D16 — Manifest e estratégia offline do Service Worker
+**Data:** 2026-12-10 · **Status:** Aceita
+
+**Manifest (`manifest.json`):**
+- Nome "Treinos Cerebrais", nome curto "Treinos" (aparece embaixo do ícone), modo `standalone` (abre como app, sem barra do navegador).
+- **Orientação não é travada.** Travar em retrato atrapalharia quem usa o celular ou tablet fixo num suporte, na horizontal (WCAG 1.3.4). Os jogos são pensados primeiro para retrato, mas funcionam nas duas.
+
+**Service Worker (`sw.js`):**
+- Na instalação, guarda os **arquivos essenciais** (lista `ARQUIVOS`), para funcionar offline já depois da primeira visita.
+- **Páginas:** internet primeiro (pega a versão nova); sem internet, usa a cópia guardada.
+- **Demais arquivos:** cópia guardada primeiro (rápido), atualizando em segundo plano para a próxima abertura.
+- **Regra de manutenção:** ao criar um arquivo essencial (ex.: um jogo novo), incluí-lo em `ARQUIVOS` e **aumentar a `VERSAO`**.
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.
