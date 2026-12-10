@@ -12,5 +12,17 @@ desktop.ini
 # (ex.: manual da marca SSVP)
 dev/*.pdf
 
+# Certificados HTTPS locais (nunca publicar chaves privadas)
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+
+# Firebase (cache local e logs)
+.firebase/
+firebase-debug.log
+
 # Claude Code (configurações locais)
 .claude/settings.local.json

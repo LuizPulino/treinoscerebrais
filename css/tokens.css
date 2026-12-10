@@ -1,10 +1,15 @@
 /*
-  Tokens de design (D03 e D09).
-  Cores e fontes baseadas no manual da marca da SSVP Brasil (versão 01.06.2024),
-  com ajustes de contraste para acessibilidade (WCAG AA).
+  Tokens de design (D03, D09 e D12).
+
+  Segue os PRINCÍPIOS do Material Design 3 (papéis de cor, escala tipográfica,
+  formas, elevação, camadas de estado e movimento), sem usar o framework.
+  Nomes dos tokens iguais aos do Material (--md-sys-...) para facilitar
+  a consulta à documentação oficial: https://m3.material.io
+
+  Cor-semente: azul do manual da marca SSVP (#0064b6).
 */
 
-/* Fontes guardadas no próprio app, para funcionar offline (licença SIL OFL) */
+/* ---------- Fontes locais (offline, licença SIL OFL) ---------- */
 @font-face {
   font-family: "Montserrat";
   src: url("../fonts/montserrat.woff2") format("woff2");
@@ -13,70 +18,128 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "EB Garamond";
-  src: url("../fonts/eb-garamond.woff2") format("woff2");
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  /* Cores do manual (valores originais, para referência) */
+  /* ---------- Cores do manual (referência) ---------- */
   --manual-azul: #0064b6;
   --manual-vermelho: #ff0000;
-  --manual-amarelo: #f2b90c;   /* paleta comemorativa 150 anos */
-  --manual-verde: #118c5f;     /* paleta comemorativa 150 anos */
+  --manual-amarelo: #f2b90c; /* paleta comemorativa 150 anos */
+  --manual-verde: #118c5f;   /* paleta comemorativa 150 anos */
 
-  /* Cores de uso na interface */
-  --cor-primaria: var(--manual-azul);          /* contraste 6:1 sobre branco */
-  --cor-primaria-forte: #004a87;               /* botão pressionado */
-  --cor-primaria-texto: #ffffff;
-  --cor-acento: var(--manual-vermelho);        /* só em elementos grandes e detalhes */
-  --cor-erro: #c80000;                         /* vermelho escurecido para texto (6:1) */
-  --cor-acerto: #0d7a52;                       /* verde escurecido para texto (5,4:1) */
-  --cor-atencao: var(--manual-amarelo);        /* sempre com texto escuro por cima */
+  /* ---------- Papéis de cor (tema claro) ---------- */
+  --md-sys-color-primary: var(--manual-azul);       /* 6:1 sobre branco */
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d5e3ff;
+  --md-sys-color-on-primary-container: #001c3b;
 
-  --cor-fundo: #f7f7f5;
-  --cor-superficie: #ffffff;
-  --cor-texto: #1a1a1a;
-  --cor-texto-suave: #4a4a4a;
-  --cor-borda: #d0d0cc;
-  --cor-destaque: #fdf3d0;                     /* amarelo bem claro, para avisos */
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
 
-  /* Tipografia */
-  --fonte-texto: "Montserrat", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  --fonte-titulo: "EB Garamond", Garamond, Georgia, serif;
-  --tamanho-base: 1.125rem; /* 18px: leitura confortável (D04) */
-  --altura-linha: 1.6;
+  --md-sys-color-surface: #f9f9ff;
+  --md-sys-color-on-surface: #191c20;
+  --md-sys-color-on-surface-variant: #43474e;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f3f3fa;
+  --md-sys-color-surface-container: #ededf4;
+  --md-sys-color-surface-container-high: #e7e8ee;
+  --md-sys-color-surface-container-highest: #e1e2e8;
+  --md-sys-color-outline: #73777f;
+  --md-sys-color-outline-variant: #c3c6cf;
 
-  /* Espaçamentos */
-  --esp-1: 0.5rem;
-  --esp-2: 1rem;
-  --esp-3: 1.5rem;
-  --esp-4: 2rem;
-  --esp-6: 3rem;
+  /* Cores personalizadas (o Material permite "custom colors") */
+  --app-color-acento: var(--manual-vermelho);  /* só detalhes e elementos grandes */
+  --app-color-acerto: #0d7a52;                 /* 5,4:1 */
+  --app-color-on-acerto: #ffffff;
+  --app-color-acerto-container: #c6efd8;
+  --app-color-on-acerto-container: #00210f;
+  --app-color-atencao-container: #fdf3d0;      /* derivado do amarelo do manual */
+  --app-color-on-atencao-container: #261a00;
 
-  /* Formas */
-  --raio: 12px;
-  --largura-max: 40rem;
+  /* ---------- Tipografia ---------- */
+  /* Só Montserrat (D13): a mesma fonte para títulos (brand) e texto (plain) */
+  --md-ref-typeface-plain: "Montserrat", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --md-ref-typeface-brand: var(--md-ref-typeface-plain);
+
+  /*
+    Escala tipográfica do Material ampliada (cerca de 1,125x)
+    para manter o mínimo de 18px no texto (D04).
+  */
+  --md-sys-typescale-display-size: 3rem;          /* 48px */
+  --md-sys-typescale-headline-large-size: 2.25rem; /* 36px */
+  --md-sys-typescale-headline-medium-size: 2rem;   /* 32px */
+  --md-sys-typescale-headline-small-size: 1.75rem; /* 28px */
+  --md-sys-typescale-title-large-size: 1.5rem;     /* 24px */
+  --md-sys-typescale-title-medium-size: 1.25rem;   /* 20px */
+  --md-sys-typescale-body-large-size: 1.125rem;    /* 18px */
+  --md-sys-typescale-label-large-size: 1.125rem;   /* 18px */
+  --md-sys-typescale-line-height: 1.6;
+
+  /* ---------- Formas (raios dos cantos) ---------- */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* ---------- Elevação (sombras) ---------- */
+  --md-sys-elevation-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --md-sys-elevation-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --md-sys-elevation-3: 0 1px 3px rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+
+  /* ---------- Camadas de estado (opacidade sobre o elemento) ---------- */
+  --md-sys-state-hover: 0.08;
+  --md-sys-state-focus: 0.10;
+  --md-sys-state-pressed: 0.10;
+
+  /* ---------- Movimento ---------- */
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-duration-short: 150ms;
+  --md-sys-motion-duration-medium: 300ms;
+
+  /* ---------- Espaçamento (grade de 4px do Material) ---------- */
+  --esp-1: 0.5rem;  /* 8px */
+  --esp-2: 1rem;    /* 16px */
+  --esp-3: 1.5rem;  /* 24px */
+  --esp-4: 2rem;    /* 32px */
+  --esp-6: 3rem;    /* 48px */
+
+  /* ---------- Acessibilidade (D04) ---------- */
+  --app-alvo-toque-min: 64px; /* o Material pede 48px; usamos mais */
+  --app-largura-max: 40rem;
 }
 
-/* Modo escuro automático, conforme o aparelho */
+/* ---------- Papéis de cor (tema escuro automático) ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --cor-primaria: #6cb0f0;     /* azul clareado para fundo escuro (8:1) */
-    --cor-primaria-forte: #9ccaf5;
-    --cor-primaria-texto: #0d1b2e;
-    --cor-acento: #ff5a5a;
-    --cor-erro: #ff7070;
-    --cor-acerto: #3cc48e;
+    --md-sys-color-primary: #a7c8ff;
+    --md-sys-color-on-primary: #003060;
+    --md-sys-color-primary-container: #004787;
+    --md-sys-color-on-primary-container: #d5e3ff;
 
-    --cor-fundo: #121314;
-    --cor-superficie: #1c1d1f;
-    --cor-texto: #f0f0ee;
-    --cor-texto-suave: #c4c4c0;
-    --cor-borda: #3a3b3d;
-    --cor-destaque: #2e2a1c;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffdad6;
+
+    --md-sys-color-surface: #111318;
+    --md-sys-color-on-surface: #e1e2e8;
+    --md-sys-color-on-surface-variant: #c3c6cf;
+    --md-sys-color-surface-container-lowest: #0c0e13;
+    --md-sys-color-surface-container-low: #191c20;
+    --md-sys-color-surface-container: #1d2024;
+    --md-sys-color-surface-container-high: #282a2f;
+    --md-sys-color-surface-container-highest: #33353a;
+    --md-sys-color-outline: #8d9199;
+    --md-sys-color-outline-variant: #43474e;
+
+    --app-color-acento: #ff5a5a;
+    --app-color-acerto: #7fd9a8;
+    --app-color-on-acerto: #00391e;
+    --app-color-acerto-container: #00522e;
+    --app-color-on-acerto-container: #c6efd8;
+    --app-color-atencao-container: #3d2f00;
+    --app-color-on-atencao-container: #ffdf96;
   }
 }

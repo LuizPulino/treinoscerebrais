@@ -73,7 +73,13 @@ O app terá um aviso geral: *"Estes jogos são um exercício para a mente e não
 ---
 
 ## D06 — Ambiente de desenvolvimento e testes
-**Data:** 2026-11-29 · **Status:** Aceita
+**Data:** 2026-11-29 · **Status:** Atualizada em 2026-12-10
+
+**Atualização (2026-12-10):** o Live Server foi configurado em **HTTPS**, nas configurações de usuário do VS Code (fora do projeto), para testar em celulares pela rede Wi-Fi (`https://<IP do computador>:5500`).
+- Certificados e chaves **nunca** ficam na pasta do projeto. O `.gitignore` bloqueia `*.pem`, `*.key`, `*.crt` etc. por segurança.
+- O Service Worker **só funciona se o celular confiar no certificado**. Com certificado autoassinado, a página abre após o aviso, mas o modo offline não funciona. Para testar o offline: instalar a autoridade do certificado no celular (ex.: com `mkcert`), usar o redirecionamento de porta do Chrome ou testar no GitHub Pages.
+
+**Decisão original:**
 
 **Decisão:**
 - **No computador:** extensão Live Server do VS Code em **HTTP** comum. O navegador considera `localhost` um contexto seguro, então o Service Worker funciona sem HTTPS.
@@ -84,9 +90,11 @@ O app terá um aviso geral: *"Estes jogos são um exercício para a mente e não
 ---
 
 ## D07 — Hospedagem no GitHub Pages
-**Data:** 2026-11-29 · **Status:** Aceita
+**Data:** 2026-11-29 · **Status:** Substituída pela D14 (a hospedagem; o código continua no GitHub)
 
 **Decisão:** O app será publicado no GitHub Pages, que é gratuito, tem HTTPS e não precisa de servidor.
+
+**Atualização (2026-12-10):** o repositório passou para a conta pessoal: **https://github.com/LuizPulino/treinoscerebrais**. Endereço do site: **https://luizpulino.github.io/treinoscerebrais/**. O repositório antigo (TreinosCerebrais/treinoscerebrais) deixou de ser usado.
 
 ---
 
@@ -111,7 +119,9 @@ treinoscerebrais/
     <jogo>/
       <jogo>.js     → lógica do jogo
       info.js       → nome, importância, referência
-  fonts/            → Montserrat e EB Garamond (woff2 + licenças)
+  fonts/            → Montserrat (woff2 + licença)
+  img/
+    simbolos.svg    → ícones Material Symbols usados no app (D12)
   icons/            → ícones 192px e 512px
   dev/
     decisoes.md     → este arquivo
@@ -139,10 +149,8 @@ treinoscerebrais/
 - No modo escuro, as cores ficam clareadas para manter o contraste.
 - Acerto e erro nunca são indicados **só pela cor**: sempre há também ícone ou texto (por causa do daltonismo).
 
-**Fontes:**
-- **Montserrat** (secundária no manual): todo o texto da interface. Tem boa legibilidade em tela.
-- **Garamond** (oficial no manual): só nos títulos grandes. Usamos a **EB Garamond**, versão livre. A Garamond é uma fonte serifada e fica pouco legível em tamanhos pequenos de tela.
-- As duas ficam guardadas em `fonts/` (licença SIL OFL), para funcionar offline e sem depender do Google Fonts.
+**Fontes:** ~~Montserrat no texto e EB Garamond nos títulos~~ — **substituído pela D13** (só Montserrat).
+- A fonte fica guardada em `fonts/` (licença SIL OFL), para funcionar offline e sem depender do Google Fonts.
 
 **O que não usamos:** logotipo, símbolo do peixe, laço, nome "Sociedade de São Vicente de Paulo", "SSVP" ou o lema, em respeito às proibições da página 58 do manual.
 
@@ -154,6 +162,73 @@ treinoscerebrais/
 **Decisão:** O app é apresentado como sendo **para todos que quiserem treinar**, sem citar públicos específicos (reabilitação, idosos, vicentinos) nos textos.
 
 As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem tem limitações é fácil para todos.
+
+---
+
+## D11 — Micro-hábitos como base da experiência
+**Data:** 2026-12-10 · **Status:** Aceita
+
+**Decisão:** O app segue os conceitos de micro-hábitos (BJ Fogg, *Tiny Habits*; James Clear, *Hábitos Atômicos*):
+- o treino mínimo do dia é **1 jogo de cerca de 1 minuto**;
+- a pessoa define uma **âncora** ("Depois que eu ___, vou fazer um treino");
+- há **celebração** imediata ao terminar;
+- **sem punição:** não existe sequência que zera; o app mostra dias treinados no mês.
+
+**Motivo:** É mais fácil manter um hábito pequeno todo dia do que um grande de vez em quando. Pular um dia não atrapalha de forma significativa a formação do hábito (Lally et al., 2010), e a culpa afasta quem tem dias difíceis.
+
+**Detalhes:** ver [plano-jogos.md](plano-jogos.md).
+
+---
+
+## D12 — Princípios do Material Design 3 e ícones Material Symbols
+**Data:** 2026-12-10 · **Status:** Aceita
+
+**Decisão:** A interface segue os **princípios do Material Design 3** ([m3.material.io](https://m3.material.io)), implementados à mão em HTML5, CSS3 e JavaScript puro (D02). **Não** usamos frameworks prontos (Material Web, MUI, Materialize etc.).
+
+**O que adotamos do Material:**
+- **Papéis de cor** (`primary`, `on-primary`, `primary-container`, `surface`, `surface-container-*`, `outline`, `error`...), gerados a partir da cor-semente **azul do manual** (`#0064b6`), em tema claro e escuro.
+- **Cores personalizadas** para o que o Material não cobre: acerto (verde), atenção (amarelo) e acento (vermelho do manual).
+- **Escala tipográfica** (display, headline, title, body, label), **ampliada em cerca de 1,125×** para manter o mínimo de 18px (D04).
+- **Fonte:** Montserrat em tudo (D13), no lugar da Roboto.
+- **Formas** (raios de 4 a 28px), **elevação**, **camadas de estado** (hover 8%, foco e toque 10%) e **movimento** (curva padrão, 150–300ms).
+- **Componentes** como referência visual: botões (filled, tonal, text), cards, chips, barra superior, barra de navegação inferior, diálogos e snackbar.
+- Os tokens no CSS usam os **mesmos nomes do Material** (`--md-sys-color-primary` etc.), para facilitar a consulta à documentação.
+
+**Ajustes nossos (acessibilidade vence a especificação):**
+- Alvo de toque mínimo de **64px** (o Material pede 48px).
+- Fonte mínima de **18px**.
+
+**Ícones: Material Symbols (estilo Rounded)**, licença Apache 2.0.
+- Usados como **SVG**, guardados no próprio app (funcionam offline), em um único arquivo de símbolos (`img/simbolos.svg`) com só os ícones necessários.
+- Não usamos a fonte de ícones completa (vários MB) nem o carregamento pelo Google Fonts.
+- Ícone decorativo leva `aria-hidden="true"`. Ícone sozinho num botão leva um rótulo em texto (`aria-label`).
+- Ícones substituem emojis na interface (ex.: `check_circle` para acerto e `cancel` para erro).
+
+---
+
+## D13 — Só a fonte Montserrat
+**Data:** 2026-12-10 · **Status:** Aceita · **Substitui:** a parte de fontes da D09
+
+**Decisão:** O app usa **apenas a Montserrat** (tipografia secundária do manual), em títulos e textos. A EB Garamond foi removida.
+
+**Motivo:** Uma só fonte deixa a interface mais uniforme e legível, e o app fica mais leve (um arquivo a menos para baixar e guardar offline). Os títulos se diferenciam por tamanho e peso (negrito), como recomenda o Material Design.
+
+---
+
+## D14 — Hospedagem no Firebase Hosting
+**Data:** 2026-12-10 · **Status:** Aceita · **Substitui:** a hospedagem da D07
+
+**Decisão:** O app é publicado no **Firebase Hosting**, no projeto `treinoscerebrais` (conta pessoal). Endereço: **https://treinoscerebrais.web.app**. O **código** continua no GitHub (`LuizPulino/treinoscerebrais`).
+
+**Motivo:** O endereço não leva o nome pessoal do desenvolvedor. É gratuito (plano Spark), tem HTTPS e funciona bem com PWA.
+
+**Só hospedagem:** **não** usamos login, banco de dados, Analytics nem outros serviços do Firebase (mantém a D01).
+
+**Configuração (`firebase.json`):**
+- A pasta `dev/` (com o manual da marca) e arquivos `.md` **nunca** são publicados.
+- `index.html`, `manifest.json` e `sw.js` sem cache, para atualizações chegarem logo; fontes com cache longo.
+
+**Publicar:** `firebase deploy --only hosting`
 
 ---
 
