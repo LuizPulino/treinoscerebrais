@@ -232,6 +232,25 @@ As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem 
 
 ---
 
+## D15 — Logo: cabeça com engrenagem
+**Data:** 2026-12-10 · **Status:** Aceita
+
+**Decisão:** O logo e ícone do app é o símbolo **`psychology`** (cabeça com engrenagem) do Material Symbols Rounded, estilo preenchido, **em branco sobre o azul do manual** (`#0064b6`).
+
+**Arquivos (`icons/`):**
+| Arquivo | Uso |
+|---|---|
+| `icon.svg` | favicon moderno e arquivo-fonte do logo |
+| `favicon-32.png` | favicon para navegadores antigos |
+| `icon-192.png`, `icon-512.png` | ícones do PWA (quadrado arredondado) |
+| `maskable-512.png` | Android, que recorta o ícone no formato do aparelho (glifo menor, dentro da zona segura) |
+| `apple-touch-icon.png` | iPhone/iPad (180px, quadrado; o iOS arredonda sozinho) |
+| `LICENSE-material-symbols.txt` | licença Apache 2.0 |
+
+**Observação:** é um ícone público, usado por outros apps, e não uma marca exclusiva. Se no futuro quisermos uma marca própria, ela pode partir deste desenho.
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.
