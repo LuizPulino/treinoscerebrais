@@ -464,7 +464,7 @@ O código foi guardado em `dev/arquivo/olhar/` (fora do site), para uma possíve
 ---
 
 ## D24 — Terceiro jogo: Caminho Alternado (v3.2.0)
-**Data:** 2026-12-10 · **Status:** Aceita (aguardando teste do usuário)
+**Data:** 2026-12-10 · **Status:** Aceita · publicada na v3.4.3
 
 **O jogo** (inspirado no Teste de Trilhas, parte B): números e letras espalhados numa grade, e a pessoa toca em ordem, alternando 1 → A → 2 → B → 3 → C… Cada partida tem 3 caminhos.
 
@@ -499,7 +499,7 @@ Também passei a testar com cliques de mouse e toques **reais**, via DevTools Pr
 ---
 
 ## D25 — Sequência de Luzes sem barra de tempo (v3.2.2)
-**Data:** 2026-12-10 · **Status:** Aceita (aguardando teste do usuário)
+**Data:** 2026-12-10 · **Status:** Aceita · publicada na v3.4.3
 
 **Pedido:** tirar a barra de tempo da Sequência de Luzes.
 
@@ -523,7 +523,7 @@ Também passei a testar com cliques de mouse e toques **reais**, via DevTools Pr
 ---
 
 ## D26 — Links compartilháveis e prévia no WhatsApp (v3.3.0)
-**Data:** 2026-12-11 · **Status:** Aceita (aguardando teste do usuário)
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.4.3
 
 **Pedido:** poder compartilhar os jogos pelo WhatsApp.
 
@@ -541,7 +541,7 @@ Também passei a testar com cliques de mouse e toques **reais**, via DevTools Pr
 ---
 
 ## D27 — Tela inicial: sai "O que vem por aí", entra "Compartilhar este webapp" (v3.3.2)
-**Data:** 2026-12-11 · **Status:** Aceita (aguardando teste do usuário)
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.4.3
 
 - Saiu o cartão "Em desenvolvimento / O que vem por aí" (o app já tem jogos de verdade).
 - Entrou o botão tonal **"Compartilhar este webapp"** (na v3.3.1 era "Compartilhar com alguém"; o usuário pediu a troca), logo abaixo de "Treinar agora". Ele compartilha o endereço do app com a frase "Conheça o Treinos Cerebrais: jogos gratuitos para treinar a mente, um pouquinho por dia. Sem cadastro e sem anúncios.".
@@ -550,7 +550,7 @@ Também passei a testar com cliques de mouse e toques **reais**, via DevTools Pr
 ---
 
 ## D28 — Recordes de cada jogo (v3.4.0)
-**Data:** 2026-12-11 · **Status:** Aceita (aguardando teste do usuário)
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.4.3
 
 Desenho do usuário; detalhes em `plano-recordes.md`.
 
@@ -566,7 +566,7 @@ Desenho do usuário; detalhes em `plano-recordes.md`.
 ---
 
 ## D29 — Botão voltar no topo de todas as telas de jogo (v3.4.1)
-**Data:** 2026-12-11 · **Status:** Aceita (aguardando teste do usuário)
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.4.3
 
 Pedido do usuário. O "X" (Sair do jogo) do topo virou a **seta de voltar**, igual às outras telas:
 - **Durante a partida:** encerra a partida e volta para a apresentação do jogo (sem salvar nada).
