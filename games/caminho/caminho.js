@@ -15,7 +15,7 @@
 
   Contrato (dev/plano-jogos.md, seção 2.5):
     iniciar(area, { nivel, semTempo, som, relogio, rodadas })
-    → Promise com { acertos, erros, tempoMedioMs, nivelFinal }
+    → Promise com { acertos, erros, tempoMedioMs, nivelFinal, pontos, desempate }
     acertos = toques na ordem certa; erros = toques fora da ordem.
 */
 
@@ -152,5 +152,6 @@ export async function iniciar(area, { nivel, som, relogio, rodadas = 3 }) {
     ? Math.round(tempos.reduce((soma, t) => soma + t, 0) / tempos.length)
     : null;
 
-  return { acertos, erros, tempoMedioMs, nivelFinal: nivelAtual };
+  // Recordes (D28): pontos = alvos tocados na ordem; desempate = toques fora da ordem (menos é melhor)
+  return { acertos, erros, tempoMedioMs, nivelFinal: nivelAtual, pontos: acertos, desempate: erros };
 }

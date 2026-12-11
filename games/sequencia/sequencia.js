@@ -3,7 +3,7 @@
 
   Contrato (dev/plano-jogos.md, seção 2.5):
     iniciar(area, { nivel, semTempo, som, relogio, rodadas })
-    → Promise com { acertos, erros, tempoMedioMs, nivelFinal }
+    → Promise com { acertos, erros, tempoMedioMs, nivelFinal, pontos, desempate }
 
   O jogo só cuida de si: a moldura (js/telas/jogo.js) cuida de instruções,
   pausa, salvar o resultado e celebrar.
@@ -52,6 +52,7 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
   let gradeAtual = 0;
   let acertos = 0;
   let erros = 0;
+  let luzes = 0;
   const tempos = [];
 
   for (let rodada = 1; rodada <= rodadas; rodada++) {
@@ -92,6 +93,7 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
     // Retorno: sempre ícone + texto + cor (nunca só cor)
     if (resposta.acertou) {
       acertos += 1;
+      luzes += sequencia.length; // pontuação dos recordes
       tempos.push(resposta.tempoMs);
       el.retorno.className = 'seq-retorno acerto';
       el.retorno.innerHTML = `${ICONE('check_circle-fill')} Isso!`;
@@ -119,7 +121,8 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
     ? Math.round(tempos.reduce((soma, t) => soma + t, 0) / tempos.length)
     : null;
 
-  return { acertos, erros, tempoMedioMs, nivelFinal: ajuste.nivel };
+  // pontos: soma das luzes das sequências acertadas (recordes, D28)
+  return { acertos, erros, tempoMedioMs, nivelFinal: ajuste.nivel, pontos: luzes, desempate: null };
 }
 
 function montarGrade(grade, lado) {

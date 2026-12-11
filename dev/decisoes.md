@@ -536,6 +536,46 @@ Também passei a testar com cliques de mouse e toques **reais**, via DevTools Pr
 
 **Observação:** a prévia só aparece depois de publicar, porque o WhatsApp busca a imagem no site público. O WhatsApp também guarda prévias antigas por um tempo.
 
+**Status final:** aprovada e publicada na v3.3.0.
+
+---
+
+## D27 — Tela inicial: sai "O que vem por aí", entra "Compartilhar este webapp" (v3.3.2)
+**Data:** 2026-12-11 · **Status:** Aceita (aguardando teste do usuário)
+
+- Saiu o cartão "Em desenvolvimento / O que vem por aí" (o app já tem jogos de verdade).
+- Entrou o botão tonal **"Compartilhar este webapp"** (na v3.3.1 era "Compartilhar com alguém"; o usuário pediu a troca), logo abaixo de "Treinar agora". Ele compartilha o endereço do app com a frase "Conheça o Treinos Cerebrais: jogos gratuitos para treinar a mente, um pouquinho por dia. Sem cadastro e sem anúncios.".
+- A lógica de compartilhar ficou num módulo comum, `js/core/compartilhar.js`, usado pela tela inicial e pela apresentação de cada jogo.
+
+---
+
+## D28 — Recordes de cada jogo (v3.4.0)
+**Data:** 2026-12-11 · **Status:** Aceita (aguardando teste do usuário)
+
+Desenho do usuário; detalhes em `plano-recordes.md`.
+
+- **Página "Recordes de [jogo]"**: lista dos 10 melhores, cada card com lugar, valor e unidade. 1º ouro, 2º prata, 3º bronze, com ícone de medalha e o lugar escrito (nunca só cor, D04). No alto contraste, fundo liso e contorno grosso; a cor fica na medalha.
+- **Pontuação (maior é melhor):** Sequência = soma das luzes das sequências acertadas ("luzes"); Pares = pares encontrados, desempate por menos jogadas ("em 26 jogadas"); Caminho = alvos tocados na ordem, desempate por menos toques fora da ordem. Empate em tudo: a partida mais antiga fica acima.
+- **Fim da partida:** a lista **substitui** a frase "Melhor que na última vez!". O card "Esta partida" começa abaixo do último (11º com a lista cheia) e, após 0,5 s, sobe uma posição a cada 0,1 s enquanto for melhor. Quem passa para 11º sai da lista. Se não entrar entre os 10, o card **fica em último**, com "Esta partida: X. Cada treino conta!".
+- **Aplausos** (gerados com Web Audio, ~1,6 s, só com o som ligado): quando o card sobe e também no **primeiro recorde** do jogo.
+- **"Ver recordes"** na apresentação de cada jogo abre `#recordes/<id>`; sem partidas, convite para jogar.
+- Movimento reduzido: o card vai direto à posição final. O leitor de tela ouve só a frase final (`role="status"`).
+- Dados: `jogos[id].recordes` (até 10 `{valor, desempate, data}`); quem já jogava começa com a lista vazia. O contrato dos jogos ganhou `pontos` e `desempate`, e `info.js` ganhou `recorde`.
+- Código: `js/core/recordes.js` (dados), `js/telas/recordes.js` (lista e animação), `tocarAplausos()` em `js/core/som.js`.
+
+---
+
+## D29 — Botão voltar no topo de todas as telas de jogo (v3.4.1)
+**Data:** 2026-12-11 · **Status:** Aceita (aguardando teste do usuário)
+
+Pedido do usuário. O "X" (Sair do jogo) do topo virou a **seta de voltar**, igual às outras telas:
+- **Durante a partida:** encerra a partida e volta para a apresentação do jogo (sem salvar nada).
+- **Na apresentação e no fim:** volta para a lista de jogos (pelo histórico, se a pessoa veio dela).
+- A página de recordes já tinha a seta. O "Sair do jogo" da pausa continua levando ao início.
+- v3.4.2: ícones da barra com a cor do título (`on-surface`) e traço um pouco mais grosso.
+- **v3.4.3 — ícones sumidos no Live Server (todos, em qualquer tema).** Causa: o Live Server injeta o script de recarga também em arquivos `.svg`, antes do **primeiro** `</svg>`. O comentário do topo de `img/simbolos.svg` tinha um exemplo de uso com `</svg>`; o `-->` do texto injetado fechava o comentário cedo, e os símbolos viravam elementos HTML soltos, que não desenham nada. Só acontecia no Live Server (o site publicado não tem injeção). Correção: o comentário não tem mais `</svg>`, e um aviso explica por quê. Conferido com o próprio Live Server da extensão do VS Code. Provavelmente também explica os ícones vazios da v3.1.4 (D23).
+- Também entrou `<meta name="color-scheme" content="light dark">` no `index.html` (o app tem tema escuro próprio).
+
 ---
 
 ## Fases planejadas

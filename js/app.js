@@ -9,6 +9,9 @@ import { JOGOS, jogoDoDia, buscarJogo } from './core/jogos.js';
 import { treinouHoje, diasTreinadosNoMes, nomeDoMes } from './core/progresso.js';
 import { abrirJogo, encerrarJogo } from './telas/jogo.js';
 import { iniciarAtualizacao } from './core/atualizacao.js';
+import { compartilhar, enderecoDoApp } from './core/compartilhar.js';
+import { lerRecordes } from './core/recordes.js';
+import { desenharLista } from './telas/recordes.js';
 
 // ---------- Ícones (D23) ----------
 // O arquivo de ícones é colocado DENTRO da página, e os ícones usam só
@@ -114,9 +117,10 @@ function aoTrocarTela(anterior, nova) {
   // Abre o jogo do endereço (ou a sugestão do dia, se não houver um jogo válido).
   // Também ao trocar de um jogo para outro ("Mais um?").
   if (nova.nome === 'jogo' && (anterior?.nome !== 'jogo' || anterior.detalhe !== nova.detalhe)) {
-    abrirJogo(buscarJogo(nova.detalhe) || jogoDoDia(), { avisar });
+    abrirJogo(buscarJogo(nova.detalhe) || jogoDoDia(), { avisar, voltar: voltarParaLista });
   }
   if (nova.nome === 'jogos') montarListaJogos();
+  if (nova.nome === 'recordes') abrirRecordes(nova.detalhe);
   if (nova.nome === 'inicio') atualizarInicio();
   // Saindo do jogo com uma versão nova esperando: o card reaparece pulsando
   if (anterior?.nome === 'jogo' && nova.nome !== 'jogo' && !document.getElementById('atualizacao').hidden) {
@@ -126,11 +130,13 @@ function aoTrocarTela(anterior, nova) {
 
 let telaAtual = mostrarTela({ focar: false });
 let veioDoInicio = false;
+let telaAnterior = null;
 
 window.addEventListener('hashchange', () => {
   const nova = mostrarTela({ focar: true });
   aoTrocarTela(telaAtual, nova);
   veioDoInicio = telaAtual.nome === 'inicio' && nova.nome !== 'inicio';
+  telaAnterior = telaAtual;
   telaAtual = nova;
 });
 
@@ -144,6 +150,15 @@ function voltar() {
   }
 }
 document.getElementById('voltar').addEventListener('click', voltar);
+
+// Voltar de um jogo (D29): para a lista de jogos, pelo histórico se viemos dela
+function voltarParaLista() {
+  if (telaAnterior?.nome === 'jogos' && history.length > 1) {
+    history.back();
+  } else {
+    location.hash = 'jogos';
+  }
+}
 document.getElementById('jogos-voltar').addEventListener('click', voltar);
 
 // ---------- Saudação ----------
@@ -179,6 +194,16 @@ function atualizarInicio() {
       `Você já treinou hoje. ${dias} ${dias === 1 ? 'dia treinado' : 'dias treinados'} em ${nomeDoMes()}.`;
   }
 }
+
+// ---------- Compartilhar o app (tela inicial) ----------
+document.getElementById('compartilhar-app').addEventListener('click', () => {
+  compartilhar({
+    titulo: 'Treinos Cerebrais',
+    texto: 'Conheça o Treinos Cerebrais: jogos gratuitos para treinar a mente, um pouquinho por dia. Sem cadastro e sem anúncios.',
+    url: enderecoDoApp(),
+    avisar,
+  });
+});
 
 // ---------- Treinar agora: lista de jogos para escolher ----------
 document.getElementById('treinar').addEventListener('click', () => {
@@ -235,6 +260,34 @@ listaJogos.addEventListener('click', (evento) => {
   const botao = evento.target.closest('.cartao-jogo');
   if (!botao) return;
   location.hash = `jogo/${botao.dataset.id}`;
+});
+
+// ---------- Recordes de um jogo (#recordes/<id>, D28) ----------
+// A lista parada, sem card de partida. Sem partidas ainda: convite para jogar.
+const recordesLista = document.getElementById('recordes-lista');
+
+function abrirRecordes(id) {
+  const jogo = buscarJogo(id);
+  if (!jogo) {
+    location.replace('#jogos'); // endereço com jogo desconhecido
+    return;
+  }
+  document.getElementById('recordes-titulo').textContent = `Recordes de ${jogo.nome}`;
+  const recordes = lerRecordes(jogo.id);
+  desenharLista(recordesLista, jogo, recordes);
+  recordesLista.hidden = recordes.length === 0;
+  document.getElementById('recordes-vazio').hidden = recordes.length > 0;
+  document.getElementById('recordes-jogar').href = `#jogo/${jogo.id}`;
+}
+
+// Voltar: para a apresentação do jogo (pelo histórico, se viemos de lá)
+document.getElementById('recordes-voltar').addEventListener('click', () => {
+  const { detalhe } = telaAtual;
+  if (telaAnterior?.nome === 'jogo' && telaAnterior.detalhe === detalhe && history.length > 1) {
+    history.back();
+  } else {
+    location.hash = `jogo/${detalhe}`;
+  }
 });
 
 // Primeira abertura: prepara a tela em que o app abriu

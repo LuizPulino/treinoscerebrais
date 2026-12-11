@@ -12,7 +12,7 @@
 
   Contrato (dev/plano-jogos.md, seção 2.5):
     iniciar(area, { nivel, semTempo, som, relogio, rodadas })
-    → Promise com { acertos, erros, tempoMedioMs, nivelFinal }
+    → Promise com { acertos, erros, tempoMedioMs, nivelFinal, pontos, desempate }
     acertos = pares encontrados; erros = jogadas com cartas diferentes.
 */
 
@@ -164,5 +164,6 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 3
     ? Math.round(tempos.reduce((soma, t) => soma + t, 0) / tempos.length)
     : null;
 
-  return { acertos, erros, tempoMedioMs, nivelFinal: nivelAtual };
+  // Recordes (D28): pontos = pares encontrados; desempate = jogadas (menos é melhor)
+  return { acertos, erros, tempoMedioMs, nivelFinal: nivelAtual, pontos: acertos, desempate: acertos + erros };
 }

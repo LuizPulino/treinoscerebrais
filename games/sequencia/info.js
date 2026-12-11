@@ -11,6 +11,9 @@ export default {
   icone: 'grid_view', // ícone na lista de jogos (img/simbolos.svg)
   rodadas: 8,
   unidade: 'sequências', // "Você acertou X de Y sequências."
+  resumo: (r) => `Você acertou ${r.acertos} de ${r.acertos + r.erros} sequências, somando ${r.pontos} ${r.pontos === 1 ? 'luz' : 'luzes'}.`,
+  // Recordes (D28): soma das luzes das sequências acertadas
+  recorde: { singular: 'luz', plural: 'luzes' },
   comoJogar: [
     'Alguns quadrados acendem, um de cada vez.',
     'Quando aparecer “Sua vez!”, toque nos mesmos quadrados, na mesma ordem.',

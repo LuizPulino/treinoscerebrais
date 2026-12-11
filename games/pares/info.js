@@ -13,6 +13,13 @@ export default {
   unidade: 'jogadas',
   // Texto do resultado na tela final
   resumo: (r) => `Você encontrou ${r.acertos} pares em ${r.acertos + r.erros} jogadas.`,
+  // Recordes (D28): pares encontrados; no empate, menos jogadas fica acima
+  recorde: {
+    singular: 'par',
+    plural: 'pares',
+    desempate: (d) => `em ${d} jogadas`,
+    menorDesempateEhMelhor: true,
+  },
   comoJogar: [
     'Todas as cartas começam viradas para baixo.',
     'Toque numa carta para ver a figura. Depois toque em outra.',

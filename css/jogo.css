@@ -13,6 +13,14 @@
 
 /* Blocos que abrem e fecham (Como jogar? / Por que treinar isso?) */
 /* Compartilhar: no fim da apresentação, sem competir com "Começar" */
+.jogo-ver-recordes {
+  margin-top: var(--esp-4);
+}
+
+.jogo-ver-recordes + .jogo-compartilhar {
+  margin-top: var(--esp-2);
+}
+
 .jogo-compartilhar {
   margin-top: var(--esp-4);
 }

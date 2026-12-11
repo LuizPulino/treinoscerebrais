@@ -115,6 +115,19 @@ h1.barra-titulo::after {
   height: 2rem;
 }
 
+/* Seta de voltar (e demais ícones da barra): mesma cor do título, para não
+   ficar apagada no tema escuro (D29) */
+.barra .botao-icone {
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Traço um pouco mais grosso (o ícone vem no peso 400, fino) */
+.barra .botao-icone .ic {
+  stroke: currentColor;
+  stroke-width: 24px;
+  stroke-linejoin: round;
+}
+
 /* ---------- Botão preenchido (filled button) ---------- */
 .botao {
   display: inline-flex;
@@ -607,6 +620,11 @@ body[data-atualizacao]:not([data-tela="jogo"][data-partida]) .aviso-rapido {
   margin-bottom: var(--esp-3);
 }
 
+/* Compartilhar o app: logo abaixo de "Treinar agora", sem competir com ele */
+.compartilhar-app {
+  margin-top: var(--esp-2);
+}
+
 .nota {
   color: var(--md-sys-color-on-surface-variant);
   font-size: 1rem;
@@ -635,4 +653,200 @@ body[data-atualizacao]:not([data-tela="jogo"][data-partida]) .aviso-rapido {
 
 :root[data-contraste="alto"] .hoje {
   border: 2px solid var(--md-sys-color-outline);
+}
+
+/* ---------- Recordes (D28): lista dos 10 melhores de cada jogo ---------- */
+/* Botões que são links (Ver recordes, Jogar) */
+a.botao {
+  text-decoration: none;
+}
+
+.rec-lista {
+  /* Ouro, prata e bronze: tema claro */
+  --rec-ouro-fundo: linear-gradient(135deg, #fff4c8, #f7d46b);
+  --rec-ouro-borda: #b8860b;
+  --rec-ouro-icone: #8a6100;
+  --rec-prata-fundo: linear-gradient(135deg, #f6f8fa, #cfd6de);
+  --rec-prata-borda: #8c97a3;
+  --rec-prata-icone: #56616e;
+  --rec-bronze-fundo: linear-gradient(135deg, #fbe3cf, #e8ad7f);
+  --rec-bronze-borda: #b4692f;
+  --rec-bronze-icone: #8a4a1c;
+  --rec-texto-medalha: #191c20;
+  --rec-sub-medalha: #3a3d42;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .rec-lista {
+    --rec-ouro-fundo: linear-gradient(135deg, #5a4600, #362a00);
+    --rec-ouro-borda: #f2b90c;
+    --rec-ouro-icone: #f2b90c;
+    --rec-prata-fundo: linear-gradient(135deg, #4a525c, #2c3238);
+    --rec-prata-borda: #c3cbd5;
+    --rec-prata-icone: #dde3ea;
+    --rec-bronze-fundo: linear-gradient(135deg, #5c3418, #38200f);
+    --rec-bronze-borda: #e0915a;
+    --rec-bronze-icone: #f0a978;
+    --rec-texto-medalha: #ffffff;
+    --rec-sub-medalha: #e1e2e8;
+  }
+}
+
+:root[data-tema="escuro"] .rec-lista {
+  --rec-ouro-fundo: linear-gradient(135deg, #5a4600, #362a00);
+  --rec-ouro-borda: #f2b90c;
+  --rec-ouro-icone: #f2b90c;
+  --rec-prata-fundo: linear-gradient(135deg, #4a525c, #2c3238);
+  --rec-prata-borda: #c3cbd5;
+  --rec-prata-icone: #dde3ea;
+  --rec-bronze-fundo: linear-gradient(135deg, #5c3418, #38200f);
+  --rec-bronze-borda: #e0915a;
+  --rec-bronze-icone: #f0a978;
+  --rec-texto-medalha: #ffffff;
+  --rec-sub-medalha: #e1e2e8;
+}
+
+.rec-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  min-height: 3.75rem;
+  padding: var(--esp-1) var(--esp-2) var(--esp-1) var(--esp-1);
+  border: 2px solid transparent;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+}
+
+:root[data-contraste="alto"] .rec-card {
+  border-color: var(--md-sys-color-outline);
+}
+
+.rec-lugar {
+  flex: none;
+  min-width: 2.4em;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* A medalha só aparece nos 3 primeiros (o lugar escrito também diz: nunca só cor) */
+.rec-medalha {
+  width: 1.75rem;
+  height: 1.75rem;
+  visibility: hidden;
+}
+
+.rec-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rec-valor {
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rec-desempate {
+  display: inline-block;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 1rem;
+}
+
+/* 1º ouro, 2º prata, 3º bronze: vem da posição, então o card que sobe muda de cor */
+.rec-card:nth-child(-n+3) {
+  color: var(--rec-texto-medalha);
+}
+.rec-card:nth-child(-n+3) .rec-medalha {
+  visibility: visible;
+}
+.rec-card:nth-child(-n+3) .rec-desempate {
+  color: var(--rec-sub-medalha);
+}
+.rec-card:nth-child(1) { background: var(--rec-ouro-fundo); border-color: var(--rec-ouro-borda); }
+.rec-card:nth-child(1) .rec-medalha { color: var(--rec-ouro-icone); }
+.rec-card:nth-child(2) { background: var(--rec-prata-fundo); border-color: var(--rec-prata-borda); }
+.rec-card:nth-child(2) .rec-medalha { color: var(--rec-prata-icone); }
+.rec-card:nth-child(3) { background: var(--rec-bronze-fundo); border-color: var(--rec-bronze-borda); }
+.rec-card:nth-child(3) .rec-medalha { color: var(--rec-bronze-icone); }
+
+/* Alto contraste: fundo liso e contorno grosso; a cor fica só na medalha */
+:root[data-contraste="alto"] .rec-card:nth-child(-n+3) {
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  border: 3px solid var(--md-sys-color-outline);
+}
+:root[data-contraste="alto"] .rec-card:nth-child(-n+3) .rec-desempate {
+  color: var(--md-sys-color-on-surface);
+}
+
+/* O card desta partida: contorno e selo "Esta partida" */
+.rec-partida {
+  z-index: 1;
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+.rec-selo {
+  display: inline-flex;
+  margin-bottom: 0.25rem;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem var(--esp-1);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.rec-selo .ic {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Tela final */
+.rec-titulo {
+  margin: var(--esp-4) 0 var(--esp-2);
+  font-size: var(--md-sys-typescale-title-medium-size);
+}
+
+.rec-frase {
+  min-height: 1.6em; /* reserva o espaço: a frase só aparece no fim da animação */
+  margin: var(--esp-2) 0;
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+}
+
+/* Página de recordes */
+.rec-vazio {
+  text-align: center;
+  padding-top: var(--esp-3);
+}
+
+.rec-vazio-icone {
+  width: 4rem;
+  height: 4rem;
+  fill: var(--md-sys-color-primary);
+}
+
+#recordes-jogar {
+  margin-top: var(--esp-4);
 }

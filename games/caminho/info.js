@@ -15,6 +15,13 @@ export default {
   resumo: (r) => (r.erros === 0
     ? 'Você completou os caminhos sem nenhum toque fora da ordem.'
     : `Você completou os caminhos com ${r.erros} ${r.erros === 1 ? 'toque' : 'toques'} fora da ordem.`),
+  // Recordes (D28): alvos tocados na ordem; no empate, menos toques fora da ordem fica acima
+  recorde: {
+    singular: 'alvo',
+    plural: 'alvos',
+    desempate: (d) => (d === 0 ? 'sem desvios' : `${d} fora da ordem`),
+    menorDesempateEhMelhor: true,
+  },
   comoJogar: [
     'Na tela aparecem números e letras misturados.',
     'Toque neles em ordem, alternando: primeiro o 1, depois o A, depois o 2, depois o B, e assim por diante.',

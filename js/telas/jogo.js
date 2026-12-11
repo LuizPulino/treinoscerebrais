@@ -10,13 +10,16 @@
 */
 
 import { carregarJogo, proximoJogo } from '../core/jogos.js';
+import { compartilhar, enderecoDoApp } from '../core/compartilhar.js';
 import { criarRelogio } from '../core/relogio.js';
 import { nivelInicial } from '../core/difficulty.js';
 import { lerConfig } from '../core/settings.js';
-import { preparar as prepararSom, tocarFim } from '../core/som.js';
+import { preparar as prepararSom, tocarFim, tocarAplausos } from '../core/som.js';
 import {
   registrarPartida, nivelSalvo, diasTreinadosNoMes, nomeDoMes, partidasHoje,
 } from '../core/progresso.js';
+import { registrarRecorde } from '../core/recordes.js';
+import { animarPartida, pararAnimacao, textoValor } from './recordes.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -36,7 +39,10 @@ const el = {
   fim: $('jogo-fim'),
   fimTitulo: $('fim-titulo'),
   fimResultado: $('fim-resultado'),
-  fimComparacao: $('fim-comparacao'),
+  verRecordes: $('jogo-ver-recordes'),
+  fimRecordesTitulo: $('fim-recordes-titulo'),
+  fimRecordes: $('fim-recordes'),
+  fimRecordeFrase: $('fim-recorde-frase'),
   fimDias: $('fim-dias'),
   fimDescanso: $('fim-descanso'),
   fimMais: $('fim-mais'),
@@ -52,6 +58,7 @@ let jogoAtual = null;   // info.js do jogo aberto
 let controle = null;    // AbortController da partida em andamento
 let relogio = null;
 let avisar = () => {}; // aviso rápido (snackbar) da tela, vindo do app.js
+let voltarParaLista = () => { location.hash = 'jogos'; }; // vindo do app.js
 
 // Texto vindo de dados vira texto, nunca HTML
 function texto(valor) {
@@ -74,11 +81,13 @@ export function abrirJogo(info, opcoes = {}) {
   encerrarJogo();
   jogoAtual = info;
   if (opcoes.avisar) avisar = opcoes.avisar;
+  if (opcoes.voltar) voltarParaLista = opcoes.voltar;
 
   carregarCss(`games/${info.id}/${info.id}.css`);
   carregarJogo(info).catch(() => {}); // já começa a baixar o código
 
   el.titulo.textContent = info.nome;
+  el.verRecordes.href = `#recordes/${info.id}`;
   el.habilidade.textContent = info.habilidade;
   el.frase.textContent = info.frase;
   el.passos.innerHTML = info.comoJogar.map((p) => `<li>${texto(p)}</li>`).join('');
@@ -108,6 +117,7 @@ async function comecar() {
   const info = jogoAtual;
   const config = lerConfig();
   if (config.som) prepararSom(); // precisa acontecer dentro do toque
+  pararAnimacao(); // "Jogar de novo" no meio da animação dos recordes
 
   controle = new AbortController();
   relogio = criarRelogio(controle.signal);
@@ -149,6 +159,7 @@ function continuar() {
 
 // Cancela a partida em andamento (ao sair, voltar ou trocar de tela)
 export function encerrarJogo() {
+  pararAnimacao();
   controle?.abort();
   controle = null;
   el.pausa.hidden = true;
@@ -156,22 +167,12 @@ export function encerrarJogo() {
 
 // ---------- 3. Fim e celebração ----------
 function mostrarFim(info, resultado, config) {
-  const { anterior } = registrarPartida(info.id, resultado);
+  registrarPartida(info.id, resultado);
   const total = resultado.acertos + resultado.erros;
 
   el.fimResultado.textContent = info.resumo
     ? info.resumo(resultado)
     : `Você acertou ${resultado.acertos} de ${total} ${info.unidade || 'rodadas'}.`;
-
-  // Compara só com a própria pessoa, e sempre com gentileza.
-  // Usa a proporção de acertos (o tamanho da partida pode mudar com o nível).
-  const proporcao = (r) => r.acertos / Math.max(1, r.acertos + r.erros);
-  let comparacao;
-  if (!anterior) comparacao = 'Primeira partida! Agora você já sabe como é.';
-  else if (proporcao(resultado) > proporcao(anterior) + 0.01) comparacao = 'Melhor que na última vez!';
-  else if (Math.abs(proporcao(resultado) - proporcao(anterior)) <= 0.01) comparacao = 'Igual à última vez. Constância é o que conta!';
-  else comparacao = 'Cada dia é diferente. O importante é ter treinado.';
-  el.fimComparacao.textContent = comparacao;
 
   const dias = diasTreinadosNoMes();
   el.fimDias.textContent = `${dias} ${dias === 1 ? 'dia treinado' : 'dias treinados'} em ${nomeDoMes()}`;
@@ -187,6 +188,42 @@ function mostrarFim(info, resultado, config) {
   if (config.som) tocarFim();
   mostrarParte('fim');
   el.fimTitulo.focus();
+  mostrarRecordes(info, resultado, config);
+}
+
+/*
+  Recordes (D28): substitui a antiga frase "Melhor que na última vez!".
+  O card da partida começa abaixo do último e sobe a cada 0,1 s.
+  Aplausos quando ele sobe (e no primeiro recorde do jogo).
+*/
+async function mostrarRecordes(info, resultado, config) {
+  const temRecordes = Boolean(info.recorde) && typeof resultado.pontos === 'number';
+  el.fimRecordesTitulo.hidden = !temRecordes;
+  el.fimRecordes.hidden = !temRecordes;
+  el.fimRecordeFrase.textContent = '';
+  if (!temRecordes) {
+    el.fimRecordes.replaceChildren();
+    return;
+  }
+
+  const registro = registrarRecorde(info, resultado);
+  const { anteriores, partida, posicao } = registro;
+  el.fimRecordesTitulo.textContent = `Recordes de ${info.nome}`;
+
+  const terminou = await animarPartida(el.fimRecordes, info, registro);
+  if (!terminou) return; // a pessoa saiu ou começou outra partida
+
+  const primeira = anteriores.length === 0;
+  const subiu = posicao !== -1 && posicao < anteriores.length;
+  let frase;
+  if (primeira) frase = 'Primeira partida! Este é o seu primeiro recorde.';
+  else if (posicao === 0) frase = 'Novo recorde!';
+  else if (subiu) frase = `Sua partida ficou em ${posicao + 1}º lugar!`;
+  else if (posicao !== -1) frase = `Sua partida entrou na lista, em ${posicao + 1}º lugar.`;
+  else frase = `Esta partida: ${textoValor(info.recorde, partida.valor)}. Cada treino conta!`;
+  el.fimRecordeFrase.textContent = frase;
+
+  if (config.som && (primeira || subiu)) tocarAplausos();
 }
 
 // ---------- Eventos ----------
@@ -197,29 +234,17 @@ el.fimMais.addEventListener('click', () => {
   location.hash = `jogo/${proximoJogo(jogoAtual).id}`;
 });
 
-// ---------- Compartilhar ----------
-// No celular abre a janela de compartilhar do aparelho (WhatsApp, e-mail…);
-// onde não houver, copia o link. O link leva direto a este jogo (#jogo/<id>).
-async function compartilhar() {
+// ---------- Compartilhar este jogo ----------
+// O link leva direto à apresentação deste jogo (#jogo/<id>)
+el.compartilhar.addEventListener('click', () => {
   if (!jogoAtual) return;
-  const url = `${location.origin}${location.pathname}#jogo/${jogoAtual.id}`;
-  const texto = `Experimente o jogo “${jogoAtual.nome}” no Treinos Cerebrais: gratuito, sem cadastro e sem anúncios.`;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: `${jogoAtual.nome} — Treinos Cerebrais`, text: texto, url });
-    } catch {
-      // a pessoa fechou a janela de compartilhar: nada a fazer
-    }
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(`${texto} ${url}`);
-    avisar('Link copiado. Agora é só colar no WhatsApp.');
-  } catch {
-    avisar(`Copie este link: ${url}`);
-  }
-}
-el.compartilhar.addEventListener('click', compartilhar);
+  compartilhar({
+    titulo: `${jogoAtual.nome} — Treinos Cerebrais`,
+    texto: `Experimente o jogo “${jogoAtual.nome}” no Treinos Cerebrais: gratuito, sem cadastro e sem anúncios.`,
+    url: `${enderecoDoApp()}#jogo/${jogoAtual.id}`,
+    avisar,
+  });
+});
 el.pausar.addEventListener('click', pausar);
 el.continuar.addEventListener('click', continuar);
 
@@ -227,7 +252,19 @@ function sair() {
   encerrarJogo();
   location.hash = '';
 }
-el.sair.addEventListener('click', sair);
+
+// Botão voltar do topo (D29), em todas as partes do jogo:
+// - na partida: encerra e volta para a apresentação do jogo;
+// - na apresentação e no fim: volta para a lista de jogos.
+el.sair.addEventListener('click', () => {
+  if (controle) {
+    encerrarJogo();
+    mostrarParte('apresentacao');
+    el.titulo.focus();
+    return;
+  }
+  voltarParaLista();
+});
 el.pausaSair.addEventListener('click', sair);
 el.fimInicio.addEventListener('click', sair);
 
