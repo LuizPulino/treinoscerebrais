@@ -62,10 +62,19 @@ export function iniciarAtualizacao({ aoVersao, aoNovaVersao }) {
     // Uma versão nova pode ser encontrada enquanto o app está aberto
     registro.addEventListener('updatefound', () => acompanhar(registro.installing));
 
-    // Ao voltar para o app (ex.: estava em segundo plano), procura atualização
+    // Procura atualização ao voltar para o app (estava em segundo plano) e
+    // ao trocar de tela. Trocar de tela pelo "#" não recarrega a página, e o
+    // navegador só procura sozinho ao carregar. No máximo uma vez a cada 30 s.
+    let ultimaProcura = Date.now();
+    const procurar = () => {
+      if (Date.now() - ultimaProcura < 30000) return;
+      ultimaProcura = Date.now();
+      registro.update().catch(() => {});
+    };
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) registro.update().catch(() => {});
+      if (!document.hidden) procurar();
     });
+    window.addEventListener('hashchange', procurar);
   });
 }
 

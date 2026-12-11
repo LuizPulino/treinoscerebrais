@@ -70,7 +70,7 @@ Um PWA **sem servidor** não consegue enviar notificações em horários program
   - a área de toque cobre também os **vãos** entre os alvos (o desenho visível fica por dentro);
   - ignorar toques repetidos no mesmo alvo quando a regra do jogo permitir;
   - manter o teclado funcionando (`click` com `detail === 0`).
-- **Modo sem cronômetro** em todos os jogos: some a contagem regressiva e não há tempo limite para responder.
+- **Sem limite de tempo para responder** em nenhum jogo (D25). O **modo sem cronômetro** deixa o que é mostrado mais lento: luzes da Sequência e cartas do Pares.
 - Textos com no mínimo 18px. Elementos do jogo grandes e com contraste.
 - Respeita "reduzir movimento" do aparelho.
 - Funciona na vertical (retrato), em celulares a partir de 360px de largura.
@@ -191,6 +191,7 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 ### Fase 4 — Expansão
 
 #### 4. Caminho Alternado
+- **Status:** feito na v3.2.0 (D24).
 - **Habilidade:** atenção alternada e flexibilidade mental.
 - **Como funciona:** a pessoa toca em círculos alternando números e letras (1 → A → 2 → B → ...).
 - **Referências candidatas:** Reitan 1958; Bowie & Harvey 2006.

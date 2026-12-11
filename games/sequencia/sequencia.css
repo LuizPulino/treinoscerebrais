@@ -21,27 +21,6 @@
   text-align: center;
 }
 
-/* Barra do tempo restante (some no modo sem cronômetro) */
-.seq-tempo {
-  width: min(100%, 26rem);
-  height: 8px;
-  border-radius: var(--md-sys-shape-corner-full);
-  background: var(--md-sys-color-surface-container-highest);
-  overflow: hidden;
-  visibility: hidden;
-}
-
-.seq-tempo.ativo {
-  visibility: visible;
-}
-
-.seq-tempo span {
-  display: block;
-  height: 100%;
-  background: var(--md-sys-color-primary);
-  transform-origin: left;
-}
-
 /*
   Grade de quadrados.
   - Sem vão entre os botões: cada botão ocupa a célula inteira da grade,

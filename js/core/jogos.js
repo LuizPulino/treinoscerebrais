@@ -9,8 +9,9 @@
 
 import sequencia from '../../games/sequencia/info.js';
 import pares from '../../games/pares/info.js';
+import caminho from '../../games/caminho/info.js';
 
-export const JOGOS = [sequencia, pares];
+export const JOGOS = [sequencia, pares, caminho];
 
 export function buscarJogo(id) {
   return JOGOS.find((jogo) => jogo.id === id) || null;

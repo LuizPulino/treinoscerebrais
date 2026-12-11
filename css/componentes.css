@@ -544,8 +544,12 @@ html[data-fonte="maior"] .item-cabeca .ic {
   border: 2px solid var(--md-sys-color-outline);
 }
 
-/* Durante o jogo o card some, para não atrapalhar (volta ao sair do jogo) */
-body[data-tela="jogo"] .card-atualizacao {
+/*
+  Durante a PARTIDA o card some, para não atrapalhar. Na apresentação do
+  jogo e na tela final ele aparece normalmente (js/telas/jogo.js marca o
+  body com data-partida enquanto se joga).
+*/
+body[data-tela="jogo"][data-partida] .card-atualizacao {
   display: none;
 }
 
@@ -554,7 +558,7 @@ body[data-atualizacao] main {
   padding-bottom: 10rem;
 }
 
-body[data-atualizacao]:not([data-tela="jogo"]) .aviso-rapido {
+body[data-atualizacao]:not([data-tela="jogo"][data-partida]) .aviso-rapido {
   bottom: 9rem;
 }
 

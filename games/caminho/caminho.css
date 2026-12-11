@@ -1,0 +1,128 @@
+/* Caminho Alternado — estilos do jogo (só tokens de css/tokens.css) */
+
+.cam {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.cam-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.cam-status {
+  min-height: 2.6em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+/*
+  Grade (regras de toque de D20): sem vão entre os botões; cada alvo ocupa
+  a célula inteira e o círculo visível é desenhado por dentro (::before).
+*/
+.cam-grade {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--colunas, 3), minmax(0, 1fr));
+  width: min(100%, 30rem);
+  aspect-ratio: 1;
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cam-alvo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: var(--app-alvo-toque-min);
+  min-height: var(--app-alvo-toque-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: clamp(1.5rem, 7vw, 2.25rem);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* O círculo visível. Pendente: claro, só com contorno (bem diferente do "feito") */
+.cam-alvo::before {
+  content: "";
+  position: absolute;
+  inset: clamp(4px, 1.2vw, 7px);
+  border: 3px solid var(--md-sys-color-outline);
+  border-radius: 50%;
+  background: var(--md-sys-color-surface);
+}
+
+.cam-alvo span {
+  position: relative; /* por cima do ::before */
+}
+
+.cam-alvo:focus-visible {
+  outline: none;
+}
+
+.cam-alvo:focus-visible::before {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/*
+  Já tocado na ordem certa: azul CHEIO, número branco.
+  (Antes era azul-claro, parecido demais com o pendente cinza: a pessoa
+  achava que tinha terminado, mas faltava um.)
+*/
+.cam-alvo.feito {
+  color: var(--md-sys-color-on-primary);
+  cursor: default;
+}
+
+.cam-alvo.feito::before {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+/* O último tocado: anel em volta, para lembrar onde a pessoa parou */
+.cam-alvo.ultimo::before {
+  outline: 3px solid var(--md-sys-color-on-surface);
+  outline-offset: 3px;
+}
+
+/* Toque fora da ordem: um balanço curto (sem vermelho: não é um "erro") */
+.cam-alvo.fora {
+  animation: cam-balanco 0.35s ease;
+}
+
+@keyframes cam-balanco {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* Ajuda: o próximo alvo pulsa com contorno TRACEJADO (não se confunde com "feito") */
+.cam-alvo.ajuda::before {
+  border: 4px dashed var(--md-sys-color-primary);
+  animation: cam-ajuda 1s ease-in-out 3;
+}
+
+@keyframes cam-ajuda {
+  50% { transform: scale(0.88); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cam-alvo.fora,
+  .cam-alvo.ajuda::before {
+    animation: none;
+  }
+}

@@ -311,7 +311,7 @@ As decisões de acessibilidade (D04) continuam valendo: um app fácil para quem 
 
 **Sequência de Luzes:**
 - 8 sequências por partida. Níveis de 1 a 10 mudam o tamanho da sequência (2 a 9), a grade (3×3 ou 4×4) e o ritmo.
-- Modo normal: barra de tempo para responder. **Modo sem cronômetro:** sem barra, sem limite, e luzes 30% mais lentas.
+- Modo normal: barra de tempo para responder. **Modo sem cronômetro:** sem barra, sem limite, e luzes 30% mais lentas. *(A barra e o limite foram retirados em D25.)*
 - Depois de um erro, a sequência certa é mostrada de novo, devagar.
 
 **Referências:** os dados (autores, ano, título, revista) das 4 referências foram conferidos no Crossref em 2026-12-10. **Falta conferir a conclusão** de cada uma (D05). Até lá, elas aparecem como "(em verificação)".
@@ -458,6 +458,83 @@ O código foi guardado em `dev/arquivo/olhar/` (fora do site), para uma possíve
 **Ainda sem figura na v3.1.4 (Chrome no computador) → v3.1.5:** a causa real era o Chrome reaproveitar uma cópia velha de `img/simbolos.svg` que guarda na memória para os `<use href="img/simbolos.svg#…">`, sem passar pelo Service Worker. Os ícones antigos existiam nessa cópia; as figuras novas, não. Isso poderia acontecer também no site publicado, logo depois de uma atualização. Solução: `js/app.js` baixa o sprite e o coloca **dentro da página**, e todos os ícones usam só `<use href="#nome"/>`. Isso altera D12: o sprite continua num arquivo só, mas é inserido na página.
 
 **Figuras das cartas como imagens coloridas (sugestão do usuário):** cada figura é um arquivo SVG próprio em `games/pares/figuras/`, gerado a partir dos Material Symbols, com cor fixa: coração vermelho, estrela dourada, sol laranja, lua azul-índigo, flor rosa, carro azul, nota musical roxa e casa verde. Cor e forma juntas ajudam a memorizar, e quem não distingue cores reconhece pela forma. A frente da carta aberta é branca em todos os temas, como num baralho, e o par encontrado fica verde-claro com contorno verde grosso. As figuras saíram do sprite da interface.
+
+**Status final:** aprovada e publicada na v3.1.5.
+
+---
+
+## D24 — Terceiro jogo: Caminho Alternado (v3.2.0)
+**Data:** 2026-12-10 · **Status:** Aceita (aguardando teste do usuário)
+
+**O jogo** (inspirado no Teste de Trilhas, parte B): números e letras espalhados numa grade, e a pessoa toca em ordem, alternando 1 → A → 2 → B → 3 → C… Cada partida tem 3 caminhos.
+
+**Pensado para não frustrar (regra de D23):**
+- sem tempo;
+- os alvos ficam numa **grade**, e não soltos pela tela como no teste original: cada alvo ocupa uma célula inteira (D20), o que é bem mais fácil com tremor;
+- toque fora da ordem: **sem som de erro e sem vermelho**. O alvo balança e o jogo orienta: "Depois do 2 vem o 3.";
+- 2 toques fora da ordem seguidos: o próximo alvo **pisca** para ajudar;
+- os já tocados ficam azul-claros e o último fica destacado com um anel, para lembrar onde a pessoa parou;
+- tocar de novo num alvo já feito é ignorado.
+
+**Dificuldade:**
+- níveis 1–2: **só números** (6 e 9 alvos), para aquecer;
+- níveis 3–5: alternado com 6, 8 e 9 alvos, numa grade 3×3;
+- níveis 6–10: alternado com 10 a 16 alvos, numa grade 4×4;
+- um caminho com até 1 toque fora da ordem sobe um nível, e um com 4 ou mais desce um nível.
+
+**Resultado:** "Você completou os caminhos com 2 toques fora da ordem." (ou "sem nenhum toque fora da ordem").
+
+**Referências** (metadados conferidos no Crossref): Bowie & Harvey 2006 (como o Teste de Trilhas é aplicado), Diamond 2013 (funções executivas) e Simons 2016. O texto diz que ainda não está provado que treinar com jogos melhora essas funções no dia a dia.
+
+**Testado:** partida completa automática (2 toques fora da ordem seguidos com a ajuda aparecendo, toques repetidos ignorados, nível subindo, resultado salvo) e telas nos modos claro, escuro, alto contraste e grade 4×4.
+
+**Ajuste v3.2.1 (teste do usuário: "travou em Falta 1", mas "não faltava nenhum"):** o jogo não travou; o alvo pendente (cinza) parecia feito (azul-claro). Agora:
+- **pendente** é branco com contorno;
+- **feito** é azul cheio com número branco;
+- a **ajuda** usa contorno tracejado;
+- quando falta só um, o jogo diz qual é ("Falta 1: o 6.").
+
+Também passei a testar com cliques de mouse e toques **reais**, via DevTools Protocol.
+
+---
+
+## D25 — Sequência de Luzes sem barra de tempo (v3.2.2)
+**Data:** 2026-12-10 · **Status:** Aceita (aguardando teste do usuário)
+
+**Pedido:** tirar a barra de tempo da Sequência de Luzes.
+
+**Decisão:** sai a barra **e o limite de tempo** que ela mostrava (um tempo invisível acabando seria pior). Agora **nenhum jogo tem limite de tempo para responder**, seguindo a regra de D23.
+
+- O erro "O tempo acabou." deixou de existir; só resta "A ordem era outra.".
+- O **modo sem cronômetro** continua, mas agora só deixa o que é mostrado mais lento: as luzes da Sequência ficam 30% mais lentas e as cartas diferentes do Pares ficam 2,5 s abertas em vez de 1,5 s. O texto da opção nas Configurações foi atualizado.
+
+**Ajuste v3.2.3 (teste do usuário: "algumas vezes só acendeu uma"):** a sequência tem sempre 2 ou mais luzes (o teste automático confirma), mas a primeira acendia só 0,7 s depois de "Observe…", quando o olhar ainda podia estar no retorno da rodada anterior. Agora:
+- a frase avisa quantas vão acender ("Observe: 2 luzes.");
+- a primeira luz espera 1,2 s;
+- durante a exibição aparece "Luz 1 de 2", "Luz 2 de 2"….
+
+**Ajuste v3.2.4 (teste do usuário: "só vejo o card de atualização em index.html, nas telas com # não"):**
+- o app passa a procurar versão nova também **ao trocar de tela**, no máximo uma vez a cada 30 s, porque trocar de tela pelo "#" não recarrega a página;
+- testado: recarregando em `#jogos` e `#config`, o card aparece; sem recarregar, também aparece;
+- lembrete: durante o jogo (`#jogo`) o card fica escondido **de propósito** (D19) e volta ao sair da partida.
+
+**Ajuste v3.2.5 (o usuário confirmou: aparecia em `index.html`, mas não em `index.html#jogo`):** o card se escondia na tela do jogo **inteira**. Agora se esconde **só durante a partida em andamento**; na apresentação do jogo e na tela final ele aparece. `js/telas/jogo.js` marca o `body` com `data-partida` enquanto se joga. Isso altera D19.
+
+---
+
+## D26 — Links compartilháveis e prévia no WhatsApp (v3.3.0)
+**Data:** 2026-12-11 · **Status:** Aceita (aguardando teste do usuário)
+
+**Pedido:** poder compartilhar os jogos pelo WhatsApp.
+
+**Decisões:**
+1. **Um endereço por jogo:** `#jogo/<id>` (ex.: `https://treinoscerebrais.web.app/#jogo/pares`) abre direto a apresentação daquele jogo. `#jogo` sozinho, ou com um id que não existe, abre a sugestão do dia. A lista e o "Mais um?" usam esses endereços, então o Voltar do celular percorre os jogos visitados.
+2. **Prévia ao compartilhar:** etiquetas Open Graph no `index.html` com a imagem `img/compartilhar.png` (1200×630: logo, nome e frase, na fonte Montserrat). O WhatsApp ignora o que vem depois do `#`, então **todos os links mostram a mesma prévia**. Uma prévia por jogo exigiria uma página própria para cada um; fica para depois, se fizer falta.
+3. **Botão "Compartilhar este jogo"** no fim da apresentação (tonal, para não competir com "Começar"). Usa a janela de compartilhar do aparelho (`navigator.share`), com o link do jogo e a frase "Experimente o jogo “…” no Treinos Cerebrais: gratuito, sem cadastro e sem anúncios.". Onde ela não existe, copia o link e avisa "Link copiado. Agora é só colar no WhatsApp.".
+
+**Testado:** abrir `#jogo/pares` direto, id inexistente, lista, "Mais um?", Voltar duas vezes, compartilhar com e sem `navigator.share`.
+
+**Observação:** a prévia só aparece depois de publicar, porque o WhatsApp busca a imagem no site público. O WhatsApp também guarda prévias antigas por um tempo.
 
 ---
 

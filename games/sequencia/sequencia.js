@@ -35,7 +35,6 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
     <div class="seq">
       <p class="seq-rodada" id="seq-rodada"></p>
       <p class="seq-status" id="seq-status" aria-live="polite"></p>
-      <div class="seq-tempo" id="seq-tempo" ${semTempo ? 'hidden' : ''}><span></span></div>
       <div class="seq-grade" id="seq-grade"></div>
       <p class="seq-retorno" id="seq-retorno" aria-live="assertive"></p>
     </div>`;
@@ -43,8 +42,6 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
   const el = {
     rodada: area.querySelector('#seq-rodada'),
     status: area.querySelector('#seq-status'),
-    tempo: area.querySelector('#seq-tempo'),
-    barra: area.querySelector('#seq-tempo span'),
     grade: area.querySelector('#seq-grade'),
     retorno: area.querySelector('#seq-retorno'),
   };
@@ -67,17 +64,18 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
     const celulas = [...el.grade.children];
 
     el.rodada.textContent = `Sequência ${rodada} de ${rodadas}`;
-    el.status.textContent = 'Observe…';
+    // Avisa quantas luzes vão acender, com tempo para levar o olhar à grade
+    // (antes era só "Observe…" e 0,7 s: dava para perder a primeira luz)
+    el.status.textContent = `Observe: ${params.tamanho} luzes.`;
     el.retorno.innerHTML = '';
-    el.tempo.classList.remove('ativo');
-    el.barra.style.transform = 'scaleX(1)';
     bloquear(el.grade, true);
 
-    // Mostra a sequência
+    // Mostra a sequência, contando as luzes
     const sequencia = sortear(celulas.length, params.tamanho);
-    await relogio.esperar(700);
-    for (const i of sequencia) {
+    await relogio.esperar(1200);
+    for (const [ordem, i] of sequencia.entries()) {
       const duracao = params.ritmoMs * 0.6 * fatorRitmo;
+      el.status.textContent = `Luz ${ordem + 1} de ${sequencia.length}`;
       celulas[i].classList.add('acesa');
       if (som) tocarNota(NOTAS[i], duracao);
       await relogio.esperar(duracao);
@@ -85,11 +83,10 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
       await relogio.esperar(params.ritmoMs * 0.4 * fatorRitmo);
     }
 
-    // Vez da pessoa
+    // Vez da pessoa: sem limite de tempo (a barra de tempo foi retirada em D25)
     el.status.textContent = 'Sua vez! Toque na mesma ordem.';
     bloquear(el.grade, false);
-    const limiteMs = semTempo ? null : 3000 + params.tamanho * 1500;
-    const resposta = await aguardarResposta({ el, sequencia, relogio, som, limiteMs });
+    const resposta = await aguardarResposta({ el, sequencia, relogio, som });
     bloquear(el.grade, true);
 
     // Retorno: sempre ícone + texto + cor (nunca só cor)
@@ -102,8 +99,7 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas = 8
     } else {
       erros += 1;
       el.retorno.className = 'seq-retorno erro';
-      const motivo = resposta.motivo === 'tempo' ? 'O tempo acabou.' : 'A ordem era outra.';
-      el.retorno.innerHTML = `${ICONE('cancel-fill')} Quase! ${motivo}`;
+      el.retorno.innerHTML = `${ICONE('cancel-fill')} Quase! A ordem era outra.`;
       if (som) tocarErro();
       // Mostra a sequência certa de novo, devagar, para a pessoa ver
       await relogio.esperar(500);
@@ -149,8 +145,8 @@ function sortear(total, quantos) {
 }
 
 /*
-  Espera a pessoa repetir a sequência. Termina no primeiro erro, ao completar
-  ou quando o tempo acaba.
+  Espera a pessoa repetir a sequência, sem limite de tempo. Termina no
+  primeiro erro ou ao completar.
 
   Toque pensado para quem tem tremor ou pouca coordenação:
   - conta no instante em que o dedo ENCOSTA (pointerdown), sem exigir
@@ -160,7 +156,7 @@ function sortear(total, quantos) {
     então isso só pode ser um toque duplo sem querer.
   - teclado (Tab + Enter/Espaço) continua funcionando pelo 'click'.
 */
-function aguardarResposta({ el, sequencia, relogio, som, limiteMs }) {
+function aguardarResposta({ el, sequencia, relogio, som }) {
   return new Promise((resolver, rejeitar) => {
     const inicio = relogio.agora();
     let posicao = 0;
@@ -173,7 +169,6 @@ function aguardarResposta({ el, sequencia, relogio, som, limiteMs }) {
       el.grade.removeEventListener('pointerdown', aoEncostar);
       el.grade.removeEventListener('click', aoClicarTeclado);
       relogio.sinal.removeEventListener('abort', aoCancelar);
-      el.tempo.classList.remove('ativo');
       resolver({ ...resultado, tempoMs: Math.round(relogio.agora() - inicio) });
     }
 
@@ -201,7 +196,7 @@ function aguardarResposta({ el, sequencia, relogio, som, limiteMs }) {
       if (som) tocarNota(NOTAS[i], 150);
 
       if (i !== sequencia[posicao]) {
-        terminar({ acertou: false, motivo: 'ordem' });
+        terminar({ acertou: false });
         return;
       }
       posicao += 1;
@@ -219,20 +214,5 @@ function aguardarResposta({ el, sequencia, relogio, som, limiteMs }) {
     el.grade.addEventListener('pointerdown', aoEncostar);
     el.grade.addEventListener('click', aoClicarTeclado);
     relogio.sinal.addEventListener('abort', aoCancelar);
-
-    // Tempo limite (não existe no modo sem cronômetro)
-    if (limiteMs) {
-      el.tempo.classList.add('ativo');
-      const atualizarBarra = () => {
-        if (terminou) return;
-        const restante = Math.max(0, 1 - (relogio.agora() - inicio) / limiteMs);
-        el.barra.style.transform = `scaleX(${restante})`;
-        requestAnimationFrame(atualizarBarra);
-      };
-      requestAnimationFrame(atualizarBarra);
-      relogio.esperar(limiteMs)
-        .then(() => terminar({ acertou: false, motivo: 'tempo' }))
-        .catch(() => {});
-    }
   });
 }

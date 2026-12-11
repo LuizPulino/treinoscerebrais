@@ -1,0 +1,10 @@
+titulo=Caminho Alternado passos=5 refs=3
+Caminho 1 de 3: 6 alvos, colunas=3, alvos=5 2 6 3 4 1
+   fora da ordem (5): Depois do 2 vem o 3.
+   fora de novo: Depois do 2 vem o 3. | ajuda no 3
+titulo=Caminho Alternado passos=5 refs=3
+Caminho 1 de 3: 8 alvos, colunas=3, alvos=4 B 3 2 1 D A C
+titulo=Caminho Alternado passos=5 refs=3
+Caminho 1 de 3: 8 alvos, colunas=3, alvos=3 2 C B 4 D A 1
+titulo=Caminho Alternado passos=5 refs=3
+Caminho 1 de 3: 16 alvos, colunas=4, alvos=C D 1 6 2 5 7 F G E 4 B A H 3 8

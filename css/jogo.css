@@ -12,6 +12,11 @@
 }
 
 /* Blocos que abrem e fecham (Como jogar? / Por que treinar isso?) */
+/* Compartilhar: no fim da apresentação, sem competir com "Começar" */
+.jogo-compartilhar {
+  margin-top: var(--esp-4);
+}
+
 .dobra {
   margin-top: var(--esp-2);
   border-radius: var(--md-sys-shape-corner-medium);

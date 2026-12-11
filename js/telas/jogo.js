@@ -28,6 +28,7 @@ const el = {
   habilidade: $('jogo-habilidade'),
   frase: $('jogo-frase'),
   comecar: $('jogo-comecar'),
+  compartilhar: $('jogo-compartilhar'),
   passos: $('jogo-passos'),
   porque: $('jogo-porque'),
   refs: $('jogo-refs'),
@@ -50,7 +51,7 @@ const el = {
 let jogoAtual = null;   // info.js do jogo aberto
 let controle = null;    // AbortController da partida em andamento
 let relogio = null;
-let aoErro = () => {};
+let avisar = () => {}; // aviso rápido (snackbar) da tela, vindo do app.js
 
 // Texto vindo de dados vira texto, nunca HTML
 function texto(valor) {
@@ -64,13 +65,15 @@ function mostrarParte(parte) {
   el.area.hidden = parte !== 'partida';
   el.fim.hidden = parte !== 'fim';
   el.pausar.hidden = parte !== 'partida';
+  // O CSS esconde o card de atualização só durante a partida (não na apresentação nem no fim)
+  document.body.toggleAttribute('data-partida', parte === 'partida');
 }
 
 // ---------- 1. Apresentação ----------
-export function abrirJogo(info, { avisarErro } = {}) {
+export function abrirJogo(info, opcoes = {}) {
   encerrarJogo();
   jogoAtual = info;
-  if (avisarErro) aoErro = avisarErro;
+  if (opcoes.avisar) avisar = opcoes.avisar;
 
   carregarCss(`games/${info.id}/${info.id}.css`);
   carregarJogo(info).catch(() => {}); // já começa a baixar o código
@@ -124,7 +127,7 @@ async function comecar() {
   } catch (erro) {
     if (erro.name === 'AbortError') return; // a pessoa saiu do jogo
     console.error(erro);
-    aoErro('Algo deu errado no jogo. Tente de novo.');
+    avisar('Algo deu errado no jogo. Tente de novo.');
     mostrarParte('apresentacao');
   } finally {
     controle = null;
@@ -189,10 +192,34 @@ function mostrarFim(info, resultado, config) {
 // ---------- Eventos ----------
 el.comecar.addEventListener('click', comecar);
 el.fimRepetir.addEventListener('click', comecar);
+// "Mais um?" vai para o endereço do próximo jogo; o app.js abre a apresentação
 el.fimMais.addEventListener('click', () => {
-  abrirJogo(proximoJogo(jogoAtual));
-  el.titulo.focus();
+  location.hash = `jogo/${proximoJogo(jogoAtual).id}`;
 });
+
+// ---------- Compartilhar ----------
+// No celular abre a janela de compartilhar do aparelho (WhatsApp, e-mail…);
+// onde não houver, copia o link. O link leva direto a este jogo (#jogo/<id>).
+async function compartilhar() {
+  if (!jogoAtual) return;
+  const url = `${location.origin}${location.pathname}#jogo/${jogoAtual.id}`;
+  const texto = `Experimente o jogo “${jogoAtual.nome}” no Treinos Cerebrais: gratuito, sem cadastro e sem anúncios.`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: `${jogoAtual.nome} — Treinos Cerebrais`, text: texto, url });
+    } catch {
+      // a pessoa fechou a janela de compartilhar: nada a fazer
+    }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${texto} ${url}`);
+    avisar('Link copiado. Agora é só colar no WhatsApp.');
+  } catch {
+    avisar(`Copie este link: ${url}`);
+  }
+}
+el.compartilhar.addEventListener('click', compartilhar);
 el.pausar.addEventListener('click', pausar);
 el.continuar.addEventListener('click', continuar);
 

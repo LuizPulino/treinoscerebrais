@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jogos gratuitos de treino cerebral, sem limites, para todos que quiserem treinar.">
   <title>Treinos Cerebrais</title>
+
+  <!-- Prévia ao compartilhar o link (WhatsApp, Facebook, Telegram…). O endereço
+       da imagem precisa ser completo. O WhatsApp ignora o que vem depois do #,
+       então todos os links do app mostram esta mesma prévia. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Treinos Cerebrais">
+  <meta property="og:title" content="Treinos Cerebrais">
+  <meta property="og:description" content="Jogos gratuitos para treinar a mente, um pouquinho por dia. Sem cadastro e sem anúncios.">
+  <meta property="og:url" content="https://treinoscerebrais.web.app/">
+  <meta property="og:image" content="https://treinoscerebrais.web.app/img/compartilhar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Treinos Cerebrais: uma cabeça com uma engrenagem, sobre fundo azul.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0064b6">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -147,7 +162,7 @@
             <svg class="ic" aria-hidden="true"><use href="#timer_off"/></svg>
             <span class="item-texto">
               <span class="item-titulo">Modo sem cronômetro</span>
-              <span class="item-sub">Sem contagem regressiva e sem tempo limite para responder.</span>
+              <span class="item-sub">Jogos mais calmos: as luzes passam mais devagar e as cartas ficam mais tempo abertas.</span>
             </span>
             <input class="interruptor" type="checkbox" role="switch" name="semTempo">
           </label>
@@ -228,6 +243,11 @@
             <ul class="referencias" id="jogo-refs"></ul>
           </div>
         </details>
+
+        <button class="botao botao-tonal jogo-compartilhar" type="button" id="jogo-compartilhar">
+          <svg class="ic" aria-hidden="true"><use href="#share"/></svg>
+          Compartilhar este jogo
+        </button>
       </section>
 
       <!-- 2. Partida: o jogo desenha aqui -->

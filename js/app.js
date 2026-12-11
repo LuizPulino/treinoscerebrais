@@ -81,36 +81,45 @@ form.addEventListener('change', () => {
 // ---------- Navegação entre telas ----------
 // Cada tela é um elemento com data-tela="nome". O endereço #nome mostra a tela;
 // sem # (ou com um nome desconhecido), mostra a inicial.
+// Cada jogo tem o próprio endereço, #jogo/<id> (ex.: #jogo/pares), que pode
+// ser compartilhado. #jogo sozinho abre a sugestão do dia.
 // Usar o # faz o botão "voltar" do celular funcionar naturalmente.
 const telas = document.querySelectorAll('[data-tela]');
 
-function mostrarTela({ focar }) {
-  const pedida = location.hash.slice(1);
+function lerEndereco() {
+  const [pedida, detalhe = ''] = location.hash.slice(1).split('/');
   const existe = [...telas].some((tela) => tela.dataset.tela === pedida);
-  const nome = existe ? pedida : 'inicio';
+  return { nome: existe ? pedida : 'inicio', detalhe };
+}
+
+function mostrarTela({ focar }) {
+  const endereco = lerEndereco();
 
   telas.forEach((tela) => {
-    tela.hidden = tela.dataset.tela !== nome;
+    tela.hidden = tela.dataset.tela !== endereco.nome;
   });
 
   window.scrollTo(0, 0);
 
   // Leva o foco para o título da tela, para quem usa leitor de tela saber onde está
-  if (focar) document.querySelector(`[data-tela="${nome}"] h1`)?.focus();
+  if (focar) document.querySelector(`[data-tela="${endereco.nome}"] h1`)?.focus();
 
-  return nome;
+  return endereco;
 }
 
 // O que fazer ao entrar ou sair de cada tela
 function aoTrocarTela(anterior, nova) {
-  document.body.dataset.tela = nova; // o CSS esconde o card de atualização durante o jogo
-  if (anterior === 'jogo' && nova !== 'jogo') encerrarJogo();
-  // Abre o jogo escolhido na lista (ou o do dia, se o app abriu direto em #jogo)
-  if (nova === 'jogo' && anterior !== 'jogo') abrirJogo(jogoEscolhido || jogoDoDia(), { avisarErro: avisar });
-  if (nova === 'jogos') montarListaJogos();
-  if (nova === 'inicio') atualizarInicio();
+  document.body.dataset.tela = nova.nome;
+  if (anterior?.nome === 'jogo' && nova.nome !== 'jogo') encerrarJogo();
+  // Abre o jogo do endereço (ou a sugestão do dia, se não houver um jogo válido).
+  // Também ao trocar de um jogo para outro ("Mais um?").
+  if (nova.nome === 'jogo' && (anterior?.nome !== 'jogo' || anterior.detalhe !== nova.detalhe)) {
+    abrirJogo(buscarJogo(nova.detalhe) || jogoDoDia(), { avisar });
+  }
+  if (nova.nome === 'jogos') montarListaJogos();
+  if (nova.nome === 'inicio') atualizarInicio();
   // Saindo do jogo com uma versão nova esperando: o card reaparece pulsando
-  if (anterior === 'jogo' && nova !== 'jogo' && !document.getElementById('atualizacao').hidden) {
+  if (anterior?.nome === 'jogo' && nova.nome !== 'jogo' && !document.getElementById('atualizacao').hidden) {
     pulsar(document.getElementById('atualizacao-versao'));
   }
 }
@@ -121,7 +130,7 @@ let veioDoInicio = false;
 window.addEventListener('hashchange', () => {
   const nova = mostrarTela({ focar: true });
   aoTrocarTela(telaAtual, nova);
-  veioDoInicio = telaAtual === 'inicio' && nova !== 'inicio';
+  veioDoInicio = telaAtual.nome === 'inicio' && nova.nome !== 'inicio';
   telaAtual = nova;
 });
 
@@ -176,7 +185,6 @@ document.getElementById('treinar').addEventListener('click', () => {
   location.hash = 'jogos';
 });
 
-let jogoEscolhido = null;
 const listaJogos = document.getElementById('lista-jogos');
 
 const icone = (nome, classe = 'ic') => {
@@ -226,8 +234,7 @@ function montarListaJogos() {
 listaJogos.addEventListener('click', (evento) => {
   const botao = evento.target.closest('.cartao-jogo');
   if (!botao) return;
-  jogoEscolhido = buscarJogo(botao.dataset.id);
-  location.hash = 'jogo';
+  location.hash = `jogo/${botao.dataset.id}`;
 });
 
 // Primeira abertura: prepara a tela em que o app abriu
