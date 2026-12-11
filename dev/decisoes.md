@@ -464,7 +464,7 @@ O código foi guardado em `dev/arquivo/olhar/` (fora do site), para uma possíve
 ---
 
 ## D24 — Terceiro jogo: Caminho Alternado (v3.2.0)
-**Data:** 2026-12-10 · **Status:** Aceita · publicada na v3.4.3
+**Data:** 2026-12-10 · **Status:** Aceita · publicada na v3.3.0
 
 **O jogo** (inspirado no Teste de Trilhas, parte B): números e letras espalhados numa grade, e a pessoa toca em ordem, alternando 1 → A → 2 → B → 3 → C… Cada partida tem 3 caminhos.
 
@@ -499,7 +499,7 @@ Também passei a testar com cliques de mouse e toques **reais**, via DevTools Pr
 ---
 
 ## D25 — Sequência de Luzes sem barra de tempo (v3.2.2)
-**Data:** 2026-12-10 · **Status:** Aceita · publicada na v3.4.3
+**Data:** 2026-12-10 · **Status:** Aceita · publicada na v3.3.0
 
 **Pedido:** tirar a barra de tempo da Sequência de Luzes.
 
@@ -523,7 +523,7 @@ Também passei a testar com cliques de mouse e toques **reais**, via DevTools Pr
 ---
 
 ## D26 — Links compartilháveis e prévia no WhatsApp (v3.3.0)
-**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.4.3
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.3.0
 
 **Pedido:** poder compartilhar os jogos pelo WhatsApp.
 
