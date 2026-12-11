@@ -90,7 +90,7 @@ Para a lista funcionar, cada partida precisa virar **um número**, em que **maio
 
 ---
 
-## 5. Som de aplausos
+## 5. Som de aplausos (substituído por sininhos na v3.5.1: os aplausos sintetizados não ficaram bons; ver D28)
 
 - **Gerado pelo próprio app** (Web Audio, como os outros sons de `js/core/som.js`): pequenas rajadas de ruído, como palmas de várias pessoas, por cerca de 1,5 s. Sem arquivo de áudio (fica leve e funciona sem internet) e sem questão de direitos autorais.
 - Só toca com o **som ligado** nas Configurações.

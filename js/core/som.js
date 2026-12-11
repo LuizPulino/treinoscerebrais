@@ -62,54 +62,33 @@ export function tocarFim() {
 }
 
 /*
-  Aplausos (recordes, D28): várias "pessoas" batendo palmas por ~1,6 s.
-  Cada palma é uma rajada curtinha de ruído, filtrada num tom diferente.
-  O volume começa suave, cresce e termina suave (sem susto).
+  Sininhos de comemoração (recordes, D28): seis sininhos que sobem e um
+  acorde no fim, ~1,5 s. Escolhidos pelo usuário entre 5 opções
+  (dev/teste-aplausos.html); substituíram os aplausos na v3.5.1.
+  Cada sininho é uma nota pura com um harmônico agudo que some rápido.
 */
-let ruido = null;
-
-function bufferDeRuido() {
-  if (ruido) return ruido;
-  const tamanho = Math.floor(contexto.sampleRate * 0.5);
-  ruido = contexto.createBuffer(1, tamanho, contexto.sampleRate);
-  const dados = ruido.getChannelData(0);
-  for (let i = 0; i < tamanho; i++) dados[i] = Math.random() * 2 - 1;
-  return ruido;
+function sino(frequencia, atrasoS) {
+  const inicio = contexto.currentTime + 0.05 + atrasoS;
+  [[1, 0.1, 1.2], [2.76, 0.03, 0.4]].forEach(([multiplo, volumeMax, duracao]) => {
+    const oscilador = contexto.createOscillator();
+    const volume = contexto.createGain();
+    oscilador.type = 'sine';
+    oscilador.frequency.value = frequencia * multiplo;
+    volume.gain.setValueAtTime(0.0001, inicio);
+    volume.gain.exponentialRampToValueAtTime(volumeMax, inicio + 0.005);
+    volume.gain.exponentialRampToValueAtTime(0.0001, inicio + duracao);
+    oscilador.connect(volume).connect(contexto.destination);
+    oscilador.start(inicio);
+    oscilador.stop(inicio + duracao + 0.05);
+  });
 }
 
-export function tocarAplausos(duracaoS = 1.6) {
+export function tocarSininhos() {
   if (!contexto) return;
   try {
-    const inicio = contexto.currentTime + 0.05;
-    const geral = contexto.createGain();
-    geral.gain.value = 0.35;
-    geral.connect(contexto.destination);
-
-    // Envelope do aplauso inteiro: cresce em 0,3 s e some nos últimos 0,6 s
-    const envelope = (t) => Math.min(1, t / 0.3, Math.max(0, (duracaoS - t) / 0.6));
-
-    const pessoas = 9;
-    for (let p = 0; p < pessoas; p++) {
-      const ritmo = 0.18 + Math.random() * 0.1; // cada pessoa no seu ritmo
-      const tom = 900 + Math.random() * 1600;
-      for (let t = Math.random() * ritmo; t < duracaoS; t += ritmo * (0.85 + Math.random() * 0.3)) {
-        const forca = envelope(t) * (0.6 + Math.random() * 0.4);
-        if (forca <= 0.02) continue;
-        const quando = inicio + t;
-        const fonte = contexto.createBufferSource();
-        fonte.buffer = bufferDeRuido();
-        const filtro = contexto.createBiquadFilter();
-        filtro.type = 'bandpass';
-        filtro.frequency.value = tom * (0.9 + Math.random() * 0.2);
-        filtro.Q.value = 1.2;
-        const volume = contexto.createGain();
-        volume.gain.setValueAtTime(0.0001, quando);
-        volume.gain.exponentialRampToValueAtTime(forca, quando + 0.003);
-        volume.gain.exponentialRampToValueAtTime(0.0001, quando + 0.07);
-        fonte.connect(filtro).connect(volume).connect(geral);
-        fonte.start(quando, Math.random() * 0.4, 0.09);
-      }
-    }
+    [783.99, 987.77, 1174.66, 1567.98, 1975.53, 2349.32].forEach((f, i) => sino(f, i * 0.09));
+    sino(1567.98, 0.75);
+    sino(2349.32, 0.75);
   } catch {
     // Sem som não é problema.
   }

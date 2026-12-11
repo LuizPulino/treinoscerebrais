@@ -557,11 +557,11 @@ Desenho do usuário; detalhes em `plano-recordes.md`.
 - **Página "Recordes de [jogo]"**: lista dos 10 melhores, cada card com lugar, valor e unidade. 1º ouro, 2º prata, 3º bronze, com ícone de medalha e o lugar escrito (nunca só cor, D04). No alto contraste, fundo liso e contorno grosso; a cor fica na medalha.
 - **Pontuação (maior é melhor):** Sequência = soma das luzes das sequências acertadas ("luzes"); Pares = pares encontrados, desempate por menos jogadas ("em 26 jogadas"); Caminho = alvos tocados na ordem, desempate por menos toques fora da ordem. Empate em tudo: a partida mais antiga fica acima.
 - **Fim da partida:** a lista **substitui** a frase "Melhor que na última vez!". O card "Esta partida" começa abaixo do último (11º com a lista cheia) e, após 0,5 s, sobe uma posição a cada 0,1 s enquanto for melhor. Quem passa para 11º sai da lista. Se não entrar entre os 10, o card **fica em último**, com "Esta partida: X. Cada treino conta!".
-- **Aplausos** (gerados com Web Audio, ~1,6 s, só com o som ligado): quando o card sobe e também no **primeiro recorde** do jogo.
+- **Som de comemoração** (gerado com Web Audio, só com o som ligado): quando o card sobe e também no **primeiro recorde** do jogo. Eram aplausos; na v3.5.1 viraram **sininhos que sobem** (~1,5 s), escolhidos pelo usuário entre 5 opções em `dev/teste-aplausos.html` (os aplausos sintetizados não ficaram bons).
 - **"Ver recordes"** na apresentação de cada jogo abre `#recordes/<id>`; sem partidas, convite para jogar.
 - Movimento reduzido: o card vai direto à posição final. O leitor de tela ouve só a frase final (`role="status"`).
 - Dados: `jogos[id].recordes` (até 10 `{valor, desempate, data}`); quem já jogava começa com a lista vazia. O contrato dos jogos ganhou `pontos` e `desempate`, e `info.js` ganhou `recorde`.
-- Código: `js/core/recordes.js` (dados), `js/telas/recordes.js` (lista e animação), `tocarAplausos()` em `js/core/som.js`.
+- Código: `js/core/recordes.js` (dados), `js/telas/recordes.js` (lista e animação), `tocarSininhos()` em `js/core/som.js`.
 
 ---
 

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste — som de comemoração dos recordes</title>
+<!--
+  Página só para escolher o som (dev/ não é publicado).
+  Abra pelo Live Server: http://127.0.0.1:5500/dev/teste-aplausos.html
+-->
+<style>
+  body { font-family: Montserrat, system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; color: #191c20; }
+  h1 { font-size: 1.5rem; }
+  button { display: block; width: 100%; margin: 0.75rem 0; padding: 1.1rem; border: 0; border-radius: 999px;
+           background: #0064b6; color: #fff; font: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; text-align: left; }
+  button small { display: block; font-weight: 400; font-size: 0.95rem; opacity: 0.9; }
+  button.atual { background: #d7e3f7; color: #101c2b; }
+</style>
+</head>
+<body>
+<h1>Qual som combina com um novo recorde?</h1>
+<p>Toque em cada um (com o volume do aparelho ligado) e me diga a letra de que mais gostou.</p>
+
+<button class="atual" data-som="atual">Atual<small>O que está no app hoje, para comparar.</small></button>
+<button data-som="a">A — Plateia<small>Aplausos refeitos: mais gente, palmas mais curtas e espalhadas pelos dois lados.</small></button>
+<button data-som="b">B — Poucas palmas<small>Três ou quatro pessoas batendo palmas, mais nítido e mais calmo.</small></button>
+<button data-som="c">C — Fanfarra<small>Sem palmas: um "tã-dã!" curto e alegre.</small></button>
+<button data-som="d">D — Sininhos<small>Sem palmas: sininhos que sobem, suaves.</small></button>
+
+<script>
+let ctx = null;
+let ruido = null;
+
+function preparar() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  if (!ruido) {
+    ruido = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate);
+    const d = ruido.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+}
+
+// Uma palma: rajada curtíssima de ruído filtrado
+function palma(destino, quando, { tom, q = 1, forca, decaimento, pan = 0 }) {
+  const fonte = ctx.createBufferSource();
+  fonte.buffer = ruido;
+  const filtro = ctx.createBiquadFilter();
+  filtro.type = 'bandpass';
+  filtro.frequency.value = tom;
+  filtro.Q.value = q;
+  const volume = ctx.createGain();
+  volume.gain.setValueAtTime(0.0001, quando);
+  volume.gain.exponentialRampToValueAtTime(forca, quando + 0.0015);
+  volume.gain.exponentialRampToValueAtTime(0.0001, quando + decaimento);
+  let saida = fonte.connect(filtro).connect(volume);
+  if (ctx.createStereoPanner) {
+    const p = ctx.createStereoPanner();
+    p.pan.value = pan;
+    saida = saida.connect(p);
+  }
+  saida.connect(destino);
+  fonte.start(quando, Math.random() * 0.4, decaimento + 0.02);
+}
+
+// Saída geral com filtros: tira o chiado agudo e o ronco grave
+function saidaSuave(volume) {
+  const geral = ctx.createGain();
+  geral.gain.value = volume;
+  const passaAlta = ctx.createBiquadFilter();
+  passaAlta.type = 'highpass';
+  passaAlta.frequency.value = 350;
+  const passaBaixa = ctx.createBiquadFilter();
+  passaBaixa.type = 'lowpass';
+  passaBaixa.frequency.value = 5000;
+  geral.connect(passaAlta).connect(passaBaixa).connect(ctx.destination);
+  return geral;
+}
+
+const sons = {
+  // ----- O que está no app hoje (js/core/som.js, tocarAplausos) -----
+  atual() {
+    const duracaoS = 1.6;
+    const inicio = ctx.currentTime + 0.05;
+    const geral = ctx.createGain();
+    geral.gain.value = 0.35;
+    geral.connect(ctx.destination);
+    const envelope = (t) => Math.min(1, t / 0.3, Math.max(0, (duracaoS - t) / 0.6));
+    for (let p = 0; p < 9; p++) {
+      const ritmo = 0.18 + Math.random() * 0.1;
+      const tom = 900 + Math.random() * 1600;
+      for (let t = Math.random() * ritmo; t < duracaoS; t += ritmo * (0.85 + Math.random() * 0.3)) {
+        const forca = envelope(t) * (0.6 + Math.random() * 0.4);
+        if (forca <= 0.02) continue;
+        const quando = inicio + t;
+        const fonte = ctx.createBufferSource();
+        fonte.buffer = ruido;
+        const filtro = ctx.createBiquadFilter();
+        filtro.type = 'bandpass';
+        filtro.frequency.value = tom * (0.9 + Math.random() * 0.2);
+        filtro.Q.value = 1.2;
+        const volume = ctx.createGain();
+        volume.gain.setValueAtTime(0.0001, quando);
+        volume.gain.exponentialRampToValueAtTime(forca, quando + 0.003);
+        volume.gain.exponentialRampToValueAtTime(0.0001, quando + 0.07);
+        fonte.connect(filtro).connect(volume).connect(geral);
+        fonte.start(quando, Math.random() * 0.4, 0.09);
+      }
+    }
+  },
+
+  // ----- A: plateia (muitas palmas curtas, espalhadas) -----
+  a() {
+    const duracao = 2.2;
+    const inicio = ctx.currentTime + 0.05;
+    const geral = saidaSuave(0.5);
+    const envelope = (t) => Math.min(1, t / 0.35, Math.max(0, (duracao - t) / 0.9));
+    for (let p = 0; p < 16; p++) {
+      const ritmo = 0.2 + Math.random() * 0.12;     // cada pessoa no seu ritmo
+      const tom = 1000 + Math.random() * 1200;      // mãos diferentes, sons diferentes
+      const pan = Math.random() * 1.6 - 0.8;        // cada uma num lugar da plateia
+      const atraso = Math.random() * 0.25;          // nem todos começam juntos
+      for (let t = atraso; t < duracao; t += ritmo * (0.8 + Math.random() * 0.4)) {
+        const forca = envelope(t) * (0.25 + Math.random() * 0.35);
+        if (forca <= 0.02) continue;
+        palma(geral, inicio + t, { tom: tom * (0.92 + Math.random() * 0.16), q: 1.4, forca, decaimento: 0.035 + Math.random() * 0.02, pan });
+      }
+    }
+  },
+
+  // ----- B: poucas palmas, nítidas -----
+  b() {
+    const duracao = 1.8;
+    const inicio = ctx.currentTime + 0.05;
+    const geral = saidaSuave(0.6);
+    const envelope = (t) => Math.min(1, t / 0.15, Math.max(0, (duracao - t) / 0.6));
+    const pessoas = [
+      { ritmo: 0.24, tom: 1100, pan: -0.5 },
+      { ritmo: 0.27, tom: 1500, pan: 0.4 },
+      { ritmo: 0.22, tom: 900, pan: 0.0 },
+      { ritmo: 0.3, tom: 1800, pan: 0.7 },
+    ];
+    for (const { ritmo, tom, pan } of pessoas) {
+      for (let t = Math.random() * 0.12; t < duracao; t += ritmo * (0.95 + Math.random() * 0.1)) {
+        const forca = envelope(t) * (0.5 + Math.random() * 0.3);
+        if (forca <= 0.02) continue;
+        // palma de verdade tem "duas camadas": o estalo e o corpo
+        palma(geral, inicio + t, { tom, q: 1.8, forca, decaimento: 0.05, pan });
+        palma(geral, inicio + t + 0.004, { tom: tom * 0.55, q: 2.5, forca: forca * 0.5, decaimento: 0.07, pan });
+      }
+    }
+  },
+
+  // ----- C: fanfarra "tã-dã!" -----
+  c() {
+    const t0 = ctx.currentTime + 0.05;
+    const nota = (freq, inicio, duracao, volume = 0.12, tipo = 'triangle') => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = tipo;
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0 + inicio);
+      g.gain.exponentialRampToValueAtTime(volume, t0 + inicio + 0.02);
+      g.gain.setValueAtTime(volume, t0 + inicio + duracao * 0.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + inicio + duracao);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0 + inicio);
+      o.stop(t0 + inicio + duracao + 0.05);
+    };
+    // "tã-tã-tã-dãããã": sol, sol, sol, dó (acorde de dó maior no fim)
+    nota(392.0, 0.0, 0.14);
+    nota(392.0, 0.16, 0.14);
+    nota(392.0, 0.32, 0.14);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f) => nota(f, 0.5, 1.1, 0.09));
+  },
+
+  // ----- D: sininhos subindo -----
+  d() {
+    const t0 = ctx.currentTime + 0.05;
+    const sino = (freq, inicio) => {
+      // sino = nota pura + um harmônico agudo que some rápido
+      [[1, 0.1, 1.2], [2.76, 0.03, 0.4]].forEach(([mult, volume, duracao]) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = freq * mult;
+        g.gain.setValueAtTime(0.0001, t0 + inicio);
+        g.gain.exponentialRampToValueAtTime(volume, t0 + inicio + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + inicio + duracao);
+        o.connect(g).connect(ctx.destination);
+        o.start(t0 + inicio);
+        o.stop(t0 + inicio + duracao + 0.05);
+      });
+    };
+    [783.99, 987.77, 1174.66, 1567.98, 1975.53, 2349.32].forEach((f, i) => sino(f, i * 0.09));
+    sino(1567.98, 0.75);
+    sino(2349.32, 0.75);
+  },
+};
+
+document.querySelectorAll('[data-som]').forEach((botao) => {
+  botao.addEventListener('click', () => {
+    preparar();
+    sons[botao.dataset.som]();
+  });
+});
+</script>
+</body>
+</html>

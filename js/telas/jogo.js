@@ -14,7 +14,7 @@ import { compartilhar, enderecoDoApp } from '../core/compartilhar.js';
 import { criarRelogio } from '../core/relogio.js';
 import { nivelInicial } from '../core/difficulty.js';
 import { lerConfig } from '../core/settings.js';
-import { preparar as prepararSom, tocarFim, tocarAplausos } from '../core/som.js';
+import { preparar as prepararSom, tocarFim, tocarSininhos } from '../core/som.js';
 import {
   registrarPartida, nivelSalvo, diasTreinadosNoMes, nomeDoMes, partidasHoje,
 } from '../core/progresso.js';
@@ -194,7 +194,7 @@ function mostrarFim(info, resultado, config) {
 /*
   Recordes (D28): substitui a antiga frase "Melhor que na última vez!".
   O card da partida começa abaixo do último e sobe a cada 0,1 s.
-  Aplausos quando ele sobe (e no primeiro recorde do jogo).
+  Sininhos de comemoração quando ele sobe (e no primeiro recorde do jogo).
 */
 async function mostrarRecordes(info, resultado, config) {
   const temRecordes = Boolean(info.recorde) && typeof resultado.pontos === 'number';
@@ -223,7 +223,7 @@ async function mostrarRecordes(info, resultado, config) {
   else frase = `Esta partida: ${textoValor(info.recorde, partida.valor)}. Cada treino conta!`;
   el.fimRecordeFrase.textContent = frase;
 
-  if (config.som && (primeira || subiu)) tocarAplausos();
+  if (config.som && (primeira || subiu)) tocarSininhos();
 }
 
 // ---------- Eventos ----------
