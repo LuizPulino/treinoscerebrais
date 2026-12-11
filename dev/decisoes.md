@@ -578,6 +578,17 @@ Pedido do usuário. O "X" (Sair do jogo) do topo virou a **seta de voltar**, igu
 
 ---
 
+## D30 — Card "Este app ocupa N,N MB no seu celular" (v3.5.0)
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.5.0
+
+Pedido do usuário: na tela inicial, logo abaixo de "…é a constância que faz a diferença".
+- **O que conta:** os arquivos guardados pelo Service Worker para o app funcionar sem internet (só o cache da versão em uso, para não contar em dobro durante uma atualização) mais os dados salvos (configurações, progresso e recordes). Código em `js/core/espaco.js`.
+- **Formato:** vírgula decimal e 1 MB = 1.000.000 bytes, como o celular mostra (ex.: "0,2 MB"). Mínimo de 0,1 MB.
+- O card só aparece quando o tamanho é conhecido (na primeira visita, depois que os arquivos foram guardados) e é recalculado a cada volta à tela inicial.
+- Na v3.4.3 o total medido foi de 47 arquivos, 0,247 MB.
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.

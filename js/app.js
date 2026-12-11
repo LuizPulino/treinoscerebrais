@@ -12,6 +12,7 @@ import { iniciarAtualizacao } from './core/atualizacao.js';
 import { compartilhar, enderecoDoApp } from './core/compartilhar.js';
 import { lerRecordes } from './core/recordes.js';
 import { desenharLista } from './telas/recordes.js';
+import { tamanhoDoApp, formatarMB } from './core/espaco.js';
 
 // ---------- Ícones (D23) ----------
 // O arquivo de ícones é colocado DENTRO da página, e os ícones usam só
@@ -29,6 +30,19 @@ fetch('img/simbolos.svg')
   })
   .catch(() => {}); // sem ícones, o app continua funcionando (os botões têm texto ou aria-label)
 
+// ---------- Espaço ocupado no aparelho (D30) ----------
+// Calculado quando a versão em uso é conhecida e a cada volta à tela inicial
+// (os recordes e o progresso crescem um pouquinho a cada partida).
+let versaoAtiva = null;
+
+async function atualizarEspaco() {
+  const bytes = await tamanhoDoApp(versaoAtiva);
+  const card = document.getElementById('espaco');
+  if (bytes === null) return; // ainda guardando os arquivos: o card fica escondido
+  document.getElementById('espaco-texto').textContent = `Este app ocupa ${formatarMB(bytes)} no seu celular.`;
+  card.hidden = false;
+}
+
 // ---------- Service Worker: offline, versão e atualização (D19) ----------
 // Faz um elemento pulsar (reinicia a animação se ela já tiver acontecido)
 function pulsar(elemento) {
@@ -42,6 +56,8 @@ iniciarAtualizacao({
     const elemento = document.getElementById('versao');
     elemento.textContent = `v${versao}`;
     pulsar(elemento);
+    versaoAtiva = versao;
+    atualizarEspaco();
   },
   aoNovaVersao(versao, atualizar) {
     const elemento = document.getElementById('atualizacao-versao');
@@ -183,6 +199,7 @@ function avisar(texto) {
 
 // ---------- Tela inicial: já treinou hoje? ----------
 function atualizarInicio() {
+  if (versaoAtiva) atualizarEspaco();
   const jaTreinou = treinouHoje();
   document.getElementById('hoje').hidden = !jaTreinou;
   document.getElementById('convite').textContent = jaTreinou

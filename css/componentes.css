@@ -635,6 +635,28 @@ body[data-atualizacao]:not([data-tela="jogo"][data-partida]) .aviso-rapido {
 }
 
 /* "Você já treinou hoje" */
+/* "Este app ocupa 1,2 MB no seu celular" (D30) */
+.espaco {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-2);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+}
+
+.espaco .ic {
+  width: 2rem;
+  height: 2rem;
+  color: var(--md-sys-color-primary);
+}
+
+:root[data-contraste="alto"] .espaco {
+  border: 2px solid var(--md-sys-color-outline);
+}
+
 .hoje {
   display: flex;
   align-items: center;
