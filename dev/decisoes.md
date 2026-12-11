@@ -600,7 +600,24 @@ Escolhido pelo usuário entre os jogos restantes do plano. "Cores e Palavras" fi
 - **Recordes:** cada conta certa vale o nível dela (1 a 10 pontos); desempate por menos erros.
 - **Leitor de tela:** a conta é lida por extenso ("7 mais 5, igual a quanto?"); nova classe `.visualmente-oculto` em `css/base.css`.
 - **v3.6.1 — engrenagem em todas as telas** (pedido do usuário): início, escolha do jogo, recordes e jogo (apresentação e fim). Durante a partida ela some e fica o botão de pausa, porque abrir as Configurações encerraria o jogo. O "voltar" das Configurações agora retorna à tela de onde a pessoa veio (pelo histórico); aberta direto pelo endereço, vai para o início.
-- **Referência:** Uchida & Kawashima (2008), estudo controlado com pessoas idosas saudáveis no Japão (leitura em voz alta + contas simples). Metadados conferidos no Crossref; a conclusão ainda precisa ser conferida (D05). Mais Simons et al. (2016).
+- **Referência (Contas):** Uchida & Kawashima (2008), estudo controlado com pessoas idosas saudáveis no Japão (leitura em voz alta + contas simples). Metadados conferidos no Crossref; a conclusão ainda precisa ser conferida (D05). Mais Simons et al. (2016).
+
+---
+
+## D32 — Quinto jogo: Palavras ("Qual não combina?") e som ligado por padrão (v3.7.0)
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.7.0
+
+**Palavras**
+- **Como é:** de 4 a 6 palavras; todas da mesma categoria, menos uma. A pessoa toca na que não combina. 8 rodadas, sem tempo. Depois de cada resposta, o jogo explica: "Cadeira é um móvel; as outras são frutas.".
+- **Por que esse formato:** a ideia antiga (formar palavras com letras) exigiria um dicionário grande e frustraria quando a palavra pensada não estivesse na lista. Aqui as listas são pequenas, escolhidas a dedo e leves.
+- **Dados:** `games/palavras/categorias.js`, com 17 categorias e 169 palavras do dia a dia, sem duplo sentido. Nenhuma palavra fica em duas categorias ("laranja" só em frutas; "pato" e "galinha" ficaram de fora). Pares que confundem nunca aparecem juntos: cores × flores (rosa), aves × animais selvagens (tucano), aves × fazenda.
+- **Níveis:** 1–4 categorias distantes (frutas × móveis), 5–10 parecidas, do mesmo grupo (frutas × legumes, móveis × utensílios de cozinha). 4 palavras nos níveis 1–2 e 5–6; 5 nos níveis 3–4 e 7–8; 6 nos níveis 9–10. A categoria base não se repete em duas rodadas seguidas.
+- **Errou:** a palavra certa fica verde, a tocada fica tracejada (sem vermelho), som neutro. **Recordes:** cada acerto vale o nível (1 a 10 pontos); desempate por menos erros.
+- **Letra "Maior":** uma palavra por linha.
+- **Referência:** Shao et al. (2014), sobre o que as tarefas de fluência verbal medem em pessoas idosas (metadados conferidos no Crossref; a conclusão ainda precisa ser conferida, D05). Mais Simons et al. (2016).
+- Testes: 30.000 rodadas geradas sem falha; partidas completas no navegador.
+
+**Som ligado por padrão** (pedido do usuário): `som: true` em `js/core/settings.js`. Vale para quem nunca salvou as Configurações; quem já salvou mantém a escolha que fez.
 
 ---
 

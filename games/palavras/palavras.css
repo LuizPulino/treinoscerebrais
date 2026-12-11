@@ -1,0 +1,124 @@
+/* Palavras — estilos do jogo (só tokens de css/tokens.css) */
+
+.pl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.pl-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.pl-pergunta {
+  margin: 0;
+  font-size: var(--md-sys-typescale-headline-small-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+/*
+  Palavras em botões grandes (regras de toque de D20): sem vão entre eles;
+  cada botão ocupa a célula inteira e o formato visível fica no ::before.
+*/
+.pl-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 30rem);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Letra "Maior": uma palavra por linha, para caber sem quebrar */
+html[data-fonte="maior"] .pl-opcoes {
+  grid-template-columns: 1fr;
+}
+
+.pl-opcao {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 5rem;
+  padding: var(--esp-1) var(--esp-2);
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: clamp(1.15rem, 5.2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.pl-opcao::before {
+  content: "";
+  position: absolute;
+  inset: clamp(4px, 1.5vw, 7px);
+  border: 3px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.pl-opcao span {
+  position: relative; /* por cima do ::before */
+}
+
+.pl-opcao:focus-visible {
+  outline: none;
+}
+
+.pl-opcao:focus-visible::before {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Depois de responder: a que não combinava fica verde cheia */
+.pl-opcoes.respondida .pl-opcao {
+  cursor: default;
+}
+
+.pl-opcao.certa {
+  color: var(--app-color-on-acerto);
+}
+
+.pl-opcao.certa::before {
+  background: var(--app-color-acerto);
+  border-color: var(--app-color-acerto);
+}
+
+/* A que a pessoa tocou (quando não era essa): tracejada, sem vermelho */
+.pl-opcao.escolhida::before {
+  border-style: dashed;
+  background: var(--md-sys-color-surface);
+}
+
+.pl-retorno {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 3.4em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.pl-retorno .ic {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.pl-retorno.acerto {
+  color: var(--app-color-acerto);
+}

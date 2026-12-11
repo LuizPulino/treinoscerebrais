@@ -30,3 +30,6 @@ firebase-debug.log
 # Arquivos temporários dos testes automáticos
 log-teste.txt
 __*.html
+
+# Textos pessoais (não vão para o GitHub)
+dev/mensagem-whatsapp.md

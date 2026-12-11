@@ -203,8 +203,9 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 - **Referências candidatas:** das Nair et al. 2016 (Cochrane).
 
 #### 6. Palavras
-- **Habilidade:** fluência verbal e acesso ao vocabulário.
-- **Como funciona:** a pessoa forma palavras com letras dadas ou escolhe palavras de uma categoria (frutas, cidades...). **Em português.**
+- **Status:** feito na v3.7.0 (D32), no formato **"Qual não combina?"**.
+- **Habilidade:** vocabulário (categorias de palavras).
+- **Como funciona:** de 4 a 6 palavras, uma de outra categoria (ex.: banana, maçã, uva, cadeira); a pessoa toca na que não combina. **Em português.** A ideia antiga (formar palavras com letras) foi deixada de lado: exigiria um dicionário grande e frustraria quando a palavra pensada não estivesse na lista.
 - **Referências candidatas:** Shao et al. 2014.
 
 #### 7. Contas (antes "Contas Rápidas")

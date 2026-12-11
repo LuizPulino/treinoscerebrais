@@ -21,7 +21,7 @@ export const PADRAO = {
   tema: 'auto',
   altoContraste: false,
   semTempo: false,
-  som: false,
+  som: true, // ligado na primeira vez (pedido do usuário, D32); quem já desligou continua sem som
 };
 
 // Junta o padrão com o que estiver salvo (o salvo tem prioridade)
