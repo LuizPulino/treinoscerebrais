@@ -589,6 +589,21 @@ Pedido do usuário: na tela inicial, logo abaixo de "…é a constância que faz
 
 ---
 
+## D31 — Quarto jogo: Contas (v3.6.0)
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.6.1
+
+Escolhido pelo usuário entre os jogos restantes do plano. "Cores e Palavras" ficou para depois: só funciona com pressa, o que contraria D23.
+- **Como é:** uma conta grande ("7 + 5 = ?") e 3 respostas (níveis 1–2) ou 4 (a partir do 3), em botões grandes e em ordem crescente. 10 contas por partida. Sem tempo para responder.
+- **Níveis:** 1 somas até 10; 2 somas até 20; 3 somas e subtrações até 20; 4 dezena com unidade; 5 duas dezenas até 100; 6 tabuada do 2 ao 5; 7 tabuada do 2 ao 9; 8 dois passos pequenos (8 + 6 − 3); 9 tabuada e soma (4 × 7 + 5); 10 dois passos até 100. Ajuste padrão (2 acertos seguidos sobem meio nível; 1 erro desce meio).
+- **Respostas erradas** parecidas com a certa (±1, ±2, ±10, tabuada vizinha), nunca negativas nem repetidas. Conferido com 50.000 contas geradas.
+- **Errou:** a certa fica verde com o número, a tocada fica tracejada (sem vermelho), o texto diz "Quase! 7 mais 5 é 12." e o jogo segue. Som neutro.
+- **Recordes:** cada conta certa vale o nível dela (1 a 10 pontos); desempate por menos erros.
+- **Leitor de tela:** a conta é lida por extenso ("7 mais 5, igual a quanto?"); nova classe `.visualmente-oculto` em `css/base.css`.
+- **v3.6.1 — engrenagem em todas as telas** (pedido do usuário): início, escolha do jogo, recordes e jogo (apresentação e fim). Durante a partida ela some e fica o botão de pausa, porque abrir as Configurações encerraria o jogo. O "voltar" das Configurações agora retorna à tela de onde a pessoa veio (pelo histórico); aberta direto pelo endereço, vai para o início.
+- **Referência:** Uchida & Kawashima (2008), estudo controlado com pessoas idosas saudáveis no Japão (leitura em voz alta + contas simples). Metadados conferidos no Crossref; a conclusão ainda precisa ser conferida (D05). Mais Simons et al. (2016).
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.

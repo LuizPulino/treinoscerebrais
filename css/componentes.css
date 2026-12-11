@@ -121,6 +121,12 @@ h1.barra-titulo::after {
   color: var(--md-sys-color-on-surface);
 }
 
+/* Engrenagem em todas as telas, menos durante a partida: abrir as
+   Configurações encerraria o jogo (ali fica o botão de pausa) */
+body[data-tela="jogo"][data-partida] .barra-config {
+  display: none;
+}
+
 /* Traço um pouco mais grosso (o ícone vem no peso 400, fino) */
 .barra .botao-icone .ic {
   stroke: currentColor;

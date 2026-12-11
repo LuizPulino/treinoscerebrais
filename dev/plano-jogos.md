@@ -207,10 +207,11 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 - **Como funciona:** a pessoa forma palavras com letras dadas ou escolhe palavras de uma categoria (frutas, cidades...). **Em português.**
 - **Referências candidatas:** Shao et al. 2014.
 
-#### 7. Contas Rápidas
-- **Habilidade:** cálculo e memória de trabalho.
-- **Como funciona:** contas simples com respostas em botões grandes (sem teclado).
-- **Referências candidatas:** a pesquisar.
+#### 7. Contas (antes "Contas Rápidas")
+- **Status:** feito na v3.6.0 (D31). Sem tempo, por isso saiu o "Rápidas" do nome.
+- **Habilidade:** cálculo mental (e memória de trabalho).
+- **Como funciona:** contas simples com 3 ou 4 respostas em botões grandes, em ordem crescente (sem teclado). 10 contas por partida.
+- **Referências:** Uchida & Kawashima 2008 (conferida no Crossref); Simons et al. 2016.
 
 ### Ideias para depois
 

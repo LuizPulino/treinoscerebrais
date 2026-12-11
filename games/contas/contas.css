@@ -1,0 +1,127 @@
+/* Contas — estilos do jogo (só tokens de css/tokens.css) */
+
+.ct {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.ct-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+/* A conta, bem grande */
+.ct-conta {
+  margin: var(--esp-2) 0;
+  font-size: clamp(2.25rem, 11vw, 3.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.ct-incognita {
+  color: var(--md-sys-color-primary);
+}
+
+.ct-resposta {
+  color: var(--app-color-acerto);
+}
+
+/*
+  Respostas (regras de toque de D20): sem vão entre os botões; cada botão
+  ocupa a célula inteira e o formato visível é desenhado por dentro (::before).
+*/
+.ct-opcoes {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 2), minmax(0, 1fr));
+  width: min(100%, 30rem);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ct-opcao {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.ct-opcao::before {
+  content: "";
+  position: absolute;
+  inset: clamp(4px, 1.5vw, 8px);
+  border: 3px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.ct-opcao span {
+  position: relative; /* por cima do ::before */
+}
+
+.ct-opcao:focus-visible {
+  outline: none;
+}
+
+.ct-opcao:focus-visible::before {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Depois de responder: a certa fica verde cheia, com ícone de check */
+.ct-opcoes.respondida .ct-opcao {
+  cursor: default;
+}
+
+.ct-opcao.certa {
+  color: var(--app-color-on-acerto);
+}
+
+.ct-opcao.certa::before {
+  background: var(--app-color-acerto);
+  border-color: var(--app-color-acerto);
+}
+
+/* A que a pessoa tocou (quando não era a certa): contorno tracejado, sem vermelho */
+.ct-opcao.escolhida::before {
+  border-style: dashed;
+  background: var(--md-sys-color-surface);
+}
+
+.ct-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 2.6em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ct-retorno .ic {
+  width: 2rem;
+  height: 2rem;
+}
+
+.ct-retorno.acerto {
+  color: var(--app-color-acerto);
+}

@@ -165,7 +165,15 @@ function voltar() {
     location.hash = '';
   }
 }
-document.getElementById('voltar').addEventListener('click', voltar);
+// Voltar das Configurações: para a tela de onde a pessoa veio (a engrenagem
+// está em todas as telas); aberta direto pelo endereço, vai para a inicial.
+document.getElementById('voltar').addEventListener('click', () => {
+  if (telaAnterior && history.length > 1) {
+    history.back();
+  } else {
+    location.hash = '';
+  }
+});
 
 // Voltar de um jogo (D29): para a lista de jogos, pelo histórico se viemos dela
 function voltarParaLista() {
