@@ -40,7 +40,7 @@ async function atualizarEspaco() {
   const bytes = await tamanhoDoApp(versaoAtiva);
   const card = document.getElementById('espaco');
   if (bytes === null) return; // ainda guardando os arquivos: o card fica escondido
-  document.getElementById('espaco-texto').textContent = `Este app ocupa ${formatarMB(bytes)} no seu celular.`;
+  document.getElementById('espaco-texto').textContent = `Este app ocupa apenas ${formatarMB(bytes)} no seu celular.`;
   card.hidden = false;
 }
 
