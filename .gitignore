@@ -26,3 +26,7 @@ firebase-debug.log
 
 # Claude Code (configurações locais)
 .claude/settings.local.json
+
+# Arquivos temporários dos testes automáticos
+log-teste.txt
+__*.html
