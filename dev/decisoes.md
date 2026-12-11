@@ -621,6 +621,19 @@ Escolhido pelo usuário entre os jogos restantes do plano. "Cores e Palavras" fi
 
 ---
 
+## D33 — Card "Instalar no celular" (v3.8.0)
+**Data:** 2026-12-11 · **Status:** Aceita · publicada na v3.8.1
+
+Pedido do usuário: alguns vicentinos tiveram dificuldade para instalar o PWA.
+- Na tela inicial, abaixo de "Compartilhar este webapp", um **card que abre e fecha** ("Instalar no celular"; no computador, "Instalar no computador"), com uma explicação curta do que é um webapp/PWA: instala sem loja, ganha ícone, abre em tela cheia e funciona sem internet.
+- **Botão "Instalar"** quando o navegador oferece o pedido de instalação (`beforeinstallprompt`: Chrome e Edge, no Android e no computador). Um script no `<head>` guarda o pedido, porque ele pode chegar antes de o app carregar. Ao aceitar, o card some e aparece um aviso; ao recusar, o card mostra o passo a passo.
+- **Passo a passo** quando não há pedido: iPhone/iPad (Safari → Compartilhar → Adicionar à Tela de Início), Android (menu ⋮ → Instalar app) ou computador (Chrome/Edge, ícone na barra de endereço). Os ícones do navegador aparecem no meio do texto.
+- **Já instalado** (aberto pelo ícone, em tela cheia): o card não aparece.
+- v3.8.1: texto do card ajustado pelo usuário: "Este webapp é um PWA (Progressive Web Application). Pode ser instalado como aplicativo…".
+- Código: `js/core/instalar.js`. Testado com iPhone, Android e computador simulados, e com o pedido de instalação simulado (aceito e recusado).
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.

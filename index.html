@@ -37,6 +37,12 @@
       r.dataset.tema = c.tema || 'auto';
       r.dataset.contraste = c.altoContraste ? 'alto' : 'normal';
     } catch (e) {}
+    // Pedido de instalação do navegador (Chrome/Edge): pode chegar antes de o
+    // app carregar, então fica guardado aqui (js/core/instalar.js, D33)
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.pedidoDeInstalacao = e;
+    });
   </script>
 
   <link rel="stylesheet" href="css/tokens.css">
@@ -89,6 +95,26 @@
         <svg class="ic" aria-hidden="true"><use href="#share"/></svg>
         Compartilhar este webapp
       </button>
+
+      <!-- Instalar como aplicativo (D33): some quando o app já está instalado -->
+      <details class="dobra instalar" id="instalar" hidden>
+        <summary>
+          <svg class="ic" aria-hidden="true"><use href="#mobile_arrow_down"/></svg>
+          <span id="instalar-titulo">Instalar no celular</span>
+        </summary>
+        <div class="dobra-corpo">
+          <p>
+            Este webapp é um <strong>PWA</strong> (<span lang="en">Progressive Web Application</span>).
+            Pode ser instalado como aplicativo, sem passar pela loja. Depois de instalado, ele
+            ganha um ícone na tela do celular, abre em tela cheia e funciona sem internet.
+          </p>
+          <button class="botao" type="button" id="instalar-botao" hidden>
+            <svg class="ic" aria-hidden="true"><use href="#mobile_arrow_down"/></svg>
+            Instalar
+          </button>
+          <div class="instalar-passos" id="instalar-passos"></div>
+        </div>
+      </details>
 
       <aside class="aviso">
         <p>

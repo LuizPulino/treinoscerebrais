@@ -13,6 +13,7 @@ import { compartilhar, enderecoDoApp } from './core/compartilhar.js';
 import { lerRecordes } from './core/recordes.js';
 import { desenharLista } from './telas/recordes.js';
 import { tamanhoDoApp, formatarMB } from './core/espaco.js';
+import { iniciarInstalacao } from './core/instalar.js';
 
 // ---------- Ícones (D23) ----------
 // O arquivo de ícones é colocado DENTRO da página, e os ícones usam só
@@ -229,6 +230,9 @@ document.getElementById('compartilhar-app').addEventListener('click', () => {
     avisar,
   });
 });
+
+// ---------- Instalar no celular (D33) ----------
+iniciarInstalacao({ avisar });
 
 // ---------- Treinar agora: lista de jogos para escolher ----------
 document.getElementById('treinar').addEventListener('click', () => {

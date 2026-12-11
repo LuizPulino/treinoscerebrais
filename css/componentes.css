@@ -641,6 +641,41 @@ body[data-atualizacao]:not([data-tela="jogo"][data-partida]) .aviso-rapido {
 }
 
 /* "Você já treinou hoje" */
+/* "Instalar no celular" (D33): usa o card que abre e fecha (.dobra, css/jogo.css) */
+.instalar {
+  margin-top: var(--esp-2);
+}
+
+.instalar .dobra-corpo p:first-child {
+  margin-top: 0;
+}
+
+#instalar-botao {
+  margin: var(--esp-1) 0 var(--esp-2);
+}
+
+.instalar-titulo {
+  margin-bottom: var(--esp-1);
+  font-weight: 700;
+}
+
+.instalar-passos ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.instalar-passos li {
+  margin-bottom: var(--esp-1);
+}
+
+/* Ícone no meio do texto (ex.: o botão Compartilhar do iPhone) */
+.ic-texto {
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.25em;
+  color: var(--md-sys-color-primary);
+}
+
 /* "Este app ocupa 1,2 MB no seu celular" (D30) */
 .espaco {
   display: flex;
