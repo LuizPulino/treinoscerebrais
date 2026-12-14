@@ -1,0 +1,150 @@
+/* Desenho de Luzes — estilos do jogo (só tokens de css/tokens.css) */
+
+.des {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.des-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.des-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Com letra maior, a frase pode ocupar duas linhas: o lugar já fica reservado e a grade não pula */
+:root[data-fonte="maior"] .des-status {
+  display: grid;
+  place-content: center;
+  min-height: 3.2em;
+}
+
+/*
+  Grade de quadrados, como na Sequência de Luzes: o botão ocupa a célula
+  inteira, e o quadrado visível é desenhado por dentro (::before). Tocar no
+  vão conta para o quadrado mais próximo.
+*/
+.des-grade {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0;
+  /* Em telas baixas a grade encolhe para os botões caberem, sem quadrado menor que 64px
+     (no 6x6, a largura do celular manda: de 54 a 60px) */
+  width: min(100%, 30rem, max(100svh - 25rem, var(--colunas, 3) * var(--app-alvo-toque-min)));
+  aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.des-celula {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.des-celula::before {
+  content: "";
+  position: absolute;
+  inset: clamp(3px, 1vw, 7px);
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-highest);
+  transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.des-celula .ic {
+  position: absolute; /* fora do cálculo do tamanho da célula */
+  inset: 25%;
+  width: 50%;
+  height: 50%;
+  visibility: hidden;
+  color: var(--app-color-on-acerto);
+  pointer-events: none;
+}
+
+.des-celula:focus-visible {
+  outline: none;
+}
+
+.des-celula:focus-visible::before {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.des-grade.bloqueada .des-celula {
+  cursor: default;
+}
+
+.des-celula.acesa::before {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+/* Resposta: o desenho certo em verde; ✓ nas luzes lembradas; tracejado nas que não eram */
+.des-celula.certa::before {
+  background: var(--app-color-acerto);
+  border-color: var(--app-color-acerto);
+}
+
+.des-celula.lembrada .ic {
+  visibility: visible;
+}
+
+.des-celula.fora::before {
+  border: 3px dashed var(--md-sys-color-outline);
+}
+
+.des-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 3.2em; /* duas linhas: os botões não mudam de lugar */
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.des-retorno .ic {
+  width: 2rem;
+  height: 2rem;
+}
+
+.des-retorno.acerto {
+  color: var(--app-color-acerto);
+}
+
+/* Altura reservada: a tela não pula quando os botões trocam */
+.des-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+  min-height: 72px;
+}
+
+.des-acoes .botao {
+  flex: 1 1 auto;
+  width: auto;
+  padding-inline: var(--esp-2);
+  white-space: nowrap;
+  touch-action: none;
+}

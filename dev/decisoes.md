@@ -634,6 +634,19 @@ Pedido do usuário: alguns vicentinos tiveram dificuldade para instalar o PWA.
 
 ---
 
+## D34 — Sexto jogo: Desenho de Luzes (v3.9.1)
+**Data:** 2026-12-14 · **Status:** Aceita · publicada na v3.9.1
+
+O usuário gostou da Sequência de Luzes e pediu jogos no mesmo estilo. Ordem combinada, um por vez (fazer, testar no Live Server, ajustar, publicar): **Desenho de Luzes**, **Espelho**, O que mudou?, Luzes ao Contrário (talvez como opção dentro da Sequência) e Melodia.
+- **Como é:** as luzes aparecem **todas juntas**; a pessoa olha o quanto quiser e toca em **"Já vi"**; elas apagam, e a pessoa acende as mesmas, em qualquer ordem. 8 desenhos. Nada tem tempo (D23, D25).
+- **Contra a frustração:** tocar numa luz acesa apaga; **"Ver de novo"** sem limite (guarda o que já foi aceso; o acerto vale igual, mas o nível não sobe); a resposta só vale em **"Pronto"**, que liga quando o número de luzes está certo; depois de um erro, a pessoa toca em "Continuar" quando quiser.
+- **Errou:** "Quase! Você lembrou de 8 de 9." O desenho certo fica verde, com ✓ nas lembradas; as que não eram ficam tracejadas (sem vermelho).
+- **Tremor (D20):** outro toque no mesmo quadrado em menos de 0,4 s é ignorado; os botões "Já vi" e "Continuar" aparecem 0,8 s depois, para um toque duplo não pular o desenho; a grade e os botões não mudam de lugar durante a rodada.
+- **Níveis:** a grade cresce com o nível (pedido do usuário): 3×3 (níveis 1–2, 3 e 4 luzes), 4×4 (3–5, de 4 a 6), 5×5 (6–8, de 6 a 8) e 6×6 (9–10, 9 e 10). No 6×6 os quadrados têm de 54 a 60px, abaixo dos 64px da regra; aceito porque tocar errado não é erro (dá para apagar). **Recordes:** soma das luzes dos desenhos certos.
+- **Referência:** Della Sala et al. (1999), sobre a memória de desenhos de quadrados (metadados conferidos no Crossref; falta conferir a conclusão, D05). Mais Melby-Lervåg e Hulme (2013).
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.
