@@ -660,6 +660,19 @@ Ideia do usuário: andar do início ao fim sem tocar em luzes que se apagaram.
 
 ---
 
+## D36 — Oitavo jogo: Espelho (v3.11.2)
+**Data:** 2026-12-14 · **Status:** Aceita · publicada na v3.11.2
+
+- Quadro dividido por uma linha. Um lado mostra um desenho de luzes; "Já vi" apaga o desenho, e a pessoa acende o reflexo no outro lado, de memória. Nada tem tempo (D23, D25).
+- O desenho se apaga a pedido do usuário: com ele à vista, ficava fácil demais. "Ver de novo" não tira pontos; só não deixa subir de nível.
+- Níveis: 4x4 com 2 a 4 luzes; 6x6 com 4 a 6 luzes e a linha em pé; do 7 em diante, linha deitada ou sorteada, com 5 a 8 luzes.
+- Pontos: 1 por luz no lugar certo. Uma luz fora do lugar não muda o nível; duas ou mais deixam o próximo mais fácil.
+- O lado da pessoa tem contorno azul. Tocar no lado do desenho só mostra um aviso.
+- "Pronto" antes da hora fica só com o contorno e, se tocado, diz quantas luzes faltam.
+- Referências: Uttal (2013) e Wagemans (1997). Só os resumos foram lidos (D05).
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.

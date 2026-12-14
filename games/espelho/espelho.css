@@ -1,0 +1,182 @@
+/* Espelho — estilos do jogo (só tokens de css/tokens.css) */
+
+.esp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.esp-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.esp-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Com letra maior, a frase pode ocupar duas linhas: o lugar já fica reservado e a grade não pula */
+:root[data-fonte="maior"] .esp-status {
+  display: grid;
+  place-content: center;
+  min-height: 3.2em;
+}
+
+/*
+  Grade de quadrados, como no Desenho de Luzes: o botão ocupa a célula
+  inteira, e o quadrado visível é desenhado por dentro (::before). Tocar no
+  vão conta para o quadrado mais próximo.
+*/
+.esp-grade {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0;
+  /* Em telas baixas a grade encolhe para os botões caberem, sem quadrado menor que 64px
+     (no 6x6, a largura do celular manda: de 54 a 60px) */
+  width: min(100%, 30rem, max(100svh - 25rem, var(--colunas, 3) * var(--app-alvo-toque-min)));
+  aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A linha do espelho: em pé no meio das colunas ou deitada no meio das linhas */
+.esp-grade::after {
+  content: "";
+  position: absolute;
+  inset: -4px calc(50% - 3px);
+  border-radius: 3px;
+  background: var(--md-sys-color-on-surface);
+  pointer-events: none;
+}
+
+.esp-grade[data-linha="deitada"]::after {
+  inset: calc(50% - 3px) -4px;
+}
+
+.esp-celula {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.esp-celula::before {
+  content: "";
+  position: absolute;
+  inset: clamp(3px, 1vw, 7px);
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-highest);
+  transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.esp-celula .ic {
+  position: absolute; /* fora do cálculo do tamanho da célula */
+  inset: 25%;
+  width: 50%;
+  height: 50%;
+  visibility: hidden;
+  color: var(--app-color-on-acerto);
+  pointer-events: none;
+}
+
+.esp-celula:focus-visible {
+  outline: none;
+}
+
+.esp-celula:focus-visible::before {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.esp-grade.bloqueada .esp-celula {
+  cursor: default;
+}
+
+/* O lado da pessoa tem contorno azul: é onde se toca */
+.esp-grade:not(.bloqueada) .esp-celula:not(.modelo)::before {
+  border-color: var(--md-sys-color-primary);
+}
+
+.esp-celula.modelo {
+  cursor: default;
+}
+
+.esp-celula.acesa::before {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+/* Resposta: o desenho certo em verde; ✓ nas luzes no lugar certo; tracejado nas que não eram */
+.esp-celula.certa:not(.modelo)::before {
+  background: var(--app-color-acerto);
+  border-color: var(--app-color-acerto);
+}
+
+.esp-celula.lembrada .ic {
+  visibility: visible;
+}
+
+.esp-celula.fora:not(.modelo)::before {
+  border: 3px dashed var(--md-sys-color-outline);
+}
+
+.esp-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 3.2em; /* duas linhas: os botões não mudam de lugar */
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.esp-retorno .ic {
+  width: 2rem;
+  height: 2rem;
+}
+
+.esp-retorno.acerto {
+  color: var(--app-color-acerto);
+}
+
+/* Altura reservada: a tela não pula quando os botões trocam */
+.esp-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+  min-height: 72px;
+}
+
+.esp-acoes .botao {
+  flex: 1 1 auto;
+  width: auto;
+  padding-inline: var(--esp-2);
+  white-space: nowrap;
+  touch-action: none;
+}
+
+/* "Pronto" antes da hora: só o contorno, para não parecer ligado */
+.esp-acoes .botao[aria-disabled="true"] {
+  border: 2px dashed var(--md-sys-color-outline);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: none;
+}
