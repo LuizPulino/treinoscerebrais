@@ -673,6 +673,19 @@ Ideia do usuário: andar do início ao fim sem tocar em luzes que se apagaram.
 
 ---
 
+## D37 — Nono jogo: O que mudou? (v3.12.1)
+**Data:** 2026-12-14 · **Status:** Aceita · publicada na v3.12.1
+
+- **Como é:** a pessoa olha as luzes e toca em "Já vi"; o quadro se apaga por 1,2 s e volta com uma mudança (luz a mais, a menos ou que trocou de lugar). Ela toca no quadrado que mudou. 10 quadros, sem tempo para responder (D23, D25).
+- **Pausa apagada:** sem ela, a mudança "pisca" e fica óbvia (Rensink, 1997).
+- **Trocou de lugar:** vale tocar no lugar antigo ou no novo.
+- **Pontos:** as luzes do primeiro quadro, se achou a mudança. "Ver de novo" não tira pontos; só não deixa subir de nível.
+- **Níveis:** 3×3 (2 a 4 luzes), 4×4 (4 a 6), 5×5 (6 e 7), 6×6 (8 e 9).
+- **Referências:** Rensink et al. (1997) e Luck e Vogel (1997). Só os resumos foram lidos (D05).
+- **Junto:** no Desenho de Luzes, "Pronto" antes da hora diz quantas luzes faltam, como no Espelho (D36).
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.

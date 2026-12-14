@@ -197,7 +197,8 @@ async function responder(el, { desenho, marcadas, relogio, som }) {
     const faltam = desenho.size - marcadas.size;
     acender(el.grade, marcadas, false);
     el.retorno.textContent = '';
-    pronto.disabled = faltam > 0;
+    // Sem `disabled`: assim, tocar antes da hora explica o que falta
+    pronto.setAttribute('aria-disabled', faltam > 0);
     if (marcadas.size === 0) el.status.textContent = `Acenda as mesmas ${desenho.size} luzes.`;
     else if (faltam > 0) el.status.textContent = `${faltam === 1 ? 'Falta' : 'Faltam'} ${faltam}.`;
     else el.status.textContent = 'Confira e toque em Pronto.';
@@ -208,7 +209,9 @@ async function responder(el, { desenho, marcadas, relogio, som }) {
     const valor = await aguardarEscolha(el.jogo, relogio);
     if (valor === 'pronto') {
       if (marcadas.size === desenho.size) return true;
-      continue; // botão ainda desligado
+      const faltam = desenho.size - marcadas.size;
+      el.retorno.textContent = `Ainda ${faltam === 1 ? 'falta 1 luz' : `faltam ${faltam} luzes`}.`;
+      continue;
     }
     if (valor === 'rever') return false;
 

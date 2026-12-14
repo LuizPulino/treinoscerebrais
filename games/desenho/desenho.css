@@ -148,3 +148,11 @@
   white-space: nowrap;
   touch-action: none;
 }
+
+/* "Pronto" antes da hora: só o contorno, para não parecer ligado */
+.des-acoes .botao[aria-disabled="true"] {
+  border: 2px dashed var(--md-sys-color-outline);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: none;
+}
