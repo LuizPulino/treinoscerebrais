@@ -13,8 +13,9 @@ import caminho from '../../games/caminho/info.js';
 import contas from '../../games/contas/info.js';
 import palavras from '../../games/palavras/info.js';
 import desenho from '../../games/desenho/info.js';
+import desvio from '../../games/desvio/info.js';
 
-export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho];
+export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho, desvio];
 
 export function buscarJogo(id) {
   return JOGOS.find((jogo) => jogo.id === id) || null;

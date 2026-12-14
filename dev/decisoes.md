@@ -647,6 +647,19 @@ O usuário gostou da Sequência de Luzes e pediu jogos no mesmo estilo. Ordem co
 
 ---
 
+## D35 — Sétimo jogo: Desvie das Luzes (v3.10.1)
+**Data:** 2026-12-14 · **Status:** Aceita · publicada na v3.10.1
+
+Ideia do usuário: andar do início ao fim sem tocar em luzes que se apagaram.
+- **Como é:** o quadro mostra a pessoa, a bandeira e as luzes; "Já vi" apaga as luzes; a pessoa anda tocando nos quadrados vizinhos (sem diagonal). 6 caminhos. Nada tem tempo (D23, D25). A pessoa e a bandeira continuam sempre à vista. As luzes são só o fundo preenchido, sem ícone (pedido do usuário).
+- **Tocou numa luz:** ela acende e fica à vista; a pessoa continua de onde estava. **"Voltar"** (um passo) e **"Ver de novo"** não tiram pontos; quem usa "Ver de novo" só não sobe de nível.
+- **Pontos (pedido do usuário: menos com erros):** as luzes do quadro menos as tocadas; chegar vale pelo menos 1.
+- **Níveis:** 4×4 (1–3, de 3 a 5 luzes), 5×5 (4–7, de 5 a 8), 6×6 (8–10, de 8 a 10). Nenhuma luz tocada sobe; uma não muda; duas ou mais descem meio nível.
+- **Quadros:** sorteados até haver saída e os dois caminhos óbvios (uma curva só) terem luz. Conferido com 30.000 quadros.
+- **Referências:** Pietrzak et al. (2007, Labirinto de Groton) e Lövdén et al. (2012). Só os resumos foram lidos; faltam os artigos completos (D05), e o texto diz que o jogo nunca foi testado em pesquisas.
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.

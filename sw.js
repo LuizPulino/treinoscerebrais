@@ -20,7 +20,7 @@
   - MAIOR    (3.1.0 → 4.0.0): mudança grande, como trocar o formato dos dados salvos.
 */
 
-const VERSAO = '3.9.1';
+const VERSAO = '3.10.1';
 const CACHE = `treinos-v${VERSAO}`;
 
 const ARQUIVOS = [
@@ -76,6 +76,9 @@ const ARQUIVOS = [
   './games/desenho/info.js',
   './games/desenho/desenho.js',
   './games/desenho/desenho.css',
+  './games/desvio/info.js',
+  './games/desvio/desvio.js',
+  './games/desvio/desvio.css',
   // Fonte e ícones
   './fonts/montserrat.woff2',
   './icons/icon.svg',
