@@ -27,6 +27,15 @@ export default {
     'Encontre todos os pares, sem pressa. Quanto menos jogadas, melhor.',
     'Indo bem, os próximos tabuleiros têm mais cartas. Você pode pausar a qualquer momento.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: '3 pares de cartas',
+      desenho: { tipo: 'grade', colunas: 3, linhas: 2, cartas: true } },
+    { nivel: 5, frase: '6 pares de cartas',
+      desenho: { tipo: 'grade', colunas: 4, linhas: 3, cartas: true } },
+    { nivel: 10, frase: '8 pares de cartas',
+      desenho: { tipo: 'grade', colunas: 4, linhas: 4, cartas: true } },
+  ],
   porQue: [
     'Lembrar onde as coisas estão é uma tarefa de todo dia: onde deixei os óculos, em que prateleira está o café, onde estacionei o carro. Esse tipo de lembrança é chamado de memória visual e espacial.',
     'No jogo da memória, você guarda a figura e o lugar de cada carta e vai atualizando essas lembranças a cada jogada.',

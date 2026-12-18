@@ -1,7 +1,8 @@
 /*
   Moldura dos jogos: tudo o que é comum a todos eles.
 
-  1. Apresentação: nome, frase, "Como jogar?" e "Por que treinar isso?".
+  1. Apresentação: nome, habilidade, "Por que treinar isso?", "Como jogar?",
+     "Níveis" (prévias do nível 1, 5 e 10, D41) e o botão Começar.
   2. Partida: chama iniciar() do jogo, com botão de pausa e de sair.
   3. Fim: salva o resultado, celebra (D11) e oferece "Mais um?" (outro
      jogo) ou "Jogar de novo" (o mesmo).
@@ -20,6 +21,7 @@ import {
 } from '../core/progresso.js';
 import { registrarRecorde } from '../core/recordes.js';
 import { animarPartida, pararAnimacao, textoValor } from './recordes.js';
+import { desenharPrevias } from './previas.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -29,12 +31,13 @@ const el = {
   sair: $('jogo-sair'),
   apresentacao: $('jogo-apresentacao'),
   habilidade: $('jogo-habilidade'),
-  frase: $('jogo-frase'),
   comecar: $('jogo-comecar'),
   compartilhar: $('jogo-compartilhar'),
   passos: $('jogo-passos'),
   porque: $('jogo-porque'),
   refs: $('jogo-refs'),
+  niveis: $('jogo-niveis'),
+  niveisDobra: $('jogo-niveis-dobra'),
   area: $('jogo-area'),
   fim: $('jogo-fim'),
   fimTitulo: $('fim-titulo'),
@@ -89,7 +92,6 @@ export function abrirJogo(info, opcoes = {}) {
   el.titulo.textContent = info.nome;
   el.verRecordes.href = `#recordes/${info.id}`;
   el.habilidade.textContent = info.habilidade;
-  el.frase.textContent = info.frase;
   el.passos.innerHTML = info.comoJogar.map((p) => `<li>${texto(p)}</li>`).join('');
   el.porque.innerHTML = info.porQue.map((p) => `<p>${texto(p)}</p>`).join('');
   el.refs.innerHTML = info.referencias.map((r) => `
@@ -99,6 +101,10 @@ export function abrirJogo(info, opcoes = {}) {
       ${r.idioma === 'en' ? '<span class="nota">(em inglês)</span>' : ''}
       ${r.conferida ? '' : '<span class="nota">(em verificação)</span>'}
     </li>`).join('');
+
+  // Prévias dos níveis (D41): só aparece se o jogo descreveu os exemplos
+  el.niveis.innerHTML = desenharPrevias(info.niveis || []);
+  el.niveisDobra.hidden = !info.niveis?.length;
 
   mostrarParte('apresentacao');
 }

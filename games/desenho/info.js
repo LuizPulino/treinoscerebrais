@@ -22,6 +22,15 @@ export default {
     'Esqueceu? Toque em “Ver de novo”. Você pode usar quantas vezes quiser.',
     'Quando terminar, toque em “Pronto”. São 8 desenhos, sem pressa.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: '3 luzes, num quadro 3×3',
+      desenho: { tipo: 'grade', colunas: 3, acesas: [0, 4, 7] } },
+    { nivel: 5, frase: '6 luzes, num quadro 4×4',
+      desenho: { tipo: 'grade', colunas: 4, acesas: [1, 2, 5, 10, 12, 15] } },
+    { nivel: 10, frase: '10 luzes, num quadro 6×6',
+      desenho: { tipo: 'grade', colunas: 6, acesas: [0, 7, 8, 14, 15, 21, 26, 29, 33, 35] } },
+  ],
   porQue: [
     'Todos os dias usamos a memória de lugares: onde ficaram os óculos, em que prateleira está o café, onde o carro foi estacionado. Este jogo exercita essa memória: olhar um desenho e guardar, por alguns segundos, onde estava cada luz.',
     'Na Sequência de Luzes, você guarda a ordem. Aqui, a ordem não importa: é o desenho inteiro que conta. Pesquisadores usam uma tarefa parecida, com desenhos de quadrados, para estudar a memória visual separada da memória de sequências. Uma dica: procure formas conhecidas, como uma letra, um canto ou uma escada.',

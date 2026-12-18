@@ -28,6 +28,15 @@ export default {
     'As contas começam fáceis e mudam com o seu ritmo: aparecem subtração, números maiores, tabuada e contas de dois passos.',
     'Cada conta certa vale de 1 a 10 pontos: quanto mais difícil, mais pontos.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: 'Somas pequenas',
+      desenho: { tipo: 'texto', texto: '3 + 4' } },
+    { nivel: 5, frase: 'Números até 99',
+      desenho: { tipo: 'texto', texto: '47 − 18' } },
+    { nivel: 10, frase: 'Contas de dois passos',
+      desenho: { tipo: 'texto', texto: '7 × 8 + 12' } },
+  ],
   porQue: [
     'Fazer contas de cabeça exige guardar números por um instante e trabalhar com eles ao mesmo tempo, como quando conferimos o troco, dividimos uma conta ou calculamos quantos dias faltam para uma data.',
     'Num estudo feito no Japão com pessoas idosas saudáveis, quem fez exercícios curtos de leitura em voz alta e contas simples, quase todos os dias, melhorou em testes de atenção e de rapidez de raciocínio, em comparação com quem não fez.',

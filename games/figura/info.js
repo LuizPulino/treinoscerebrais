@@ -21,6 +21,15 @@ export default {
     'Não tem pressa. Depois da resposta, B gira devagar até a posição de A, para você ver.',
     'Cada acerto vale pontos. São 10 figuras.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: '5 cubos, giro só de lado',
+      desenho: { tipo: 'cubos', cubos: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [2, 1, 0], [2, 1, 1]] } },
+    { nivel: 5, frase: '6 cubos, giro em qualquer direção',
+      desenho: { tipo: 'cubos', cubos: [[0, 0, 0], [0, 1, 0], [0, 2, 0], [1, 2, 0], [2, 2, 0], [2, 2, 1]] } },
+    { nivel: 10, frase: '9 cubos, giro grande',
+      desenho: { tipo: 'cubos', cubos: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [2, 1, 0], [2, 2, 0], [2, 2, 1], [2, 2, 2], [1, 2, 2], [0, 2, 2]] } },
+  ],
   porQue: [
     'Imaginar um objeto girando ajuda no dia a dia: encaixar a chave na fechadura, arrumar as compras na sacola, montar um móvel ou saber para que lado virar olhando um mapa. Este jogo exercita isso: girar uma figura na mente para comparar com outra.',
     'É um teste clássico. Em 1971, dois pesquisadores mostraram que, quanto mais uma figura está girada, mais tempo levamos para comparar, como se a mente girasse a figura de verdade. Por isso o jogo começa com giros pequenos e só depois aumenta.',

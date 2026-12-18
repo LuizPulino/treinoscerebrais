@@ -28,6 +28,15 @@ export default {
     'No começo os tipos são bem diferentes. Com o seu ritmo, ficam parecidos (frutas e legumes, por exemplo) e aparecem mais palavras.',
     'Cada acerto vale de 1 a 10 pontos: quanto mais difícil, mais pontos.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: '4 palavras, tipos bem diferentes',
+      desenho: { tipo: 'palavras', palavras: ['banana', 'uva', 'manga', 'cadeira'] } },
+    { nivel: 5, frase: '4 palavras, tipos parecidos',
+      desenho: { tipo: 'palavras', palavras: ['cenoura', 'alface', 'batata', 'pera'] } },
+    { nivel: 10, frase: '6 palavras, tipos parecidos',
+      desenho: { tipo: 'palavras', palavras: ['vaca', 'cavalo', 'porco', 'ovelha', 'cabra', 'leão'] } },
+  ],
   porQue: [
     'Guardamos as palavras na memória organizadas por tipo: frutas, móveis, animais. É assim que encontramos rápido a palavra certa numa conversa ou lembramos o que falta na lista de compras.',
     'Pesquisas com pessoas idosas mostram que lembrar e organizar palavras por categoria depende do vocabulário e também da atenção, que ajuda a buscar a palavra e a deixar de lado as que não servem. Este jogo exercita as duas coisas: ler, reconhecer o tipo de cada palavra e achar a que destoa.',

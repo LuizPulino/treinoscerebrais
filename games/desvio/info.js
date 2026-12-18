@@ -23,6 +23,15 @@ export default {
     'Mudou de ideia? Toque em “Voltar” para andar um passo para trás. Esqueceu? Toque em “Ver de novo”. Nenhum dos dois tira pontos.',
     'São 6 caminhos.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: '3 luzes, num quadro 4×4',
+      desenho: { tipo: 'grade', colunas: 4, acesas: [5, 6, 9], pessoa: 12, bandeira: 3 } },
+    { nivel: 5, frase: '6 luzes, num quadro 5×5',
+      desenho: { tipo: 'grade', colunas: 5, acesas: [1, 7, 11, 13, 17, 23], pessoa: 20, bandeira: 4 } },
+    { nivel: 10, frase: '10 luzes, num quadro 6×6',
+      desenho: { tipo: 'grade', colunas: 6, acesas: [2, 8, 9, 14, 19, 20, 22, 25, 27, 32], pessoa: 30, bandeira: 5 } },
+  ],
   porQue: [
     'Para ir de um lugar a outro, a mente faz duas coisas ao mesmo tempo: lembra onde estão os obstáculos e planeja por onde passar. É o que acontece quando você atravessa um quarto no escuro ou escolhe outra rua porque a de sempre está fechada. Este jogo exercita as duas juntas.',
     'Ele é parecido com um teste de labirinto escondido usado em pesquisas. Em um estudo com 20 jovens e 19 pessoas idosas, as idosas tiveram mais dificuldade nesse teste, em parte porque respondiam mais devagar. Aqui, o tempo não conta.',

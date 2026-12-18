@@ -20,6 +20,15 @@ export default {
     'Acertou? A próxima sequência pode ficar um pouco maior. Errou? Ela fica mais curta.',
     'São 8 sequências. Você pode pausar a qualquer momento.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: '2 luzes, num quadro 3×3',
+      desenho: { tipo: 'grade', colunas: 3, acesas: [1, 6], rotulos: { 1: '1', 6: '2' } } },
+    { nivel: 5, frase: '5 luzes, num quadro 4×4',
+      desenho: { tipo: 'grade', colunas: 4, acesas: [0, 6, 9, 15, 3], rotulos: { 0: '1', 3: '5', 6: '2', 9: '3', 15: '4' } } },
+    { nivel: 10, frase: '9 luzes, mais rápidas',
+      desenho: { tipo: 'grade', colunas: 4, acesas: [5, 0, 10, 3, 14, 8, 13, 2, 7], rotulos: { 0: '2', 2: '8', 3: '4', 5: '1', 7: '9', 8: '6', 10: '3', 13: '7', 14: '5' } } },
+  ],
   porQue: [
     'A memória de trabalho é como uma mesa de trabalho da mente: guarda, por alguns segundos, o que você precisa usar agora. Por exemplo, um número de telefone, os passos de uma receita ou o caminho até um lugar.',
     'Este jogo exercita a memória de trabalho visual e espacial: lembrar onde e em que ordem as coisas aconteceram. Ele é inspirado no teste dos Blocos de Corsi, usado há décadas por neuropsicólogos.',

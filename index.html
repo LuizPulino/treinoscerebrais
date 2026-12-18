@@ -272,22 +272,6 @@
       <!-- 1. Apresentação -->
       <section id="jogo-apresentacao">
         <span class="selo jogo-habilidade" id="jogo-habilidade"></span>
-        <p class="jogo-frase" id="jogo-frase"></p>
-
-        <button class="botao" type="button" id="jogo-comecar">
-          <svg class="ic" aria-hidden="true"><use href="#play_arrow-fill"/></svg>
-          Começar
-        </button>
-
-        <details class="dobra">
-          <summary>
-            <svg class="ic" aria-hidden="true"><use href="#help"/></svg>
-            Como jogar?
-          </summary>
-          <div class="dobra-corpo">
-            <ol id="jogo-passos"></ol>
-          </div>
-        </details>
 
         <details class="dobra">
           <summary>
@@ -300,6 +284,32 @@
             <ul class="referencias" id="jogo-refs"></ul>
           </div>
         </details>
+
+        <details class="dobra">
+          <summary>
+            <svg class="ic" aria-hidden="true"><use href="#help"/></svg>
+            Como jogar?
+          </summary>
+          <div class="dobra-corpo">
+            <ol id="jogo-passos"></ol>
+          </div>
+        </details>
+
+        <details class="dobra" id="jogo-niveis-dobra">
+          <summary>
+            <svg class="ic" aria-hidden="true"><use href="#signal_cellular_alt"/></svg>
+            Níveis
+          </summary>
+          <div class="dobra-corpo">
+            <p id="jogo-niveis-intro">O jogo tem 10 níveis. Ele começa fácil e muda com o seu ritmo: quando você acerta, fica um pouco mais difícil; quando erra, fica mais fácil. Veja três exemplos:</p>
+            <div class="previas" id="jogo-niveis"></div>
+          </div>
+        </details>
+
+        <button class="botao jogo-comecar" type="button" id="jogo-comecar">
+          <svg class="ic" aria-hidden="true"><use href="#play_arrow-fill"/></svg>
+          Começar
+        </button>
 
         <a class="botao botao-tonal jogo-ver-recordes" id="jogo-ver-recordes" href="#recordes">
           <svg class="ic" aria-hidden="true"><use href="#trophy"/></svg>

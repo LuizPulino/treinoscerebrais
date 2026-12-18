@@ -121,6 +121,7 @@ export async function iniciar(area, { nivel, semTempo, som, relogio, rodadas }) 
 - `relogio` (`js/core/relogio.js`): **toda espera do jogo passa por `relogio.esperar(ms)`**, para a pausa e o cancelamento funcionarem. `relogio.agora()` mede o tempo sem contar pausas. Para exibições curtas (60 a 500 ms), use `relogio.mostrarPor(ms)`, que conta quadros da tela (D21).
 - Toque: `aguardarEscolha(container, relogio)` de `js/core/toque.js` espera o toque num botão `[data-valor]` já com as regras de D20 (encostar conta, teclado funciona, toques em pausa são ignorados) e devolve o `data-valor`.
 - `info.js` também tem `rodadas`, `comoJogar` (lista de passos) e `unidade` (como contar o resultado: "Você acertou 8 de 10 **rodadas**").
+- `info.js` tem `niveis`: três exemplos (nível 1, 5 e 10), cada um `{ nivel, frase, desenho }`, mostrados no card "Níveis" da apresentação (D41). Os tipos de `desenho` estão no começo de `js/telas/previas.js`.
 - `som`: se `true`, o jogo pode usar `js/core/som.js`.
 - Ajuste de nível durante a partida: `criarAjuste(nivel)` de `js/core/difficulty.js`.
 

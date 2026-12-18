@@ -726,6 +726,20 @@ Pedido do usuário, com 10 jogos na lista:
 - Correção em `js/core/atualizacao.js`: o pedido vai para a versão que está esperando no momento do toque; e, se a troca não acontecer em 5 s, o app recarrega mesmo assim.
 - A correção só vale a partir da versão seguinte à que está instalada: a primeira atualização ainda usa o código antigo.
 
+## D41 — Prévias dos níveis na apresentação do jogo (v3.14.1)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.14.1
+
+**Pedido do usuário:** mostrar, na tela de cada jogo, que ele tem níveis, com uma prévia do mais baixo, do intermediário e do mais alto.
+
+- Novo card que abre e fecha, **"Níveis"**.
+- Nova ordem da apresentação, logo abaixo da habilidade: **Por que treinar isso?**, **Como jogar?**, **Níveis** e, depois, o botão **Começar**. A frase curta do jogo (`frase` do `info.js`) saiu desta tela, pedido do usuário. O campo ficou nos `info.js`, mas hoje não aparece em nenhuma tela.
+- Texto curto: o jogo tem 10 níveis, começa fácil e muda com o ritmo da pessoa (acertou, fica um pouco mais difícil; errou, fica mais fácil).
+- Três exemplos: **nível 1, 5 e 10**, cada um com um desenho pequeno e uma frase ("5 luzes, num quadro 4×4").
+- **Não mostra o nível atual da pessoa** (escolha do usuário): a tela só explica o jogo, sem comparar.
+- Os desenhos são feitos em SVG por `js/telas/previas.js`, a partir do campo `niveis` de cada `info.js` (sem imagens). Tipos: `grade` (luzes, cartas, números e letras, a pessoa e a bandeira), `texto` (contas), `palavras` e `cubos` (vista isométrica).
+- Com Letra Maior, os exemplos ficam um por linha, com o desenho ao lado da frase.
+- Exceção aos tokens: as três cores dos cubos (azul claro, médio e escuro) ficam fixas no CSS, porque precisam de três tons do mesmo azul para dar a ideia de volume, nos dois temas.
+
 ---
 
 ## Fases planejadas

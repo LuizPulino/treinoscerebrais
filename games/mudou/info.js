@@ -22,6 +22,15 @@ export default {
     'Esqueceu como era? Toque em “Ver de novo”, quantas vezes quiser.',
     'Cada mudança achada vale 1 ponto por luz do primeiro quadro. São 10 mudanças, sem pressa.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: '2 luzes, num quadro 3×3',
+      desenho: { tipo: 'grade', colunas: 3, acesas: [2, 6] } },
+    { nivel: 5, frase: '5 luzes, num quadro 4×4',
+      desenho: { tipo: 'grade', colunas: 4, acesas: [0, 5, 6, 11, 13] } },
+    { nivel: 10, frase: '9 luzes, num quadro 6×6',
+      desenho: { tipo: 'grade', colunas: 6, acesas: [1, 4, 9, 12, 17, 20, 27, 31, 34] } },
+  ],
   porQue: [
     'Um móvel fora do lugar, um remédio que faltou tomar, um carro que apareceu na rua: perceber o que mudou ajuda no dia a dia. Este jogo exercita isso: guardar uma cena por alguns segundos e comparar com a próxima.',
     'Parece fácil, mas não é. Pesquisadores mostraram que, quando há uma pequena pausa entre duas imagens, até mudanças grandes passam despercebidas. É preciso prestar atenção para ver. Por isso, o quadro se apaga por um instante antes de voltar.',

@@ -29,6 +29,15 @@ export default {
     'O que você já tocou fica marcado, e o último toque fica destacado. Não há pressa.',
     'Tocou fora da ordem? Tudo bem: o jogo avisa qual é o próximo e, se precisar, mostra onde ele está.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: 'Só números, de 1 a 6',
+      desenho: { tipo: 'grade', colunas: 3, linhas: 2, rotulos: { 0: '3', 1: '1', 2: '5', 3: '6', 4: '2', 5: '4' } } },
+    { nivel: 5, frase: '1, A, 2, B… com 9 alvos',
+      desenho: { tipo: 'grade', colunas: 3, rotulos: { 0: 'B', 1: '4', 2: '1', 3: '5', 4: 'C', 5: 'A', 6: '3', 7: 'D', 8: '2' } } },
+    { nivel: 10, frase: 'Números e letras, 16 alvos',
+      desenho: { tipo: 'grade', colunas: 4, rotulos: { 0: 'E', 1: '3', 2: 'H', 3: '1', 4: '6', 5: 'B', 6: '8', 7: 'D', 8: 'A', 9: '5', 10: 'G', 11: '2', 12: 'C', 13: '7', 14: 'F', 15: '4' } } },
+  ],
   porQue: [
     'Muitas tarefas do dia exigem trocar de uma coisa para outra sem se perder: cozinhar duas receitas ao mesmo tempo, conversar enquanto procura algo na bolsa, voltar ao que estava fazendo depois de uma interrupção. Essa capacidade é chamada de flexibilidade mental.',
     'Este jogo é inspirado no Teste de Trilhas, usado há décadas por profissionais de saúde para avaliar a atenção e a troca entre tarefas. Aqui ele não é um teste: é um exercício, sem nota e sem pressa.',

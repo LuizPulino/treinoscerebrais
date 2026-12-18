@@ -23,6 +23,15 @@ export default {
     'Nos níveis mais altos, a linha pode ficar deitada: o reflexo passa a ser em cima ou embaixo.',
     'São 8 reflexos, sem pressa.',
   ],
+  // Prévias dos níveis na apresentação (D41): exemplos do nível 1, 5 e 10
+  niveis: [
+    { nivel: 1, frase: '2 luzes, linha em pé',
+      desenho: { tipo: 'grade', colunas: 4, acesas: [1, 8], linha: 'em-pe' } },
+    { nivel: 5, frase: '5 luzes, quadro maior',
+      desenho: { tipo: 'grade', colunas: 6, acesas: [0, 7, 14, 19, 26], linha: 'em-pe' } },
+    { nivel: 10, frase: '8 luzes, linha deitada',
+      desenho: { tipo: 'grade', colunas: 6, acesas: [0, 3, 5, 8, 9, 13, 14, 16], linha: 'deitada' } },
+  ],
   porQue: [
     'Usamos a noção de espaço para estacionar o carro, arrumar a mala, montar um móvel ou entender um mapa. Este jogo exercita essa habilidade junto com a memória: guardar onde cada luz estava e imaginar a mesma posição do outro lado.',
     'As pesquisas mostram que percebemos a simetria com rapidez e que a direção do espelho faz diferença. É por isso que o jogo começa com a linha em pé e só depois a deita.',
