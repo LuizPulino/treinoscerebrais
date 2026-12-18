@@ -126,8 +126,10 @@ function desenharVista(grade, vista, erradas = []) {
 export async function iniciar(area, { nivel, som, relogio, rodadas = 8 }) {
   area.innerHTML = `
     <div class="cv">
-      <p class="cv-rodada" id="cv-rodada"></p>
-      <p class="cv-status" id="cv-status" aria-live="polite"></p>
+      <div class="cv-topo">
+        <p class="cv-status" id="cv-status" aria-live="polite"></p>
+        <p class="cv-rodada" id="cv-rodada"></p>
+      </div>
       <div class="cv-vistas" id="cv-vistas"></div>
       <div class="cv-palco" id="cv-palco">
         <canvas class="cv-tela" id="cv-tela" role="img"></canvas>
@@ -211,7 +213,8 @@ export async function iniciar(area, { nivel, som, relogio, rodadas = 8 }) {
       const pedido = quadro.modo === 'copiar'
         ? 'Monte igual ao modelo.'
         : 'Monte com estas vistas. A seta laranja é a frente.';
-      el.rodada.textContent = `Construção ${rodada} de ${rodadas}`;
+      el.rodada.textContent = `${rodada}/${rodadas}`;
+      el.rodada.setAttribute('aria-label', `Construção ${rodada} de ${rodadas}`);
       el.status.className = 'cv-status';
       el.status.textContent = pedido;
       el.tela.setAttribute('aria-label', quadro.modo === 'copiar'
@@ -343,7 +346,9 @@ function criarPalco(tela, relogio) {
   let aoTocar = null;
   let travado = false;
   let azimute = AZIMUTE;
-  let raio = 3;
+  // Metade da largura e da altura que a construção pode ocupar na tela
+  let meiaL = 2;
+  let meiaA = 2;
   let centro = new THREE.Vector3();
 
   const pilha = (alturas, material, comMarcas = false) => {
@@ -375,11 +380,18 @@ function criarPalco(tela, relogio) {
     return nome === 'modelo' ? { x: 0, y: meia, w: largura, h: meia } : { x: 0, y: 0, w: largura, h: meia };
   }
 
-  const ladoALado = () => tela.clientHeight < tela.clientWidth * 0.75;
+  // Escolhe a arrumação em que os cubos ficam maiores
+  const tamanhoDosCubos = (w, h) => Math.min(w / (2 * meiaL), h / (2 * meiaA));
+  const ladoALado = () => {
+    const w = tela.clientWidth;
+    const h = tela.clientHeight;
+    return tamanhoDosCubos(w / 2, h) > tamanhoDosCubos(w, h / 2);
+  };
 
   function ajustarCamera(v) {
     const aspecto = v.w / v.h;
-    const meiaAltura = aspecto >= 1 ? raio : raio / aspecto;
+    // Enquadramento justo: cabe a construção mais alta possível, em qualquer giro
+    const meiaAltura = aspecto >= meiaL / meiaA ? meiaA : meiaL / aspecto;
     camera.left = -meiaAltura * aspecto;
     camera.right = meiaAltura * aspecto;
     camera.top = meiaAltura;
@@ -504,7 +516,14 @@ function criarPalco(tela, relogio) {
       marcadas = new Set();
       azimute = AZIMUTE;
       centro = new THREE.Vector3(novo.lado / 2, novo.altura / 2, novo.lado / 2);
-      raio = Math.hypot(novo.lado, novo.lado, novo.altura) / 2 + (novo.modo === 'vistas' ? 0.9 : 0.3);
+      // Vista de quina (o pior giro): meia diagonal do chão na largura; na altura,
+      // meia altura da pilha mais alta mais a profundidade do chão inclinado
+      const diagonal = novo.lado / Math.SQRT2;
+      const folga = 0.12;
+      // No modo vistas, a seta laranja fica fora do chão, na frente
+      const alcance = Math.max(diagonal, novo.modo === 'vistas' ? novo.lado / 2 + 1.1 : 0);
+      meiaL = alcance + folga;
+      meiaA = (novo.altura / 2) * Math.cos(ELEVACAO) + alcance * Math.sin(ELEVACAO) + folga;
       if (modelo) cena.remove(modelo);
       modelo = novo.modo === 'copiar' ? pilha(novo.alvo, materialModelo) : null;
       if (modelo) cena.add(modelo);

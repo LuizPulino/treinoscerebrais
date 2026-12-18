@@ -10,11 +10,26 @@
   -webkit-user-select: none;
 }
 
+/* O pedido e a contagem (1/8) na mesma linha */
+.cv-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+}
+
+.cv-topo .cv-status {
+  flex: 1;
+}
+
 .cv-rodada {
+  flex: none;
   margin: 0;
+  padding: 2px var(--esp-1);
+  border-radius: var(--md-sys-shape-corner-small, 8px);
+  background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface-variant);
-  font-weight: 600;
-  text-align: center;
+  font-weight: 700;
 }
 
 .cv-status {
@@ -105,13 +120,13 @@
 .cv-tela {
   display: block;
   width: 100%;
-  height: clamp(7rem, 100svh - 34rem, 26rem);
+  height: clamp(7rem, 100svh - 31.5rem, 26rem);
   touch-action: none;
 }
 
 /* Copiar: modelo em cima, a sua construção embaixo */
 .cv-palco.copiar .cv-tela {
-  height: clamp(9rem, 100svh - 27rem, 34rem);
+  height: clamp(9rem, 100svh - 24.5rem, 34rem);
 }
 
 .cv-palco.copiar::after {

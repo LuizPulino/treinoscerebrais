@@ -789,6 +789,7 @@ Pedido do usuário, com 10 jogos na lista:
 - Sem "perder": "Conferir" marca em vermelho o que não bate (as casas e os cubos no modo copiar; os quadradinhos dos desenhos no modo vistas). A pessoa ajusta e confere de novo, ou toca em "Ver resposta". O acerto e os pontos contam quando a primeira conferência já está certa. As marcas somem quando a pessoa mexe de novo.
 - 8 construções por partida (montar leva mais tempo que escolher).
 - Usa as funções de construção e de vistas do Vistas (`games/vistas/vistas.js`), para os dois jogos seguirem as mesmas regras.
+- **v3.17.1** (pedido do usuário): cubos maiores, com enquadramento justo (o espaço da construção mais alta possível, em qualquer giro), e o pedido e a contagem ("1/8") na mesma linha. O modo copiar escolhe sozinho a arrumação (um em cima do outro, ou lado a lado) em que os cubos ficam maiores.
 - Testado: conferência em 300 construções por nível; toques reais no navegador de teste (pôr cubo, conferir, girar, ver resposta), sem erros; cabe na tela de 780 px, também com Letra Maior.
 
 ---
