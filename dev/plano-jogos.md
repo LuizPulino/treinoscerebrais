@@ -214,6 +214,12 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 - **Como funciona:** contas simples com 3 ou 4 respostas em botões grandes, em ordem crescente (sem teclado). 10 contas por partida.
 - **Referências:** Uchida & Kawashima 2008 (conferida no Crossref); Simons et al. 2016.
 
+#### 10. Mesma Figura? (primeiro jogo em 3D)
+- **Status:** feito na v3.13.2 (D38).
+- **Habilidade:** visão espacial (rotação mental).
+- **Como funciona:** duas figuras de cubos em 3D; a pessoa diz se B é a mesma figura girada ou o espelho dela. Depois da resposta, B gira até a posição de A.
+- **Referências:** Shepard & Metzler 1971; Uttal et al. 2013.
+
 ### Ideias para depois
 
 - **Jogar junto:** modo para duas pessoas no mesmo celular, para visitas e encontros.

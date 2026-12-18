@@ -3,7 +3,7 @@
 
   Para adicionar um jogo:
   1. crie games/<id>/info.js e games/<id>/<id>.js (contrato em dev/plano-jogos.md, 2.5);
-  2. importe o info.js aqui e inclua na lista JOGOS;
+  2. importe o info.js aqui e inclua na lista JOGOS e numa das CATEGORIAS;
   3. inclua os arquivos do jogo no sw.js e aumente a VERSAO.
 */
 
@@ -16,8 +16,19 @@ import desenho from '../../games/desenho/info.js';
 import desvio from '../../games/desvio/info.js';
 import espelho from '../../games/espelho/info.js';
 import mudou from '../../games/mudou/info.js';
+import figura from '../../games/figura/info.js';
 
-export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho, desvio, espelho, mudou];
+export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho, desvio, espelho, mudou, figura];
+
+/*
+  Categorias da tela "Escolha o jogo" (D39). Cada jogo fica sempre no mesmo
+  lugar; a sugestão do dia aparece também no alto da lista.
+*/
+export const CATEGORIAS = [
+  { nome: 'Memória', jogos: [sequencia, pares, desenho, mudou] },
+  { nome: 'Noção de espaço', jogos: [espelho, figura, desvio] },
+  { nome: 'Raciocínio', jogos: [caminho, contas, palavras] },
+];
 
 export function buscarJogo(id) {
   return JOGOS.find((jogo) => jogo.id === id) || null;

@@ -1,0 +1,109 @@
+/* Mesma Figura? — estilos do jogo (só tokens de css/tokens.css) */
+
+.fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fig-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.fig-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+:root[data-fonte="maior"] .fig-status {
+  display: grid;
+  place-content: center;
+  min-height: 3.2em;
+}
+
+/* A em cima, B embaixo, separados por uma linha tracejada */
+.fig-palco {
+  position: relative;
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.fig-tela {
+  display: block;
+  width: 100%;
+  /* Em telas baixas encolhe, para os botões caberem sem rolar */
+  height: clamp(10rem, 100svh - 29rem, 34rem);
+  touch-action: none;
+}
+
+.fig-palco::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--esp-2);
+  top: 50%;
+  border-top: 2px dashed var(--md-sys-color-outline-variant);
+  pointer-events: none;
+}
+
+.fig-rotulo {
+  position: absolute;
+  left: var(--esp-1);
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--md-sys-color-on-surface-variant);
+  pointer-events: none;
+}
+
+.fig-rotulo-a { top: var(--esp-1); }
+.fig-rotulo-b { top: calc(50% + var(--esp-1)); }
+
+.fig-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 3.2em; /* duas linhas: os botões não mudam de lugar */
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.fig-retorno .ic {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.fig-retorno.acerto {
+  color: var(--app-color-acerto);
+}
+
+/* Altura reservada: a tela não pula quando os botões trocam */
+.fig-acoes {
+  display: flex;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+  min-height: 72px;
+}
+
+.fig-acoes .botao {
+  flex: 1 1 0;
+  width: auto;
+  padding-inline: var(--esp-2);
+  white-space: nowrap;
+  touch-action: none;
+}

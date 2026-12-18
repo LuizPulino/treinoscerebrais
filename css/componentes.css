@@ -217,6 +217,67 @@ body[data-tela="jogo"][data-partida] .barra-config {
 }
 
 /* ---------- Lista de jogos (tela "Escolha o jogo") ---------- */
+/* Sugestão do dia no alto e, abaixo, as categorias, que abrem e fecham (D39, D40) */
+.grupos-jogos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.categoria-jogos > .lista-jogos {
+  padding-top: var(--esp-2);
+}
+
+.categoria-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 4.5rem;
+  padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-3);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.categoria-titulo::-webkit-details-marker {
+  display: none;
+}
+
+.categoria-titulo:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.categoria-nome {
+  flex: 1;
+}
+
+.categoria-quantos {
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.categoria-seta {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  transition: transform 0.2s;
+}
+
+.categoria-jogos[open] .categoria-seta {
+  transform: rotate(90deg);
+}
+
+:root[data-contraste="alto"] .categoria-titulo {
+  border: 2px solid var(--md-sys-color-outline);
+}
+
 .lista-jogos {
   display: flex;
   flex-direction: column;

@@ -5,7 +5,7 @@
 */
 
 import { lerConfig, salvarConfig, aplicarConfig } from './core/settings.js';
-import { JOGOS, jogoDoDia, buscarJogo } from './core/jogos.js';
+import { CATEGORIAS, jogoDoDia, buscarJogo } from './core/jogos.js';
 import { treinouHoje, diasTreinadosNoMes, nomeDoMes } from './core/progresso.js';
 import { abrirJogo, encerrarJogo } from './telas/jogo.js';
 import { iniciarAtualizacao } from './core/atualizacao.js';
@@ -14,6 +14,7 @@ import { lerRecordes } from './core/recordes.js';
 import { desenharLista } from './telas/recordes.js';
 import { tamanhoDoApp, formatarMB } from './core/espaco.js';
 import { iniciarInstalacao } from './core/instalar.js';
+import { lerDados, salvarDados } from './core/storage.js';
 
 // ---------- Ícones (D23) ----------
 // O arquivo de ícones é colocado DENTRO da página, e os ícones usam só
@@ -251,38 +252,79 @@ const icone = (nome, classe = 'ic') => {
   return svg;
 };
 
-// A sugestão do dia vem primeiro, com um selo; os outros seguem a ordem da lista
+// A sugestão do dia vem primeiro, com um selo; depois, os jogos por categoria (D39)
+function cartaoJogo(jogo, sugestao) {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'cartao-jogo';
+  botao.dataset.id = jogo.id;
+
+  const texto = document.createElement('span');
+  texto.className = 'cartao-jogo-texto';
+  if (sugestao) {
+    const selo = document.createElement('span');
+    selo.className = 'selo';
+    selo.textContent = 'Sugestão de hoje';
+    texto.append(selo);
+  }
+  const nome = document.createElement('span');
+  nome.className = 'cartao-jogo-nome';
+  nome.textContent = jogo.nome;
+  const habilidade = document.createElement('span');
+  habilidade.className = 'cartao-jogo-habilidade';
+  habilidade.textContent = jogo.habilidade;
+  texto.append(nome, habilidade);
+
+  botao.append(icone(jogo.icone, 'ic cartao-jogo-icone'), texto, icone('chevron_right', 'ic cartao-jogo-seta'));
+  const item = document.createElement('li');
+  item.append(botao);
+  return item;
+}
+
+function listaDe(itens, rotulo) {
+  const lista = document.createElement('ul');
+  lista.className = 'lista-jogos';
+  if (rotulo) lista.setAttribute('aria-labelledby', rotulo);
+  lista.append(...itens);
+  return lista;
+}
+
+/*
+  Cada categoria abre e fecha com um toque (D40). Começam fechadas; o app
+  lembra quais a pessoa deixou abertas (dados salvos, categoriasAbertas).
+*/
 function montarListaJogos() {
   const sugestao = jogoDoDia();
-  const ordem = [sugestao, ...JOGOS.filter((jogo) => jogo !== sugestao)];
+  const abertas = new Set(lerDados().categoriasAbertas || []);
+  const partes = [listaDe([cartaoJogo(sugestao, true)])];
+  CATEGORIAS.forEach((categoria, i) => {
+    const grupo = document.createElement('details');
+    grupo.className = 'categoria-jogos';
+    grupo.open = abertas.has(categoria.nome);
 
-  listaJogos.replaceChildren(...ordem.map((jogo) => {
-    const botao = document.createElement('button');
-    botao.type = 'button';
-    botao.className = 'cartao-jogo';
-    botao.dataset.id = jogo.id;
-
-    const texto = document.createElement('span');
-    texto.className = 'cartao-jogo-texto';
-    if (jogo === sugestao) {
-      const selo = document.createElement('span');
-      selo.className = 'selo';
-      selo.textContent = 'Sugestão de hoje';
-      texto.append(selo);
-    }
+    const titulo = document.createElement('summary');
+    titulo.className = 'categoria-titulo';
+    titulo.id = `categoria-${i}`;
     const nome = document.createElement('span');
-    nome.className = 'cartao-jogo-nome';
-    nome.textContent = jogo.nome;
-    const habilidade = document.createElement('span');
-    habilidade.className = 'cartao-jogo-habilidade';
-    habilidade.textContent = jogo.habilidade;
-    texto.append(nome, habilidade);
+    nome.className = 'categoria-nome';
+    nome.textContent = categoria.nome;
+    const quantos = document.createElement('span');
+    quantos.className = 'categoria-quantos';
+    quantos.textContent = `${categoria.jogos.length} jogos`;
+    titulo.append(nome, quantos, icone('chevron_right', 'ic categoria-seta'));
 
-    botao.append(icone(jogo.icone, 'ic cartao-jogo-icone'), texto, icone('chevron_right', 'ic cartao-jogo-seta'));
-    const item = document.createElement('li');
-    item.append(botao);
-    return item;
-  }));
+    grupo.append(titulo, listaDe(categoria.jogos.map((jogo) => cartaoJogo(jogo, false)), titulo.id));
+    grupo.addEventListener('toggle', () => {
+      const dados = lerDados();
+      const lista = new Set(dados.categoriasAbertas || []);
+      if (grupo.open) lista.add(categoria.nome);
+      else lista.delete(categoria.nome);
+      dados.categoriasAbertas = [...lista];
+      salvarDados(dados);
+    });
+    partes.push(grupo);
+  });
+  listaJogos.replaceChildren(...partes);
 }
 
 listaJogos.addEventListener('click', (evento) => {

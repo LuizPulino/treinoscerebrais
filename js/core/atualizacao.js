@@ -25,7 +25,14 @@ export function iniciarAtualizacao({ aoVersao, aoNovaVersao }) {
     pedirVersao(novo).then((versao) => {
       aoNovaVersao(versao, () => {
         pediuAtualizacao = true;
-        novo.postMessage({ tipo: 'atualizar' });
+        /*
+          Usa a versão que está esperando AGORA: se uma ainda mais nova chegou
+          depois do aviso, a antiga foi descartada e não responde mais, e o
+          botão ficava em "Atualizando…" para sempre (D40).
+        */
+        (registro.waiting || novo).postMessage({ tipo: 'atualizar' });
+        // Se a troca não acontecer em 5 s, recarrega mesmo assim: nunca fica preso
+        setTimeout(() => location.reload(), 5000);
       });
     });
   }

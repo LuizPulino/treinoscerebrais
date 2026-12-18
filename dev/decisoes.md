@@ -686,6 +686,48 @@ Ideia do usuário: andar do início ao fim sem tocar em luzes que se apagaram.
 
 ---
 
+## D38 — Décimo jogo e primeiro em 3D: Mesma Figura? (v3.13.2)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.13.2
+
+Ideia do usuário: jogos em 3D para assistidos treinarem. Antes, um protótipo em `testes/rotacao/` mostrou que o 3D roda bem no celular dele.
+- **Como é:** duas figuras feitas de cubos, A em cima e B embaixo. B é a mesma figura girada, ou o **espelho** dela girado. A pessoa toca em "Iguais" ou "Diferentes". 10 figuras, sem tempo para responder (D23, D25). É o teste de rotação mental de Shepard e Metzler (1971).
+- **Depois da resposta, B gira devagar (2,2 s) até a posição de A**, para a pessoa ver por que eram iguais ou não. Com "reduzir movimento" do aparelho, B vai direto para a posição final. O giro para junto com a pausa.
+- **Nenhum cubo escondido:** o jogo sorteia várias posições e fica com a que mostra melhor todos os cubos de A e de B ao mesmo tempo (a menor distância na tela entre dois cubos). Sem isso, uma figura podia parecer outra.
+- **Figuras:** uma fileira de cubos que dobra nas três direções. Só valem figuras cujo espelho é diferente delas giradas (senão "Diferentes" nunca seria a resposta certa).
+- **Níveis:** 5 cubos e giro só em volta do eixo vertical (1–2); 6 cubos (3–4, giros maiores); a partir do 5, giro em qualquer direção; 7 cubos (6–7), 8 (8–9) e 9 (10). Ajuste padrão: 2 acertos seguidos sobem meio nível; 1 erro desce meio nível (plano-jogos, 2.4).
+- **Pontos:** cada acerto vale o nível da rodada (1 a 10), como em Contas e Palavras.
+- **Desenho 3D:** biblioteca Three.js (licença MIT, `js/lib/three/`, cerca de 800 KB, guardada pelo sw.js para funcionar sem internet). Só desenha quando algo muda, para não gastar bateria. O fundo segue o tema (claro, escuro, alto contraste). Celular sem 3D (WebGL): aviso e a pessoa sai pelo botão de voltar.
+- **Letra Maior:** as figuras encolhem para os botões caberem sem rolar (testado em 360×780).
+- **Referências:** Shepard e Metzler (1971) e Uttal et al. (2013). Metadados conferidos no Crossref; faltam os artigos completos (D05).
+- **Ícone:** `deployed_code` (um cubo), Material Symbols.
+
+---
+
+## D39 — Lista de jogos por categoria (v3.13.2)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.13.2
+
+Pedido do usuário, com 10 jogos na lista:
+- No alto, a **Sugestão de hoje**, como antes.
+- Abaixo, um título e uma lista para cada categoria: **Memória** (Sequência de Luzes, Pares, Desenho de Luzes, O que mudou?), **Noção de espaço** (Espelho, Mesma Figura?, Desvie das Luzes) e **Raciocínio** (Caminho Alternado, Contas, Palavras).
+- O jogo sugerido aparece **também** na categoria dele: cada jogo fica sempre no mesmo lugar.
+- As categorias ficam em `CATEGORIAS`, em `js/core/jogos.js`. Jogo novo: incluir também numa categoria.
+
+---
+
+## D40 — Categorias que abrem e fecham; botão Atualizar nunca fica preso (v3.13.2)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.13.2
+
+**Categorias** (pedido do usuário):
+- Cada categoria da lista (D39) é uma faixa que abre e fecha com um toque, com o nome, quantos jogos tem e uma seta. Começam fechadas; o app lembra quais a pessoa deixou abertas (`categoriasAbertas`, nos dados salvos).
+- A Sugestão de hoje continua sempre à vista, no alto.
+
+**Atualizar preso em "Atualizando…"** (o usuário esperou mais de 10 s no celular):
+- Causa provável: com duas versões novas seguidas (3.13.0 e 3.13.1, publicadas com menos de um minuto de diferença), o botão mandava o pedido para a versão do aviso, já descartada, que não responde.
+- Correção em `js/core/atualizacao.js`: o pedido vai para a versão que está esperando no momento do toque; e, se a troca não acontecer em 5 s, o app recarrega mesmo assim.
+- A correção só vale a partir da versão seguinte à que está instalada: a primeira atualização ainda usa o código antigo.
+
+---
+
 ## Fases planejadas
 
 1. **Fundação:** estrutura, tokens, tela inicial, PWA instalável e offline, configurações de acessibilidade.

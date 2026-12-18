@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0064b6">
+  <meta name="robots" content="noindex">
+  <title>Protótipo 3D: Mesma figura? · Treinos Cerebrais</title>
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="rotacao.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mesma figura?</h1>
+      <p class="sub">Protótipo em 3D · <span id="rodada">1 de 10</span> · <span id="nivel">nível 1</span></p>
+    </header>
+
+    <p class="pergunta" id="pergunta">As duas figuras são a <strong>mesma</strong>, só giradas?</p>
+
+    <div class="palco">
+      <canvas id="tela" aria-label="Duas figuras feitas de cubos, uma em cima da outra"></canvas>
+      <span class="rotulo rotulo-a">A</span>
+      <span class="rotulo rotulo-b">B</span>
+    </div>
+
+    <p class="retorno" id="retorno" role="status" aria-live="polite"></p>
+
+    <div class="botoes" id="respostas">
+      <button type="button" class="botao iguais" data-resposta="iguais">Iguais</button>
+      <button type="button" class="botao diferentes" data-resposta="diferentes">Diferentes</button>
+    </div>
+    <div class="botoes" id="seguir" hidden>
+      <button type="button" class="botao proxima" id="proxima">Próxima</button>
+    </div>
+
+    <details class="explica">
+      <summary>Como jogar</summary>
+      <p>Olhe as figuras A e B. Às vezes B é a mesma figura, só que girada. Às vezes B é o <strong>espelho</strong> de A:
+        parece igual, mas não dá para girar até ficar igual, como a mão direita e a esquerda.</p>
+      <p>Não tem tempo. Depois de responder, B gira devagar até a posição de A, para você ver.</p>
+      <p>Este é um teste de rotação mental, como o de Shepard e Metzler (1971).</p>
+    </details>
+
+    <p class="rodape">Protótipo para testar se o 3D roda bem no celular. <a href="../../">Voltar para os Treinos Cerebrais</a></p>
+  </main>
+</body>
+</html>
