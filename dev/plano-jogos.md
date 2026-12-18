@@ -227,8 +227,13 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 - **Como funciona:** um molde aberto em 3D; a pessoa diz se ele fecha um cubo ou, nos níveis altos, se ★ e ● ficam frente a frente. Depois da resposta, o molde se dobra e o cubo dá uma volta.
 - **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
 
+#### 12. Vistas (categoria Escola)
+- **Status:** feito na v3.16.0 (D43).
+- **Habilidade:** geometria (vistas ortogonais), com visão espacial.
+- **Como funciona:** construção de cubos em 3D com uma seta; a pessoa escolhe o desenho da vista de cima, de frente ou da direita. Depois, a câmera vai até a seta e a construção vira o desenho certo.
+- **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
+
 #### Próximos da categoria Escola (ideias, D42)
-- **Vistas:** construção de cubos em 3D; qual desenho é a vista de cima, de frente ou de lado.
 - **Quantos cubos?** pilhas com cubos escondidos, chegando a volume.
 - **Faces, arestas e vértices**, **Cortes** (que forma aparece ao cortar um sólido), **Frações com blocos** e **Labirinto 3D** (apontar onde ficou a entrada).
 

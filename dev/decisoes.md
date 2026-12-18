@@ -759,6 +759,17 @@ Pedido do usuário, com 10 jogos na lista:
 
 **Próximo jogo planejado para a categoria:** Vistas (de cima, de frente e de lado de uma construção de cubos).
 
+## D43 — Jogo Vistas, na categoria Escola (v3.16.0)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.16.0 (o usuário pediu para publicar direto no site, sem passar por testes)
+
+- Uma construção de cubos em 3D e uma seta laranja que mostra de onde se olha: **de cima**, **de frente** ou **da direita**. A pessoa escolhe, entre 3 ou 4 desenhos, qual é a vista.
+- Convenções dos desenhos (como na escola): vista de cima com a frente embaixo; vista da direita com a frente à esquerda; vistas de frente e da direita apoiadas no chão.
+- Arrastar o dedo na construção gira a construção (só antes da resposta), para ver os cubos escondidos.
+- Depois da resposta, a câmera vai devagar até o lugar da seta. A câmera não tem perspectiva (ortográfica): no fim, a construção fica exatamente igual ao desenho certo. A opção certa fica verde; a escolhida errada, tracejada.
+- A construção é um mapa de alturas (cubos empilhados em cada casa do chão, sem cubo voando). Opções erradas: nos níveis fáceis, vistas de outras construções; nos outros, a vista espelhada e vistas de construções com um cubo a mais ou a menos.
+- Níveis: chão 3×3 até 4×4, de 4 a 15 cubos, até 4 andares; níveis 1 e 2 só com uma vista (de cima; de frente); 3 opções até o nível 3, depois 4.
+- Testado: 500 construções por nível, sem opção repetida e com a certa em todas as posições; partida no app sem erros. Com Letra Maior numa tela baixa (640 px), o botão "Próxima" pede rolagem, como no Mesma Figura?.
+
 ---
 
 ## Fases planejadas

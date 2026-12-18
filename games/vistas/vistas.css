@@ -1,0 +1,143 @@
+/* Vistas — estilos do jogo (só tokens de css/tokens.css) */
+
+.vis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vis-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+/* A pergunta e, depois, o retorno; duas linhas reservadas */
+.vis-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 3.2em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.vis-status .ic {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.vis-status.acerto {
+  color: var(--app-color-acerto);
+}
+
+.vis-palco {
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.vis-tela {
+  display: block;
+  width: 100%;
+  /* Em telas baixas encolhe, para as opções caberem sem rolar */
+  height: clamp(8rem, 100svh - 32rem, 24rem);
+  touch-action: none;
+  cursor: grab;
+}
+
+/* As opções: desenhos lado a lado, numa linha só */
+.vis-opcoes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+}
+
+.vis-opcao {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: var(--esp-1);
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: inherit;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.vis-opcao:disabled {
+  cursor: default;
+}
+
+.vis-opcao:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.vis-desenho {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vis-cheia {
+  fill: var(--md-sys-color-primary);
+}
+
+.vis-vazia {
+  fill: none;
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-width: 0.6;
+}
+
+.vis-letra {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  font-size: 0.85em;
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Depois da resposta: a certa em verde; a escolhida errada, apagada */
+.vis-opcoes.respondido .vis-opcao {
+  opacity: 0.45;
+}
+
+.vis-opcoes.respondido .vis-opcao.certa {
+  opacity: 1;
+  border-color: var(--app-color-acerto);
+  border-width: 4px;
+  background: var(--app-color-acerto-container);
+}
+
+.vis-opcoes.respondido .vis-opcao.escolhida {
+  opacity: 1;
+  border-style: dashed;
+  border-color: var(--md-sys-color-error);
+}
+
+.vis-acoes {
+  display: flex;
+  width: min(100%, 30rem);
+  min-height: 72px;
+}
+
+.vis-acoes .botao {
+  flex: 1 1 0;
+  touch-action: none;
+}
