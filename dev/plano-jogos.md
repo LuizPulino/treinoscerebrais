@@ -239,8 +239,13 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 - **Como funciona:** tocar no chão em 3D para empilhar cubos, copiando um modelo (níveis 1 a 3) ou seguindo os desenhos das vistas (4 a 10). "Conferir" marca o que não bate; dá para ajustar ou ver a resposta.
 - **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
 
+#### 14. Quantos Cubos? (categoria Escola)
+- **Status:** feito na v3.18.0 (D46).
+- **Habilidade:** geometria (contagem e volume), com visão espacial.
+- **Como funciona:** pilha de cubos em 3D; a pessoa diz quantos cubos tem, contando os escondidos. Depois, os andares se separam e os escondidos aparecem em amarelo; nos blocos cheios, a explicação mostra andar × andares.
+- **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
+
 #### Próximos da categoria Escola (ideias, D42)
-- **Quantos cubos?** pilhas com cubos escondidos, chegando a volume.
 - **Faces, arestas e vértices**, **Cortes** (que forma aparece ao cortar um sólido), **Frações com blocos** e **Labirinto 3D** (apontar onde ficou a entrada).
 
 ### Ideias para depois

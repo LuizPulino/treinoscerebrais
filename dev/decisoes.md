@@ -792,6 +792,17 @@ Pedido do usuário, com 10 jogos na lista:
 - **v3.17.1** (pedido do usuário): cubos maiores, com enquadramento justo (o espaço da construção mais alta possível, em qualquer giro), e o pedido e a contagem ("1/8") na mesma linha. O modo copiar escolhe sozinho a arrumação (um em cima do outro, ou lado a lado) em que os cubos ficam maiores.
 - Testado: conferência em 300 construções por nível; toques reais no navegador de teste (pôr cubo, conferir, girar, ver resposta), sem erros; cabe na tela de 780 px, também com Letra Maior.
 
+## D46 — Jogo Quantos Cubos?, na categoria Escola (v3.18.0)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.18.0
+
+- Uma pilha de cubos em 3D: "Quantos cubos tem aqui?". A pessoa toca num número (3 opções até o nível 3; depois 4).
+- Níveis 1 a 7: pilhas (chão 3×3 até 4×4, de 3 a 17 cubos, até 4 andares), quase sempre com cubos escondidos (atrás e embaixo). Níveis 8 a 10: blocos cheios (até 4 × 4 × 4), para chegar ao volume.
+- Opções erradas: o erro mais comum (contar só os cubos que aparecem) e números vizinhos do certo.
+- Quais cubos aparecem é calculado com raios de visão a partir da câmera, nos mesmos cubos da tela (conferido: bloco 2×2×2 esconde 1 cubo; 3×3×3 esconde 8).
+- Depois da resposta, os andares se separam, os cubos azuis ficam meio transparentes e os que ficavam escondidos aparecem em amarelo. O texto conta andar por andar; nos blocos, mostra a multiplicação ("Cada andar tem 3 × 4 = 12 cubos. São 2 andares: 2 × 12 = 24").
+- Botões de girar 90° nos cantos do desenho, antes da resposta. Pergunta e contagem ("1/10") na mesma linha, como no Construa pelas Vistas.
+- Testado: 100 pilhas por nível, opções sempre certas; rodadas na tela, com letra normal e com Letra Maior (cabe em 780 px), sem erros.
+
 ---
 
 ## Fases planejadas

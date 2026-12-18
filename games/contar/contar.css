@@ -1,0 +1,146 @@
+/* Quantos Cubos? — estilos do jogo (só tokens de css/tokens.css) */
+
+.qc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A pergunta e a contagem (1/10) na mesma linha */
+.qc-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+}
+
+.qc-status {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 2.4em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.qc-status .ic {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.qc-status.acerto {
+  color: var(--app-color-acerto);
+}
+
+.qc-rodada {
+  flex: none;
+  margin: 0;
+  padding: 2px var(--esp-1);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 700;
+}
+
+.qc-palco {
+  position: relative;
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.qc-tela {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 100svh - 27rem, 30rem);
+  touch-action: none;
+}
+
+/* Girar: dois botões redondos nos cantos de baixo do desenho */
+.qc-girar {
+  position: absolute;
+  bottom: var(--esp-1);
+  width: 52px;
+  min-width: 0;
+  height: 52px;
+  min-height: 0;
+  padding: 0;
+}
+
+.qc-girar-esq { left: var(--esp-1); }
+.qc-girar-dir { right: var(--esp-1); }
+
+.qc-girar .ic {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* O mesmo ícone, espelhado: girar para o outro lado */
+.qc-girar-dir .ic {
+  transform: scaleX(-1);
+}
+
+/* Explicação: duas linhas reservadas, para a tela não pular */
+.qc-explica {
+  min-height: 2.8em;
+  margin: 0;
+  width: min(100%, 30rem);
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+  text-align: center;
+}
+
+.qc-opcoes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+  min-height: 72px;
+}
+
+.qc-numero {
+  width: auto;
+  min-width: 0;
+  padding-inline: 0;
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: 800;
+  touch-action: none;
+}
+
+/* Depois da resposta: a certa em verde; a escolhida errada, tracejada */
+.qc-numero.certa {
+  border: 4px solid var(--app-color-acerto);
+  background: var(--app-color-acerto-container);
+  opacity: 1;
+}
+
+.qc-numero.escolhida {
+  border: 3px dashed var(--md-sys-color-error);
+  opacity: 1;
+}
+
+.qc-numero:disabled:not(.certa):not(.escolhida) {
+  opacity: 0.45;
+}
+
+.qc-acoes {
+  display: flex;
+  width: min(100%, 30rem);
+}
+
+.qc-acoes .botao {
+  flex: 1 1 0;
+  touch-action: none;
+}
