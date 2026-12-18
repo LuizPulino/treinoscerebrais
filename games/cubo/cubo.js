@@ -191,12 +191,12 @@ const chave = (c) => c.join(',');
 const umDe = (lista) => lista[Math.floor(Math.random() * lista.length)];
 
 // As 8 posições de um molde no papel: girar de 90 em 90 graus e virar
-const SIMETRIAS = [
+export const SIMETRIAS = [
   ([x, y]) => [x, y], ([x, y]) => [-y, x], ([x, y]) => [-x, -y], ([x, y]) => [y, -x],
   ([x, y]) => [-x, y], ([x, y]) => [y, x], ([x, y]) => [x, -y], ([x, y]) => [-y, -x],
 ];
 
-function encostar(celulas) {
+export function encostar(celulas) {
   const mx = Math.min(...celulas.map((c) => c[0]));
   const my = Math.min(...celulas.map((c) => c[1]));
   return celulas.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[1] - b[1] || a[0] - b[0]);

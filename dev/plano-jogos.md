@@ -245,6 +245,12 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 - **Como funciona:** pilha de cubos em 3D; a pessoa diz quantos cubos tem, contando os escondidos. Depois, os andares se separam e os escondidos aparecem em amarelo; nos blocos cheios, a explicação mostra andar × andares.
 - **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
 
+#### 15. Pinte o Cubo (categoria Escola)
+- **Status:** feito na v3.19.0 (D47).
+- **Habilidade:** geometria (planificação), com visão espacial.
+- **Como funciona:** um molde colorido; a pessoa pinta as faces de um cubo branco em 3D, girando-o, para ficar igual ao cubo que o molde forma. "Conferir" marca com X as faces erradas; dá para tentar de novo ou ver a resposta.
+- **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
+
 #### Próximos da categoria Escola (ideias, D42)
 - **Faces, arestas e vértices**, **Cortes** (que forma aparece ao cortar um sólido), **Frações com blocos** e **Labirinto 3D** (apontar onde ficou a entrada).
 

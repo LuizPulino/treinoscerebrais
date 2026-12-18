@@ -1,0 +1,197 @@
+/* Pinte o Cubo — estilos do jogo (só tokens de css/tokens.css; as cores
+   das tintas vêm do jogo, iguais às do 3D) */
+
+.pc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* O pedido e a contagem (1/8) na mesma linha */
+.pc-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+}
+
+.pc-status {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 2.4em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.pc-status .ic {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.pc-status.acerto {
+  color: var(--app-color-acerto);
+}
+
+.pc-rodada {
+  flex: none;
+  margin: 0;
+  padding: 2px var(--esp-1);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 700;
+}
+
+/* O molde aberto */
+.pc-molde-caixa {
+  display: grid;
+  place-items: center;
+  width: min(100%, 30rem);
+  height: clamp(4.5rem, 17svh, 9rem);
+  padding: var(--esp-1);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.pc-molde {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+}
+
+.pc-quadrado {
+  stroke: var(--md-sys-color-on-surface);
+  stroke-width: 0.5;
+}
+
+.pc-branco {
+  fill: var(--md-sys-color-surface-container-lowest);
+}
+
+/* O cubo */
+.pc-palco {
+  position: relative;
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.pc-tela {
+  display: block;
+  width: 100%;
+  height: clamp(8rem, 100svh - 27rem - 17svh, 24rem);
+  touch-action: none;
+}
+
+/* Setas de girar, nos quatro cantos do desenho */
+.pc-girar {
+  position: absolute;
+  width: 48px;
+  min-width: 0;
+  height: 48px;
+  min-height: 0;
+  padding: 0;
+}
+
+.pc-girar .ic {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.pc-cima { top: var(--esp-1); left: var(--esp-1); }
+.pc-baixo { bottom: var(--esp-1); left: var(--esp-1); }
+.pc-esq { bottom: var(--esp-1); right: calc(var(--esp-1) + 56px); }
+.pc-dir { bottom: var(--esp-1); right: var(--esp-1); }
+
+.pc-cima .ic { transform: rotate(-90deg); }
+.pc-baixo .ic { transform: rotate(90deg); }
+
+/* As tintas */
+.pc-cores {
+  display: grid;
+  /* Muitas cores: passam para duas linhas, sem espremer o nome */
+  grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr));
+  gap: var(--esp-1);
+  width: min(100%, 30rem);
+}
+
+.pc-cor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 4px 2px;
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: 0.8em;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.pc-amostra {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--cor);
+  border: 2px solid var(--md-sys-color-on-surface);
+}
+
+/* A tinta escolhida: borda grossa */
+.pc-cor[aria-pressed="true"] {
+  border: 4px solid var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+}
+
+.pc-acoes {
+  display: flex;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+  min-height: 72px;
+}
+
+.pc-acoes .botao {
+  flex: 1 1 0;
+  width: auto;
+  padding-inline: var(--esp-1);
+  white-space: nowrap;
+  touch-action: none;
+}
+
+/* Letra Maior: só a bolinha (o leitor de tela ainda fala o nome), numa linha só */
+:root[data-fonte="maior"] .pc-acoes .botao {
+  white-space: normal;
+  line-height: 1.1;
+}
+
+:root[data-fonte="maior"] .pc-acoes .botao:has(+ .botao) svg,
+:root[data-fonte="maior"] .pc-acoes .botao + .botao svg {
+  display: none;
+}
+
+:root[data-fonte="maior"] .pc-nome {
+  display: none;
+}
+
+:root[data-fonte="maior"] .pc-cores {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}

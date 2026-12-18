@@ -803,6 +803,17 @@ Pedido do usuário, com 10 jogos na lista:
 - Botões de girar 90° nos cantos do desenho, antes da resposta. Pergunta e contagem ("1/10") na mesma linha, como no Construa pelas Vistas.
 - Testado: 100 pilhas por nível, opções sempre certas; rodadas na tela, com letra normal e com Letra Maior (cabe em 780 px), sem erros.
 
+## D47 — Jogo Pinte o Cubo, na categoria Escola (v3.19.0)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.19.0
+
+- Em cima, um molde com algumas faces coloridas; embaixo, um cubo branco em 3D. A pessoa escolhe uma cor e toca nas faces para pintar o cubo que o molde forma. Tocar de novo com a mesma cor apaga.
+- Botões de girar (cima, baixo, esquerda, direita) nos cantos do desenho, para ver todas as faces.
+- "Conferir" aceita o cubo em qualquer posição (testa os 24 jeitos de girar). Se errar, as faces erradas ganham um X vermelho e a pessoa pode corrigir ou tocar em "Ver resposta". Sem "perder": ponto só quando acerta de primeira.
+- Níveis: de 2 faces e 2 cores no molde em cruz (nível 1) até 6 faces e 6 cores nos moldes difíceis (nível 10). O molde pode vir espelhado; nos níveis altos o espelho do cubo certo é sempre diferente, para não acertar por acaso.
+- Reaproveita os moldes e a dobra do Fecha o Cubo? (`moldes`, `simular`, `SIMETRIAS`, `encostar`).
+- Letra Maior: as cores ficam só com a bolinha (o leitor de tela fala o nome) e os botões quebram o texto em duas linhas.
+- Testado: lógica em Node, sem falhas; rodadas na tela com toques de verdade, letra normal e Letra Maior (cabe em 780 px), sem erros.
+
 ---
 
 ## Fases planejadas
