@@ -698,7 +698,7 @@ Ideia do usuário: andar do início ao fim sem tocar em luzes que se apagaram.
 
 ## Pendências
 
-- [ ] Definir o nome do app.
+- [x] Definir o nome do app: **Treinos Cerebrais** (v3.8.2).
 - [x] Extrair cores e fontes do manual da marca (ver D09).
 - [x] Iniciar o repositório Git (`git init`), com branch `main`.
-- [ ] Conectar ao repositório no GitHub e fazer o primeiro push.
+- [x] Conectar ao repositório no GitHub e fazer o primeiro push: github.com/LuizPulino/treinoscerebrais (público).
