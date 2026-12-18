@@ -741,10 +741,12 @@ body[data-atualizacao]:not([data-tela="jogo"][data-partida]) .aviso-rapido {
 }
 
 /* "Este app ocupa 1,2 MB no seu celular" (D30) */
+/* Abaixo dos botões, logo acima de "Instalar no celular" (D44) */
 .espaco {
   display: flex;
   align-items: center;
   gap: var(--esp-1);
+  margin: var(--esp-2) 0 0;
   padding: var(--esp-2);
   border-radius: var(--md-sys-shape-corner-medium);
   background: var(--md-sys-color-surface-container-low);

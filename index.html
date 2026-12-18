@@ -75,11 +75,6 @@
         em movimento, e é a constância que faz a diferença.
       </p>
 
-      <!-- Espaço ocupado no aparelho (D30): aparece quando o tamanho é conhecido -->
-      <p class="espaco" id="espaco" hidden>
-        <svg class="ic" aria-hidden="true"><use href="#mobile"/></svg>
-        <span id="espaco-texto"></span>
-      </p>
       <p class="convite" id="convite">Que tal um treino de 1 minuto?</p>
 
       <p class="hoje" id="hoje" hidden>
@@ -96,6 +91,13 @@
         <svg class="ic" aria-hidden="true"><use href="#share"/></svg>
         Compartilhar este webapp
       </button>
+
+      <!-- Espaço ocupado no aparelho (D30): aparece quando o tamanho é conhecido.
+           Fica abaixo dos botões, para "Treinar agora" aparecer sem rolar (D44). -->
+      <p class="espaco" id="espaco" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#mobile"/></svg>
+        <span id="espaco-texto"></span>
+      </p>
 
       <!-- Instalar como aplicativo (D33): some quando o app já está instalado -->
       <details class="dobra instalar" id="instalar" hidden>

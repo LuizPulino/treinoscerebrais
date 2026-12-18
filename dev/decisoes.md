@@ -770,6 +770,13 @@ Pedido do usuário, com 10 jogos na lista:
 - Níveis: chão 3×3 até 4×4, de 4 a 15 cubos, até 4 andares; níveis 1 e 2 só com uma vista (de cima; de frente); 3 opções até o nível 3, depois 4.
 - Testado: 500 construções por nível, sem opção repetida e com a certa em todas as posições; partida no app sem erros. Com Letra Maior numa tela baixa (640 px), o botão "Próxima" pede rolagem, como no Mesma Figura?.
 
+## D44 — Tela inicial: o tamanho do app desce, para "Treinar agora" aparecer sem rolar (v3.16.1)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.16.1
+
+- Pedido do usuário: o card "Este app ocupa…" (D30) sai de cima do convite e vai para logo acima de "Instalar no celular", depois de "Compartilhar este webapp".
+- Assim, "Treinar agora" aparece sem rolar a tela, mesmo em celulares de tela baixa (640 px de altura).
+
+
 ---
 
 ## Fases planejadas
