@@ -740,6 +740,25 @@ Pedido do usuário, com 10 jogos na lista:
 - Com Letra Maior, os exemplos ficam um por linha, com o desenho ao lado da frase.
 - Exceção aos tokens: as três cores dos cubos (azul claro, médio e escuro) ficam fixas no CSS, porque precisam de três tons do mesmo azul para dar a ideia de volume, nos dois temas.
 
+## D42 — Categoria Escola e o jogo Fecha o Cubo? (v3.15.0)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.15.0
+
+**Pedido do usuário:** jogos em 3D que estimulem os filhos adolescentes dos assistidos e ajudem no desempenho escolar, numa nova categoria, no topo da lista.
+
+**Motivo da escolha dos jogos:** jogos de "treino cerebral" em geral melhoram pouco o desempenho escolar. O que tem melhor evidência é treinar visão espacial ligada ao conteúdo da escola (Uttal e colegas, 2013; Cheng e Mix, 2014). Por isso a categoria usa o 3D para treinar o que cai na prova, a começar por geometria do Ensino Fundamental.
+
+**Categoria Escola:** a primeira da lista, logo abaixo da Sugestão de hoje. A lista agora diz "1 jogo" (no singular) quando a categoria tem um só.
+
+**Fecha o Cubo?** (`games/cubo/`, habilidade "Geometria"):
+- Um molde de 6 quadrados, aberto, em 3D. Níveis 1 a 4: "Este molde fecha um cubo?". Níveis 5 a 10: "★ e ● ficam frente a frente?" (níveis 7 e 10 misturam as duas perguntas).
+- Os 35 moldes possíveis são calculados no próprio jogo: 11 fecham (6 com uma fileira de 4, mais fáceis; 5 sem, mais difíceis) e 24 não fecham (12 óbvios, com um quadrado 2×2 ou fileira de 5 ou 6; 12 que parecem fechar).
+- Depois da resposta, o molde se dobra devagar e o cubo dá uma volta. Para de frente para o que explica a resposta: as marcas, ou o buraco e as faces que caíram no mesmo lugar (em vermelho).
+- A resposta certa é calculada com os mesmos objetos 3D que aparecem na tela: o que o jogo diz é sempre o que a animação mostra.
+- Sem tempo para responder; cada acerto vale o nível da rodada; respeita "menos movimento" (sem animação).
+- Como no Mesma Figura? (D38), as cores do 3D ficam fixas no código (WebGL não lê os tokens), e o fundo segue o tema.
+
+**Próximo jogo planejado para a categoria:** Vistas (de cima, de frente e de lado de uma construção de cubos).
+
 ---
 
 ## Fases planejadas

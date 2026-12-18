@@ -1,0 +1,80 @@
+/* Fecha o Cubo? — estilos do jogo (só tokens de css/tokens.css) */
+
+.cubo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cubo-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+/* Duas linhas reservadas: a pergunta muda de tamanho sem a tela pular */
+.cubo-status {
+  display: grid;
+  place-content: center;
+  min-height: 3.2em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cubo-palco {
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.cubo-tela {
+  display: block;
+  width: 100%;
+  /* Em telas baixas encolhe, para os botões caberem sem rolar */
+  height: clamp(8rem, 100svh - 29rem, 26rem);
+  touch-action: none;
+}
+
+.cubo-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 3.2em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cubo-retorno .ic {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.cubo-retorno.acerto {
+  color: var(--app-color-acerto);
+}
+
+.cubo-acoes {
+  display: flex;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+  min-height: 72px;
+}
+
+.cubo-acoes .botao {
+  flex: 1 1 0;
+  width: auto;
+  padding-inline: var(--esp-2);
+  touch-action: none;
+}

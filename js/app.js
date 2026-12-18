@@ -310,7 +310,8 @@ function montarListaJogos() {
     nome.textContent = categoria.nome;
     const quantos = document.createElement('span');
     quantos.className = 'categoria-quantos';
-    quantos.textContent = `${categoria.jogos.length} jogos`;
+    const n = categoria.jogos.length;
+    quantos.textContent = `${n} ${n === 1 ? 'jogo' : 'jogos'}`;
     titulo.append(nome, quantos, icone('chevron_right', 'ic categoria-seta'));
 
     grupo.append(titulo, listaDe(categoria.jogos.map((jogo) => cartaoJogo(jogo, false)), titulo.id));

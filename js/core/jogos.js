@@ -17,14 +17,17 @@ import desvio from '../../games/desvio/info.js';
 import espelho from '../../games/espelho/info.js';
 import mudou from '../../games/mudou/info.js';
 import figura from '../../games/figura/info.js';
+import cubo from '../../games/cubo/info.js';
 
-export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho, desvio, espelho, mudou, figura];
+export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho, desvio, espelho, mudou, figura, cubo];
 
 /*
   Categorias da tela "Escolha o jogo" (D39). Cada jogo fica sempre no mesmo
   lugar; a sugestão do dia aparece também no alto da lista.
 */
 export const CATEGORIAS = [
+  // Escola (D42): conteúdo da escola, pensando nos filhos adolescentes dos assistidos
+  { nome: 'Escola', jogos: [cubo] },
   { nome: 'Memória', jogos: [sequencia, pares, desenho, mudou] },
   { nome: 'Noção de espaço', jogos: [espelho, figura, desvio] },
   { nome: 'Raciocínio', jogos: [caminho, contas, palavras] },

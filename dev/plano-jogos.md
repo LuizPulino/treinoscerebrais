@@ -221,6 +221,17 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 - **Como funciona:** duas figuras de cubos em 3D; a pessoa diz se B é a mesma figura girada ou o espelho dela. Depois da resposta, B gira até a posição de A.
 - **Referências:** Shepard & Metzler 1971; Uttal et al. 2013.
 
+#### 11. Fecha o Cubo? (categoria Escola)
+- **Status:** feito na v3.15.0 (D42).
+- **Habilidade:** geometria (planificação do cubo), com visão espacial.
+- **Como funciona:** um molde aberto em 3D; a pessoa diz se ele fecha um cubo ou, nos níveis altos, se ★ e ● ficam frente a frente. Depois da resposta, o molde se dobra e o cubo dá uma volta.
+- **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
+
+#### Próximos da categoria Escola (ideias, D42)
+- **Vistas:** construção de cubos em 3D; qual desenho é a vista de cima, de frente ou de lado.
+- **Quantos cubos?** pilhas com cubos escondidos, chegando a volume.
+- **Faces, arestas e vértices**, **Cortes** (que forma aparece ao cortar um sólido), **Frações com blocos** e **Labirinto 3D** (apontar onde ficou a entrada).
+
 ### Ideias para depois
 
 - **Jogar junto:** modo para duas pessoas no mesmo celular, para visitas e encontros.

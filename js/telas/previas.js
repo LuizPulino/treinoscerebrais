@@ -61,7 +61,8 @@ function linhas(textos, maximo, largura, classe) {
 
 // ---------- Grade de quadrados (luzes, cartas, números e letras) ----------
 
-function grade({ colunas, linhas = colunas, acesas = [], rotulos = {}, cartas = false, linha, pessoa, bandeira }) {
+// molde: true desenha só os quadrados acesos (planificação do cubo)
+function grade({ colunas, linhas = colunas, acesas = [], rotulos = {}, cartas = false, linha, pessoa, bandeira, molde = false }) {
   const T = 10; // tamanho de uma célula
   const folga = 1.2;
   const largura = colunas * T;
@@ -72,6 +73,7 @@ function grade({ colunas, linhas = colunas, acesas = [], rotulos = {}, cartas = 
     const x = (i % colunas) * T + folga;
     const y = Math.floor(i / colunas) * T + folga;
     const lado = T - folga * 2;
+    if (molde && !acesa.has(i)) continue;
     const classe = cartas ? 'pv-carta' : acesa.has(i) ? 'pv-acesa' : 'pv-cel';
     corpo += `<rect class="${classe}" x="${x}" y="${y}" width="${lado}" height="${lado}" rx="1.8"/>`;
     const meio = [x + lado / 2, y + lado / 2];
