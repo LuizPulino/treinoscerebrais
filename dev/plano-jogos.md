@@ -233,6 +233,12 @@ A **sugestão de hoje** (primeira da lista do "Treinar agora") alterna as **habi
 - **Como funciona:** construção de cubos em 3D com uma seta; a pessoa escolhe o desenho da vista de cima, de frente ou da direita. Depois, a câmera vai até a seta e a construção vira o desenho certo.
 - **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
 
+#### 13. Construa pelas Vistas (categoria Escola)
+- **Status:** feito na v3.17.0 (D45). Primeiro jogo com toque no 3D.
+- **Habilidade:** geometria (desenho técnico: das vistas ao objeto), com visão espacial.
+- **Como funciona:** tocar no chão em 3D para empilhar cubos, copiando um modelo (níveis 1 a 3) ou seguindo os desenhos das vistas (4 a 10). "Conferir" marca o que não bate; dá para ajustar ou ver a resposta.
+- **Referências:** Uttal et al. 2013; Cheng & Mix 2014.
+
 #### Próximos da categoria Escola (ideias, D42)
 - **Quantos cubos?** pilhas com cubos escondidos, chegando a volume.
 - **Faces, arestas e vértices**, **Cortes** (que forma aparece ao cortar um sólido), **Frações com blocos** e **Labirinto 3D** (apontar onde ficou a entrada).

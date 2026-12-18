@@ -20,7 +20,7 @@
   - MAIOR    (3.1.0 → 4.0.0): mudança grande, como trocar o formato dos dados salvos.
 */
 
-const VERSAO = '3.16.1';
+const VERSAO = '3.17.0';
 const CACHE = `treinos-v${VERSAO}`;
 
 const ARQUIVOS = [
@@ -95,6 +95,9 @@ const ARQUIVOS = [
   './games/vistas/info.js',
   './games/vistas/vistas.js',
   './games/vistas/vistas.css',
+  './games/construa/info.js',
+  './games/construa/construa.js',
+  './games/construa/construa.css',
   // Desenho 3D (Three.js, licença MIT), usado pelo Mesma Figura?
   './js/lib/three/three.module.min.js',
   './js/lib/three/three.core.min.js',

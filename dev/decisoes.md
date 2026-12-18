@@ -777,6 +777,20 @@ Pedido do usuário, com 10 jogos na lista:
 - Assim, "Treinar agora" aparece sem rolar a tela, mesmo em celulares de tela baixa (640 px de altura).
 
 
+## D45 — Jogo Construa pelas Vistas: tocar no 3D (v3.17.0)
+**Data:** 2026-12-18 · **Status:** Aceita · publicada na v3.17.0 (o usuário pediu para publicar direto quando terminasse)
+
+**Pedido do usuário:** um jogo com interação por toque no 3D. Escolhido o "Construa pelas Vistas", o caminho inverso do Vistas (D43), na categoria Escola.
+
+- A pessoa monta uma construção de cubos tocando nas casas de um chão em 3D. Toque numa casa ou numa pilha: põe um cubo; com "Tirar" ligado, tira. Cada pilha vai até o número de andares do nível.
+- Níveis 1 a 3: copiar um modelo 3D (modelo em cima, a sua construção embaixo; lado a lado quando o espaço é baixo, como com Letra Maior). Níveis 4 a 10: montar só pelos desenhos (de cima e de frente no nível 4; as três vistas depois). Chão 3×3 até 4×4, até 4 andares.
+- Vale qualquer construção com as mesmas vistas (com só os desenhos, às vezes há mais de uma resposta certa).
+- Toque (D20): conta quando o dedo encosta. Girar é por botões de 90°, nunca arrastando, para o gesto de girar não se confundir com o de pôr cubo.
+- Sem "perder": "Conferir" marca em vermelho o que não bate (as casas e os cubos no modo copiar; os quadradinhos dos desenhos no modo vistas). A pessoa ajusta e confere de novo, ou toca em "Ver resposta". O acerto e os pontos contam quando a primeira conferência já está certa. As marcas somem quando a pessoa mexe de novo.
+- 8 construções por partida (montar leva mais tempo que escolher).
+- Usa as funções de construção e de vistas do Vistas (`games/vistas/vistas.js`), para os dois jogos seguirem as mesmas regras.
+- Testado: conferência em 300 construções por nível; toques reais no navegador de teste (pôr cubo, conferir, girar, ver resposta), sem erros; cabe na tela de 780 px, também com Letra Maior.
+
 ---
 
 ## Fases planejadas

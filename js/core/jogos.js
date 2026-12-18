@@ -19,8 +19,9 @@ import mudou from '../../games/mudou/info.js';
 import figura from '../../games/figura/info.js';
 import cubo from '../../games/cubo/info.js';
 import vistas from '../../games/vistas/info.js';
+import construa from '../../games/construa/info.js';
 
-export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho, desvio, espelho, mudou, figura, cubo, vistas];
+export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho, desvio, espelho, mudou, figura, cubo, vistas, construa];
 
 /*
   Categorias da tela "Escolha o jogo" (D39). Cada jogo fica sempre no mesmo
@@ -28,7 +29,7 @@ export const JOGOS = [sequencia, pares, caminho, contas, palavras, desenho, desv
 */
 export const CATEGORIAS = [
   // Escola (D42): conteúdo da escola, pensando nos filhos adolescentes dos assistidos
-  { nome: 'Escola', jogos: [cubo, vistas] },
+  { nome: 'Escola', jogos: [cubo, vistas, construa] },
   { nome: 'Memória', jogos: [sequencia, pares, desenho, mudou] },
   { nome: 'Noção de espaço', jogos: [espelho, figura, desvio] },
   { nome: 'Raciocínio', jogos: [caminho, contas, palavras] },

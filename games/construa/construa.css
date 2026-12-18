@@ -1,0 +1,201 @@
+/* Construa pelas Vistas — estilos do jogo (só tokens de css/tokens.css) */
+
+.cv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cv-rodada {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+  text-align: center;
+}
+
+.cv-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: 3.2em;
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cv-status .ic {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.cv-status.acerto {
+  color: var(--app-color-acerto);
+}
+
+/* Os desenhos que a construção tem de ter (modo vistas) */
+.cv-vistas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 6.5rem);
+  justify-content: center;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+}
+
+.cv-vistas:empty {
+  display: none;
+}
+
+.cv-vista {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+}
+
+.cv-vista figcaption {
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.cv-desenho {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--esp-1);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.cv-cheia {
+  fill: var(--md-sys-color-primary);
+}
+
+.cv-vazia {
+  fill: none;
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-width: 0.6;
+}
+
+/* Quadradinho que não bate: borda vermelha grossa */
+.cv-errada {
+  stroke: var(--md-sys-color-error);
+  stroke-width: 1.6;
+}
+
+.cv-palco {
+  position: relative;
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.cv-tela {
+  display: block;
+  width: 100%;
+  height: clamp(7rem, 100svh - 34rem, 26rem);
+  touch-action: none;
+}
+
+/* Copiar: modelo em cima, a sua construção embaixo */
+.cv-palco.copiar .cv-tela {
+  height: clamp(9rem, 100svh - 27rem, 34rem);
+}
+
+.cv-palco.copiar::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--esp-2);
+  top: 50%;
+  border-top: 2px dashed var(--md-sys-color-outline-variant);
+  pointer-events: none;
+}
+
+.cv-rotulo {
+  display: none;
+  position: absolute;
+  left: var(--esp-1);
+  font-size: 0.85em;
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface-variant);
+  pointer-events: none;
+}
+
+.cv-palco.copiar .cv-rotulo {
+  display: block;
+}
+
+.cv-rotulo-modelo { top: var(--esp-1); }
+.cv-rotulo-sua { top: calc(50% + var(--esp-1)); }
+
+/* Lado a lado (espaço baixo): divisão em pé, rótulos em cima */
+.cv-palco.copiar.lado::after {
+  inset-inline: auto;
+  top: var(--esp-2);
+  bottom: var(--esp-2);
+  left: 50%;
+  border-top: 0;
+  border-left: 2px dashed var(--md-sys-color-outline-variant);
+}
+
+.cv-palco.lado .cv-rotulo-sua {
+  top: var(--esp-1);
+  left: calc(50% + var(--esp-1));
+}
+
+/* Girar, Pôr e Tirar */
+.cv-controles {
+  display: grid;
+  grid-template-columns: 56px 1fr 1fr 56px;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+}
+
+.cv-controles .botao {
+  width: auto;
+  min-width: 0;
+  min-height: 56px;
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+
+.cv-girar {
+  padding: 0;
+}
+
+.cv-girar .ic {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* O mesmo ícone, espelhado: girar para o outro lado */
+.cv-girar-dir .ic {
+  transform: scaleX(-1);
+}
+
+.cv-acoes {
+  display: flex;
+  gap: var(--esp-2);
+  width: min(100%, 30rem);
+  min-height: 72px;
+}
+
+.cv-acoes .botao {
+  flex: 1 1 0;
+  width: auto;
+  padding-inline: var(--esp-1);
+  white-space: nowrap;
+  touch-action: none;
+}

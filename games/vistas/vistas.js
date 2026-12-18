@@ -198,7 +198,7 @@ const embaralhar = (lista) => {
 };
 
 // alturas[z][x]: z = 0 é o fundo, z = fundo - 1 é a frente
-function gerarConstrucao(colunas, fundo, cubos, alturaMax) {
+export function gerarConstrucao(colunas, fundo, cubos, alturaMax) {
   const alturas = Array.from({ length: fundo }, () => Array(colunas).fill(0));
   alturas[Math.floor(fundo / 2)][Math.floor(colunas / 2)] = 1;
   let total = 1;
@@ -221,7 +221,7 @@ function gerarConstrucao(colunas, fundo, cubos, alturaMax) {
   return alturas;
 }
 
-const alturaDe = (alturas) => Math.max(...alturas.flat());
+export const alturaDe = (alturas) => Math.max(...alturas.flat());
 
 /*
   As vistas, como grades de 0 e 1 (linhas de cima para baixo):
@@ -229,7 +229,7 @@ const alturaDe = (alturas) => Math.max(...alturas.flat());
   - frente: olhando da frente, a coluna mais alta de cada x;
   - direita: olhando da direita; a frente fica à esquerda do desenho.
 */
-function vistaDe(alturas, vista, altura) {
+export function vistaDe(alturas, vista, altura) {
   const fundo = alturas.length;
   const colunas = alturas[0].length;
   if (vista === 'cima') return alturas.map((linha) => linha.map((h) => (h > 0 ? 1 : 0)));
